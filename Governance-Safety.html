@@ -1,0 +1,411 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Governance &amp; Safety - AI for QA Knowledge Hub</title>
+<style>
+.hub-page * { margin: 0; padding: 0; box-sizing: border-box; }
+body.hub-page { font-family: 'Segoe UI', Arial, sans-serif; background: #0d0025; color: #fff; min-height: 100vh; }
+.page-header { background: linear-gradient(135deg, #1a0050 0%, #0a001a 100%); border-bottom: 2px solid rgba(119,68,170,0.5); padding: 28px 48px; position: relative; overflow: hidden; }
+.page-header::before { content: ''; position: absolute; top: 0; right: 0; width: 60%; height: 100%; background: radial-gradient(ellipse at 80% 50%, rgba(204,34,0,0.15) 0%, transparent 70%); pointer-events: none; }
+.header-inner { max-width: 1280px; margin: 0 auto; position: relative; z-index: 2; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: #7ee8ff; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 1px; opacity: 0.85; transition: opacity 0.2s; margin-bottom: 14px; }
+.back-link:hover { opacity: 1; }
+.page-title { font-size: 40px; font-weight: 900; color: #fff; text-shadow: 0 2px 24px rgba(160,96,255,0.6); letter-spacing: -0.5px; }
+.page-subtitle { font-size: 15px; color: #aaa; margin-top: 6px; font-weight: 400; }
+.container { max-width: 1280px; margin: 0 auto; padding: 40px 48px 80px; }
+.tab-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; padding-bottom: 20px; border-bottom: 1px solid rgba(119,68,170,0.3); }
+.tab-btn { padding: 9px 20px; border-radius: 8px; border: 1.5px solid rgba(126,232,255,0.3); background: transparent; color: #7ee8ff; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: 'Segoe UI', Arial, sans-serif; letter-spacing: 0.5px; }
+.tab-btn:hover { background: rgba(126,232,255,0.1); border-color: rgba(126,232,255,0.5); }
+.tab-btn.active { background: #7ee8ff; color: #0d0025; border-color: #7ee8ff; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.panel-title { font-size: 24px; font-weight: 800; color: #7ee8ff; margin-bottom: 6px; }
+.panel-desc { font-size: 14px; color: #aaa; margin-bottom: 28px; line-height: 1.6; }
+.card { background: rgba(255,255,255,0.05); border: 1px solid rgba(119,68,170,0.35); border-radius: 12px; padding: 24px 28px; margin-bottom: 22px; }
+.card-title { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.card-body { font-size: 14px; color: #ccc; line-height: 1.75; }
+.card-body p { margin-bottom: 10px; }
+.card-body p:last-child { margin-bottom: 0; }
+.checklist { list-style: none; margin: 0; padding: 0; }
+.checklist li { font-size: 14px; color: #ccc; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+.checklist li:last-child { border-bottom: none; }
+.checklist li::before { content: "\2610"; color: #7ee8ff; flex-shrink: 0; font-size: 16px; margin-top: 0px; }
+.prompt-wrap { margin-top: 12px; }
+.prompt-label { font-size: 11px; font-weight: 700; color: #a060ff; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.prompt-box { background: rgba(0,0,0,0.4); border: 1px solid rgba(126,232,255,0.25); border-radius: 8px; padding: 16px 20px; font-family: 'Courier New', monospace; font-size: 13px; color: #a8d8ff; line-height: 1.8; white-space: pre-wrap; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th { background: rgba(126,232,255,0.1); color: #7ee8ff; padding: 11px 14px; text-align: left; font-weight: 700; border: 1px solid rgba(119,68,170,0.4); font-size: 12px; letter-spacing: 0.5px; }
+.data-table td { color: #ccc; padding: 11px 14px; border: 1px solid rgba(119,68,170,0.2); vertical-align: top; line-height: 1.55; }
+.data-table tr:hover td { background: rgba(255,255,255,0.03); }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap; }
+.badge-green { background: rgba(46,204,113,0.2); color: #2ecc71; border: 1px solid rgba(46,204,113,0.3); }
+.badge-blue { background: rgba(41,128,185,0.2); color: #5dade2; border: 1px solid rgba(41,128,185,0.3); }
+.badge-orange { background: rgba(230,126,34,0.2); color: #f39c12; border: 1px solid rgba(230,126,34,0.3); }
+.badge-red { background: rgba(192,57,43,0.2); color: #e74c3c; border: 1px solid rgba(192,57,43,0.3); }
+.badge-purple { background: rgba(160,96,255,0.2); color: #a060ff; border: 1px solid rgba(160,96,255,0.3); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.tip-box { background: rgba(126,232,255,0.07); border-left: 3px solid #7ee8ff; border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 16px; font-size: 14px; color: #ccc; line-height: 1.6; }
+.tip-box strong { color: #7ee8ff; }
+.warn-box { background: rgba(230,126,34,0.08); border-left: 3px solid #f39c12; border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 16px; font-size: 14px; color: #ccc; line-height: 1.6; }
+.warn-box strong { color: #f39c12; }
+.danger-box { background: rgba(192,57,43,0.1); border-left: 3px solid #e74c3c; border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 16px; font-size: 14px; color: #ccc; line-height: 1.6; }
+.danger-box strong { color: #e74c3c; }
+.croftcon-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.croftcon-card { background: rgba(160,96,255,0.08); border: 1px solid rgba(160,96,255,0.3); border-radius: 10px; padding: 18px; }
+.croftcon-letter { font-size: 36px; font-weight: 900; color: #a060ff; line-height: 1; }
+.croftcon-name { font-size: 14px; font-weight: 700; color: #fff; margin: 6px 0 4px; }
+.croftcon-desc { font-size: 12px; color: #aaa; line-height: 1.5; }
+.croftcon-question { font-size: 12px; color: #7ee8ff; margin-top: 8px; font-style: italic; }
+.section-divider { border: none; border-top: 1px solid rgba(119,68,170,0.25); margin: 28px 0; }
+.page-footer { border-top: 1px solid rgba(119,68,170,0.25); padding: 28px 48px; text-align: center; }
+.page-footer p { color: #555; font-size: 13px; }
+.page-footer a { color: #7ee8ff; text-decoration: none; }
+@media (max-width: 900px) { .container { padding: 28px 20px 60px; } .page-header { padding: 20px 20px; } .two-col { grid-template-columns: 1fr; } .croftcon-grid { grid-template-columns: repeat(2, 1fr); } .page-title { font-size: 28px; } }
+/* CROFTCON prompt label colors */
+.prompt-box { white-space: normal !important; }
+.prompt-line { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05); line-height: 1.7; }
+.prompt-line:last-child { border-bottom: none; }
+.prompt-tag { font-size: 12px; font-weight: 800; font-family: 'Courier New', monospace; padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); white-space: nowrap; flex-shrink: 0; margin-top: 2px; letter-spacing: 0.5px; }
+.pt-c1 { background: rgba(124,58,237,0.25); color: #a78bfa; border-color: rgba(124,58,237,0.4); }
+.pt-r  { background: rgba(37,99,235,0.25);  color: #60a5fa; border-color: rgba(37,99,235,0.4); }
+.pt-o1 { background: rgba(5,150,105,0.25);  color: #34d399; border-color: rgba(5,150,105,0.4); }
+.pt-f  { background: rgba(217,119,6,0.25);  color: #fbbf24; border-color: rgba(217,119,6,0.4); }
+.pt-t  { background: rgba(220,38,38,0.25);  color: #f87171; border-color: rgba(220,38,38,0.4); }
+.pt-c2 { background: rgba(236,72,153,0.25); color: #ec4899; border-color: rgba(236,72,153,0.4); }
+.pt-o2 { background: rgba(8,145,178,0.25);  color: #22d3ee; border-color: rgba(8,145,178,0.4); }
+.pt-n  { background: rgba(101,163,13,0.25); color: #a3e635; border-color: rgba(101,163,13,0.4); }
+.prompt-text { color: #a8d8ff; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.7; white-space: pre-wrap; }
+</style>
+</head>
+<body class="hub-page">
+<header class="page-header">
+  <div class="header-inner">
+    <a href="AI for QA Knowledge Hub.html" class="back-link">&#8592; AI for QA Knowledge Hub</a>
+    <div class="page-title">&#128737;&#65039; Governance &amp; Safety</div>
+    <div class="page-subtitle">Policies, data handling rules, review requirements, and team-specific guidelines for responsible AI use in QA testing.</div>
+  </div>
+</header>
+<div class="container">
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="general">General</button>
+    <button class="tab-btn" data-tab="web">Web</button>
+    <button class="tab-btn" data-tab="webcontent">Web Content</button>
+    <button class="tab-btn" data-tab="appdev">App Dev</button>
+    <button class="tab-btn" data-tab="api">Backend API</button>
+    <button class="tab-btn" data-tab="bff">Front-End BFF</button>
+    <button class="tab-btn" data-tab="email">Email Campaigns</button>
+    <button class="tab-btn" data-tab="dw">Datawarehouse</button>
+    <button class="tab-btn" data-tab="telephony">Telephony</button>
+  </nav>
+
+  <!-- GENERAL TAB -->
+  <div class="tab-panel active" id="general">
+    <div class="panel-title">AI Governance &mdash; Overview</div>
+    <div class="panel-desc">Responsible AI use starts with understanding what you can and cannot share with AI tools. These guidelines protect OAT Travel customers, the company, and you.</div>
+
+    <div class="danger-box"><strong>NEVER paste production customer data, PII, payment card numbers, passwords, API keys, or confidential system credentials into any AI chat tool &mdash; including Claude, Copilot, or ChatGPT.</strong></div>
+
+    <div class="card">
+      <div class="card-title">The Four Governance Pillars</div>
+      <div class="card-body">
+        <p><strong style="color:#7ee8ff;">1. Data Safety</strong> &mdash; Control what data enters AI tools. See Data Classification card below.</p>
+        <p><strong style="color:#7ee8ff;">2. Review &amp; Approval</strong> &mdash; AI output is a starting point, not a final product. All AI-generated test artifacts must be reviewed by a human before being committed to the test suite, JIRA, or sent to stakeholders.</p>
+        <p><strong style="color:#7ee8ff;">3. Accuracy Accountability</strong> &mdash; You are responsible for the accuracy of AI output you use. If you use an AI-generated test case that contains an error, that's on the reviewer, not the AI.</p>
+        <p><strong style="color:#7ee8ff;">4. Transparency</strong> &mdash; When sharing AI-generated documents with stakeholders or adding to official documentation, note that AI assistance was used.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Data Classification &mdash; What Can You Share with AI?</div>
+      <div class="card-body">
+        <table class="data-table">
+          <thead><tr><th>Data Type</th><th>Examples</th><th>Can Share with AI?</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Publicly available content</td><td>oattravel.com page copy, public API docs, published help articles</td><td><span class="badge badge-green">Yes</span></td><td>No restrictions</td></tr>
+            <tr><td>Internal QA artifacts</td><td>Test cases, bug reports, test plans</td><td><span class="badge badge-green">Yes</span></td><td>Remove any embedded PII or credentials first</td></tr>
+            <tr><td>Functional specifications</td><td>User stories, acceptance criteria (no PII)</td><td><span class="badge badge-green">Yes</span></td><td>Remove customer references</td></tr>
+            <tr><td>System architecture docs</td><td>API schemas, data models (no credentials)</td><td><span class="badge badge-green">Yes</span></td><td>Remove connection strings, keys</td></tr>
+            <tr><td>Staging/UAT data (anonymized)</td><td>Synthetic booking IDs, test customer data</td><td><span class="badge badge-green">Yes</span></td><td>Must be clearly synthetic/anonymized</td></tr>
+            <tr><td>Employee information</td><td>Names, emails, performance data</td><td><span class="badge badge-red">No</span></td><td>PII &mdash; prohibited</td></tr>
+            <tr><td>Customer PII</td><td>Real names, emails, addresses, loyalty IDs</td><td><span class="badge badge-red">No</span></td><td>PII &mdash; prohibited</td></tr>
+            <tr><td>Production data</td><td>Real booking records, actual customer records</td><td><span class="badge badge-red">No</span></td><td>Never paste production data</td></tr>
+            <tr><td>Payment data</td><td>Credit card numbers, bank accounts</td><td><span class="badge badge-red">No</span></td><td>PCI DSS &mdash; strictly prohibited</td></tr>
+            <tr><td>System credentials</td><td>API keys, passwords, connection strings, tokens</td><td><span class="badge badge-red">No</span></td><td>Security risk &mdash; never share</td></tr>
+            <tr><td>Legal/contract documents</td><td>Vendor agreements, NDA content</td><td><span class="badge badge-red">No</span></td><td>Confidential &mdash; legal team only</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Review &amp; Approval Process</div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li>AI-generated test cases: reviewed by QA engineer for accuracy before adding to QASE</li>
+          <li>AI-generated bug reports: reviewed for correct severity and reproduction steps before submitting to JIRA</li>
+          <li>AI-generated test plans: reviewed and approved by QA lead before sharing with stakeholders</li>
+          <li>AI-generated SQL queries: reviewed by DW engineer for correctness before executing against any database</li>
+          <li>AI-generated code (unit tests, scripts): reviewed by developer for logic correctness before committing</li>
+          <li>AI-generated documentation: reviewed for accuracy, brand consistency, and completeness before publishing</li>
+          <li>Any AI output going to a customer, legal, or executive audience requires manager approval</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Incident Reporting</div>
+      <div class="card-body">
+        <div class="tip-box"><strong>If you accidentally share sensitive data with an AI tool, or notice a potential AI-related security issue, report it immediately to your team lead and the IT Security team.</strong> Early reporting prevents escalation.</div>
+        <p>What to do:</p>
+        <p>1. Stop the session immediately (close the chat tab)</p>
+        <p>2. Document what was shared (screenshot if possible, without saving sensitive content)</p>
+        <p>3. Notify your team lead within 1 hour</p>
+        <p>4. File an IT Security incident ticket within 24 hours</p>
+        <p>5. Do not attempt to &ldquo;delete&rdquo; the conversation in an AI tool and consider the issue resolved &mdash; report it</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEB TAB -->
+  <div class="tab-panel" id="web">
+    <div class="panel-title">Governance &amp; Safety &mdash; Web</div>
+    <div class="panel-desc">Specific AI usage rules and data handling guidance for the Web testing team.</div>
+    <div class="card">
+      <div class="card-title">Web Team &mdash; Data Rules</div>
+      <div class="card-body">
+        <div class="warn-box"><strong>The Web testing team works with staging and UAT environments that may contain semi-realistic data.</strong> Always verify you are using synthetic test data, not migrated production records, before pasting any data into AI tools.</div>
+        <p><strong style="color:#7ee8ff;">Safe to share:</strong></p>
+        <p>URL structures, page copy from oattravel.com, functional behavior descriptions, staging environment URLs (without credentials)</p>
+        <p>Bug reproduction steps (no PII), UI behavior descriptions, browser console errors (check for embedded tokens/credentials first), feature specifications from JIRA (no customer data)</p>
+        <p><strong style="color:#e74c3c;">Not safe:</strong></p>
+        <p>Any session tokens or auth cookies from staging, user account credentials, any data that includes real customer names/emails</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Approved AI Workflows &mdash; Web</div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li>Generate BDD scenarios using CROFTCON from user stories and acceptance criteria</li>
+          <li>Generate accessibility bug reports from axe DevTools findings</li>
+          <li>Generate Playwright test script stubs for web automation</li>
+          <li>Analyze public-facing oattravel.com page structure and suggest test coverage</li>
+          <li>Draft pre-release testing checklists for new features</li>
+          <li>Generate regression test matrices from change log descriptions</li>
+          <li>Summarize test execution results from QASE for stakeholder reports (no PII in results)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEB CONTENT TAB -->
+  <div class="tab-panel" id="webcontent">
+    <div class="panel-title">Governance &amp; Safety &mdash; Web Content</div>
+    <div class="panel-desc">Governance guidelines for using AI to assist with content QA, SEO audits, and editorial review.</div>
+    <div class="card">
+      <div class="card-title">Web Content Team &mdash; Data Rules</div>
+      <div class="card-body">
+        <div class="warn-box"><strong>Web content pages may include pricing data, tour names, and destination details that are commercially sensitive.</strong> Do not share unreleased campaign content, unannounced pricing changes, or pre-launch tour details with external AI tools.</div>
+        <p><strong style="color:#7ee8ff;">Safe:</strong> Published oattravel.com page URLs and public content, SEO metadata from live pages, link lists from published pages, editorial style guides</p>
+        <p><strong style="color:#f39c12;">Caution:</strong> Draft content (mark as internal &mdash; safe for Claude but understand it&apos;s not public), staging CMS content (anonymize any embedded test customer data)</p>
+        <p><strong style="color:#e74c3c;">Not safe:</strong> Unreleased tour pricing, acquisition cost data, strategic marketing plans, customer segmentation data</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Approved AI Workflows &mdash; Web Content</div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li>Generate content QA checklists from page type and content brief</li>
+          <li>Review submitted page copy for SEO metadata length and keyword presence</li>
+          <li>Identify broken link candidates by analyzing link lists (no customer data)</li>
+          <li>Generate batch metadata audit tables from CSV exports of titles and meta descriptions</li>
+          <li>Analyze published page structure and suggest H1/H2 improvements</li>
+          <li>Generate editorial review templates for new content types</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP DEV TAB -->
+  <div class="tab-panel" id="appdev">
+    <div class="panel-title">Governance &amp; Safety &mdash; Application Development</div>
+    <div class="panel-desc">Code, architecture, and intellectual property considerations for AI use in application development testing.</div>
+    <div class="card">
+      <div class="card-title">App Dev Team &mdash; Data &amp; IP Rules</div>
+      <div class="card-body">
+        <div class="danger-box"><strong>NEVER paste complete proprietary source code files into external AI tools.</strong> Use only targeted code snippets (methods/functions) that are necessary for the specific AI task. OAT Travel source code is confidential intellectual property.</div>
+        <p><strong style="color:#7ee8ff;">Safe:</strong> Method signatures with no proprietary business logic exposed, sanitized schema examples, publicly-available framework documentation examples, NUnit/xUnit test patterns (your own scaffolding)</p>
+        <p><strong style="color:#f39c12;">Caution:</strong> Individual method bodies (review for embedded secrets, credentials, or proprietary algorithm exposure before sharing)</p>
+        <p><strong style="color:#e74c3c;">Not safe:</strong> Complete class files or services with embedded logic, database connection strings in any form, appsettings.json or configuration files, any file containing hardcoded credentials or keys</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Approved AI Workflows &mdash; App Dev</div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li>Generate unit test stubs from method signatures shared without full implementation body</li>
+          <li>Generate NUnit test class templates for new services</li>
+          <li>Use GitHub Copilot in-IDE for test completion (no data leaves IDE in the same way)</li>
+          <li>Generate test data factory/builder patterns from domain model descriptions</li>
+          <li>Review AI-generated test code in IDE before committing &mdash; do not auto-accept all suggestions</li>
+          <li>Generate integration test plans from component interaction descriptions</li>
+          <li>Use AI to explain unfamiliar test patterns or frameworks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACKEND API TAB -->
+  <div class="tab-panel" id="api">
+    <div class="panel-title">Governance &amp; Safety &mdash; Backend API</div>
+    <div class="panel-desc">API security considerations, credential handling, and approved patterns for AI-assisted API testing.</div>
+    <div class="card">
+      <div class="card-title">Backend API Team &mdash; Security Rules</div>
+      <div class="card-body">
+        <div class="danger-box"><strong>NEVER paste real API keys, Bearer tokens, JWT tokens, client secrets, or connection strings into AI chat tools.</strong> Use placeholder values (e.g., {{API_KEY}}) in all prompts and Postman collection exports shared with AI.</div>
+        <p><strong style="color:#7ee8ff;">Safe:</strong> API endpoint paths (without auth credentials), JSON response bodies from sandbox (verified to contain no PII), OpenAPI/Swagger spec excerpts (review for embedded credentials), HTTP status codes and error messages</p>
+        <p><strong style="color:#7ee8ff;">Safe for Postman:</strong> Share Postman collection JSON with variables referenced as {{variable_name}} &mdash; ensure all actual credential values are in Postman environment files, not in the collection</p>
+        <p><strong style="color:#e74c3c;">Not safe:</strong> Actual Bearer tokens (even if &ldquo;just for testing&rdquo;), API keys from any environment, OAuth client secrets, database connection strings</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Approved AI Workflows &mdash; Backend API</div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li>Generate Postman collection structures from API endpoint descriptions</li>
+          <li>Generate pm.test() assertion scripts from response schema examples</li>
+          <li>Generate API test scenario coverage matrices from OpenAPI specs</li>
+          <li>Draft API testing checklists for new endpoint releases</li>
+          <li>Generate Newman CI/CD pipeline configuration from collection descriptions</li>
+          <li>Analyze API error response patterns and suggest test coverage improvements</li>
+          <li>Generate API contract testing specs from consumer/provider descriptions</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRONT-END BFF TAB -->
+  <div class="tab-panel" id="bff">
+    <div class="panel-title">Governance &amp; Safety &mdash; Front-End BFF</div>
+    <div class="panel-desc">Governance for BFF layer testing including architecture exposure, upstream credential handling, and transformation test data.</div>
+    <div class="card">
+      <div class="card-title">BFF Team &mdash; Architecture &amp; Data Rules</div>
+      <div class="card-body">
+        <div class="warn-box"><strong>The BFF layer sits between the frontend and backend services.</strong> Documentation of BFF architecture (API routes, transformation logic, downstream dependencies) is internal and should not be shared verbatim with external AI tools. Share patterns and structures, not complete architecture documents.</div>
+        <p><strong style="color:#7ee8ff;">Safe:</strong> Anonymized request/response payload examples (all IDs replaced with test values), transformation rule descriptions in plain English, BFF error handling behavior descriptions, WireMock stub configurations (no real backend URLs/credentials)</p>
+        <p><strong style="color:#f39c12;">Caution:</strong> BFF endpoint route structure (internal architecture &mdash; share with AI only patterns, not the full route map), downstream service names (use generic terms like &ldquo;Trip Content API&rdquo; not internal hostnames)</p>
+        <p><strong style="color:#e74c3c;">Not safe:</strong> Internal service hostnames, downstream API keys or credentials passed through BFF, any config with real connection details</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Approved AI Workflows &mdash; Front-End BFF</div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li>Generate BFF transformation test data tables from field mapping descriptions</li>
+          <li>Generate BFF resilience test scenarios from dependency descriptions</li>
+          <li>Create WireMock stub examples for downstream API mocking</li>
+          <li>Generate data transformation edge case test matrices</li>
+          <li>Draft BFF integration test plans from component architecture descriptions</li>
+          <li>Analyze BFF response schemas and suggest field validation test coverage</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL CAMPAIGNS TAB -->
+  <div class="tab-panel" id="email">
+    <div class="panel-title">Governance &amp; Safety &mdash; Email Campaigns</div>
+    <div class="panel-desc">Campaign confidentiality, customer data protection, and approved AI workflows for marketing email QA.</div>
+    <div class="card">
+      <div class="card-title">Email Campaigns Team &mdash; Data Rules</div>
+      <div class="card-body">
+        <div class="warn-box"><strong>Marketing email campaigns may contain commercially sensitive information including unreleased promotions, pricing, and campaign strategies.</strong> Treat draft campaign HTML and copy as confidential internal content.</div>
+        <p><strong style="color:#7ee8ff;">Safe:</strong> Published email HTML (after the campaign has sent), generic email template structures (no campaign-specific copy), UTM parameter formats and naming conventions, rendering checklist templates</p>
+        <p><strong style="color:#f39c12;">Caution:</strong> Pre-launch campaign HTML (safe for Claude/Copilot but treat as confidential &mdash; do not share with external/public tools), seed list email addresses (use only test addresses)</p>
+        <p><strong style="color:#e74c3c;">Not safe:</strong> Customer list data of any kind (even &ldquo;anonymized&rdquo; segment counts can be sensitive), Salesforce Marketing Cloud API credentials or tokens, customer email addresses or subscriber IDs, suppression list content</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Approved AI Workflows &mdash; Email Campaigns</div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li>Generate QA checklists for campaign type (promotional, transactional, triggered)</li>
+          <li>Review campaign HTML for Outlook rendering issues and CSS incompatibilities</li>
+          <li>Generate UTM parameter audit tables from provided link lists</li>
+          <li>Draft subject line and preheader review criteria for upcoming campaigns</li>
+          <li>Generate cross-client rendering test matrices (no actual customer data needed)</li>
+          <li>Analyze email HTML structure for accessibility improvements (50+ audience)</li>
+          <li>Create campaign regression test templates for recurring campaign types</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATAWAREHOUSE TAB -->
+  <div class="tab-panel" id="dw">
+    <div class="panel-title">Governance &amp; Safety &mdash; Datawarehouse</div>
+    <div class="panel-desc">Critical data handling rules for DW testing &mdash; protecting customer data, ensuring read-only access, and governing AI use with data queries.</div>
+    <div class="card">
+      <div class="card-title">Datawarehouse Team &mdash; Critical Data Rules</div>
+      <div class="card-body">
+        <div class="danger-box"><strong>The OAT Travel datawarehouse contains real customer data, booking history, and financial records. NEVER paste actual DW query results, data extracts, or row-level data into any AI tool.</strong> Share only schemas, table structures, and anonymized/synthetic example rows.</div>
+        <p><strong style="color:#7ee8ff;">Safe:</strong> Table schema definitions (column names, data types, constraints &mdash; no actual data values), anonymized example rows with realistic but synthetic data (e.g., booking_id: &lsquo;test-guid-001&rsquo;), SQL query logic descriptions in plain English, ETL pipeline descriptions without connection strings</p>
+        <p><strong style="color:#f39c12;">Caution:</strong> Row count summaries (safe if no customer-identifying information), data quality metric summaries (aggregated only, no individual records)</p>
+        <p><strong style="color:#e74c3c;">Not safe:</strong> Any row-level customer data (names, emails, booking details), financial transaction amounts tied to individual customers, query results from production or staging that contain real customer data, database connection strings or credentials</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Approved AI Workflows &mdash; Datawarehouse</div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li>Generate SQL validation query templates from table schema and business rule descriptions</li>
+          <li>Create ETL test plans from pipeline architecture descriptions (no connection details)</li>
+          <li>Generate data quality check frameworks from data domain descriptions</li>
+          <li>Draft DW testing checklists for new table or data source onboarding</li>
+          <li>Generate reconciliation query patterns from source-to-target field mappings</li>
+          <li>Create dbt test patterns for specific data quality dimensions</li>
+          <li>Analyze data quality failure patterns and suggest root cause investigation queries</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELEPHONY TAB -->
+  <div class="tab-panel" id="telephony">
+    <div class="panel-title">Governance &amp; Safety &mdash; Telephony (Genesys)</div>
+    <div class="panel-desc">Call recording data, customer call data, and Genesys configuration governance for AI use in telephony testing.</div>
+    <div class="card">
+      <div class="card-title">Telephony Team &mdash; Data &amp; Privacy Rules</div>
+      <div class="card-body">
+        <div class="danger-box"><strong>Call recordings contain both voice data and customer PII. NEVER share call recording content, transcripts, or any data extracted from call recordings with AI tools without explicit legal and privacy approval.</strong> Call data is subject to CCPA and other privacy regulations.</div>
+        <p><strong style="color:#7ee8ff;">Safe:</strong> IVR flow descriptions in plain English, Genesys Architect flow diagrams (exported as images/PDFs &mdash; internal configuration, not customer data), DTMF menu structure descriptions, routing rule logic descriptions (no customer data)</p>
+        <p><strong style="color:#f39c12;">Caution:</strong> Call queue metrics (anonymized aggregate data only &mdash; no individual call records), Genesys skill group names and routing rules (internal configuration &mdash; use generic descriptions with AI tools)</p>
+        <p><strong style="color:#e74c3c;">Not safe:</strong> Call recordings or transcripts of any kind, call detail records (CDR) with customer phone numbers, ANI (Automatic Number Identification) data, customer call history or interaction records, Genesys API keys or integration tokens</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Approved AI Workflows &mdash; Telephony</div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li>Generate IVR call flow test matrices from Architect flow descriptions</li>
+          <li>Create DTMF path test case tables from menu structure descriptions</li>
+          <li>Generate skills-based routing test scenarios from routing rule descriptions</li>
+          <li>Draft telephony QA checklists for new IVR flow deployments</li>
+          <li>Generate call recording verification checklists (verify recording starts/stops &mdash; not analyzing content)</li>
+          <li>Create regression test matrices for IVR flow changes</li>
+          <li>Draft agent routing verification test scenarios for queue configuration changes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.container -->
+
+<footer class="page-footer">
+  <p>AI for QA Knowledge Hub &middot; OAT Travel SQA &middot; <a href="AI for QA Knowledge Hub.html">&#8592; Back to Hub</a></p>
+</footer>
+
+<script src="hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI for QA Knowledge Hub</title>
+<style>
+  .hub-page * { margin: 0; padding: 0; box-sizing: border-box; }
+  body.hub-page {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0d0025;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .hub {
+    width: 1320px;
+    max-width: 100%;
+    background:
+      radial-gradient(ellipse at 30% 40%, #6a0dad88 0%, #1a0050 40%, #0a0020 70%),
+      radial-gradient(ellipse at 80% 60%, #cc2200cc 0%, #880000 40%, transparent 70%);
+    background-color: #0d0025;
+    border-radius: 18px;
+    border: 1.5px solid #7744aa55;
+    padding: 48px 60px 44px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Light rays */
+  .rays {
+    position: absolute; inset: 0; pointer-events: none; border-radius: 18px; overflow: hidden;
+  }
+  .rays svg { width: 100%; height: 100%; opacity: 0.35; }
+
+  /* Header */
+  .header {
+    display: flex; align-items: center; gap: 18px;
+    margin-bottom: 50px; position: relative; z-index: 2;
+  }
+  .header h1 {
+    font-size: 64px; font-weight: 900; color: #fff;
+    text-shadow: 0 2px 24px #a060ff88;
+    letter-spacing: -1px; line-height: 1;
+  }
+  .header .sub {
+    font-size: 18px; font-weight: 700; color: #ddd;
+    letter-spacing: 6px; margin-top: 4px;
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px 40px;
+    position: relative; z-index: 2;
+    margin-bottom: 50px;
+  }
+
+  /* Card link */
+  .card {
+    display: flex; align-items: center; gap: 18px;
+    text-decoration: none;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(126,232,255,0.4);
+    transform: translateY(-3px);
+  }
+
+  .icon-wrap {
+    flex-shrink: 0; width: 72px; height: 72px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .card-label {
+    font-size: 22px; font-weight: 700; color: #7ee8ff;
+    line-height: 1.25;
+    text-shadow: 0 0 12px #44bbff66;
+  }
+
+  .CROFT-CON-label { display: flex; flex-direction: column; }
+  .CROFT-CON-label .top { font-size: 26px; font-weight: 900; color: #7ee8ff; letter-spacing: 1px; text-shadow: 0 0 12px #44bbff66; }
+  .CROFT-CON-label .btm { font-size: 18px; font-weight: 600; color: #7ee8ff; text-shadow: 0 0 12px #44bbff66; }
+
+  /* Tagline */
+  .tagline {
+    text-align: center;
+    font-size: 48px; font-weight: 800; color: #fff;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 32px #ffffff44;
+    position: relative; z-index: 2;
+  }
+</style>
+</head>
+<body class="hub-page">
+<div class="hub">
+
+  <div class="rays">
+    <svg viewBox="0 0 1320 860" preserveAspectRatio="none">
+      <line x1="900" y1="0" x2="200" y2="860" stroke="#ff4400" stroke-width="18" opacity="0.4"/>
+      <line x1="1000" y1="0" x2="300" y2="860" stroke="#ff6600" stroke-width="10" opacity="0.3"/>
+      <line x1="1100" y1="0" x2="500" y2="860" stroke="#ff3300" stroke-width="14" opacity="0.35"/>
+      <line x1="1200" y1="100" x2="600" y2="860" stroke="#ff5500" stroke-width="8" opacity="0.25"/>
+      <line x1="820" y1="0" x2="100" y2="860" stroke="#ff2200" stroke-width="6" opacity="0.2"/>
+      <line x1="1050" y1="0" x2="400" y2="860" stroke="#ff7700" stroke-width="20" opacity="0.18"/>
+    </svg>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div style="width:90px;height:90px;flex-shrink:0;">
+      <svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="62" cy="28" r="18" fill="none" stroke="#fff" stroke-width="3.5"/>
+        <circle cx="62" cy="28" r="10" fill="none" stroke="#fff" stroke-width="3"/>
+        <rect x="59.5" y="6" width="5" height="8" rx="2" fill="#fff"/>
+        <rect x="59.5" y="42" width="5" height="8" rx="2" fill="#fff"/>
+        <rect x="40" y="25.5" width="8" height="5" rx="2" fill="#fff"/>
+        <rect x="76" y="25.5" width="8" height="5" rx="2" fill="#fff"/>
+        <rect x="45" y="12" width="8" height="5" rx="2" fill="#fff" transform="rotate(45 49 14.5)"/>
+        <rect x="72" y="38" width="8" height="5" rx="2" fill="#fff" transform="rotate(45 76 40.5)"/>
+        <rect x="72" y="12" width="8" height="5" rx="2" fill="#fff" transform="rotate(-45 76 14.5)"/>
+        <rect x="45" y="38" width="8" height="5" rx="2" fill="#fff" transform="rotate(-45 49 40.5)"/>
+        <ellipse cx="34" cy="44" rx="18" ry="20" fill="#fff" opacity="0.95"/>
+        <rect x="26" y="60" width="16" height="5" rx="2" fill="#fff"/>
+        <rect x="27" y="65" width="14" height="4" rx="2" fill="#ddd"/>
+        <rect x="28" y="69" width="12" height="5" rx="2.5" fill="#f5c518"/>
+        <rect x="30" y="74" width="8" height="4" rx="2" fill="#f5c518"/>
+        <line x1="34" y1="36" x2="34" y2="56" stroke="#00ccff" stroke-width="2"/>
+        <line x1="28" y1="44" x2="40" y2="44" stroke="#00ccff" stroke-width="2"/>
+        <circle cx="34" cy="36" r="2.5" fill="#00ccff"/>
+        <circle cx="28" cy="44" r="2" fill="#00ccff"/>
+        <circle cx="40" cy="44" r="2" fill="#00ccff"/>
+        <circle cx="34" cy="52" r="2" fill="#00ccff"/>
+      </svg>
+    </div>
+    <div>
+      <h1>AI for QA</h1>
+      <div class="sub">KNOWLEDGE HUB</div>
+    </div>
+  </div>
+
+  <!-- Grid -->
+  <div class="grid">
+
+    <!-- 1. AI Testing Guides -->
+    <a class="card" href="AI-Testing-Guides.html">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="6" width="40" height="52" rx="5" fill="#2ecc71" opacity="0.15"/>
+          <rect x="8" y="6" width="40" height="52" rx="5" stroke="#2ecc71" stroke-width="2.5"/>
+          <rect x="20" y="2" width="20" height="10" rx="4" fill="#27ae60"/>
+          <rect x="24" y="5" width="12" height="4" rx="2" fill="#fff" opacity="0.7"/>
+          <line x1="16" y1="24" x2="44" y2="24" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="16" y1="33" x2="44" y2="33" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="16" y1="42" x2="36" y2="42" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="46" cy="46" r="12" fill="#f39c12"/>
+          <polyline points="40,46 44,51 52,41" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="card-label">AI Testing<br>Guides</div>
+    </a>
+
+    <!-- 2. AI Tools & Platforms -->
+    <a class="card" href="AI-Tools-Platforms.html">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="12" r="7" fill="#fff" opacity="0.95"/>
+          <circle cx="10" cy="40" r="7" fill="#fff" opacity="0.95"/>
+          <circle cx="54" cy="40" r="7" fill="#fff" opacity="0.95"/>
+          <circle cx="32" cy="55" r="7" fill="#fff" opacity="0.95"/>
+          <line x1="32" y1="19" x2="10" y2="33" stroke="#fff" stroke-width="2.5" opacity="0.8"/>
+          <line x1="32" y1="19" x2="54" y2="33" stroke="#fff" stroke-width="2.5" opacity="0.8"/>
+          <line x1="10" y1="47" x2="32" y2="48" stroke="#fff" stroke-width="2.5" opacity="0.8"/>
+          <line x1="54" y1="47" x2="32" y2="48" stroke="#fff" stroke-width="2.5" opacity="0.8"/>
+          <line x1="10" y1="36" x2="54" y2="36" stroke="#fff" stroke-width="2" opacity="0.5" stroke-dasharray="4 3"/>
+          <circle cx="32" cy="12" r="3" fill="#00ccff"/>
+          <circle cx="10" cy="40" r="3" fill="#00ccff"/>
+          <circle cx="54" cy="40" r="3" fill="#00ccff"/>
+          <circle cx="32" cy="55" r="3" fill="#00ccff"/>
+        </svg>
+      </div>
+      <div class="card-label">AI Tools &<br>Platforms</div>
+    </a>
+
+    <!-- 3. CROFT-CON Prompting -->
+    <a class="card" href="CROFT-CON-Prompting.html">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="34" r="24" fill="#c0392b" opacity="0.2"/>
+          <circle cx="30" cy="34" r="24" stroke="#c0392b" stroke-width="2.5"/>
+          <circle cx="30" cy="34" r="16" stroke="#c0392b" stroke-width="2.5"/>
+          <circle cx="30" cy="34" r="8" fill="#c0392b" opacity="0.7"/>
+          <circle cx="30" cy="34" r="8" stroke="#c0392b" stroke-width="2"/>
+          <circle cx="48" cy="18" r="13" fill="#c0392b"/>
+          <text x="48" y="23" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="Arial">C</text>
+          <rect x="38" y="28" width="22" height="14" rx="4" fill="#fff" opacity="0.9"/>
+          <polygon points="42,42 38,48 46,42" fill="#fff" opacity="0.9"/>
+        </svg>
+      </div>
+      <div class="CROFT-CON-label">
+        <span class="top">CROFT-CON</span>
+        <span class="btm">Prompting</span>
+      </div>
+    </a>
+
+    <!-- 4. Governance & Safety -->
+    <a class="card" href="Governance-Safety.html">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 6 L54 16 L54 34 C54 46 44 56 32 60 C20 56 10 46 10 34 L10 16 Z" fill="#2980b9" opacity="0.25"/>
+          <path d="M32 6 L54 16 L54 34 C54 46 44 56 32 60 C20 56 10 46 10 34 L10 16 Z" stroke="#2980b9" stroke-width="2.5"/>
+          <polyline points="22,33 29,40 43,26" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="card-label">Governance &<br>Safety</div>
+    </a>
+
+    <!-- 5. Use Cases & Demos -->
+    <a class="card" href="Use-Cases-Demos.html">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="32" cy="28" rx="16" ry="18" fill="#e67e22" opacity="0.3"/>
+          <ellipse cx="32" cy="28" rx="16" ry="18" stroke="#e67e22" stroke-width="2.5"/>
+          <ellipse cx="32" cy="28" rx="10" ry="12" fill="#f39c12" opacity="0.5"/>
+          <rect x="25" y="43" width="14" height="4" rx="2" fill="#e67e22"/>
+          <rect x="26" y="47" width="12" height="4" rx="2" fill="#d4ac0d"/>
+          <rect x="28" y="51" width="8" height="4" rx="2" fill="#d4ac0d"/>
+          <path d="M28 28 Q32 22 36 28" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <line x1="32" y1="6" x2="32" y2="2" stroke="#f39c12" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="48" y1="12" x2="51" y2="9" stroke="#f39c12" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="16" y1="12" x2="13" y2="9" stroke="#f39c12" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="52" y1="28" x2="56" y2="28" stroke="#f39c12" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="12" y1="28" x2="8" y2="28" stroke="#f39c12" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="card-label">Demos, Tutorials <br> & Use Cases</div>
+    </a>
+
+    <!-- 6. Best Practices -->
+    <a class="card" href="Best-Practices.html">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="10" width="52" height="36" rx="4" fill="#8B6914" opacity="0.2"/>
+          <rect x="6" y="10" width="52" height="36" rx="4" stroke="#d4ac0d" stroke-width="2.5"/>
+          <line x1="32" y1="46" x2="32" y2="58" stroke="#d4ac0d" stroke-width="3" stroke-linecap="round"/>
+          <line x1="20" y1="58" x2="44" y2="58" stroke="#d4ac0d" stroke-width="3" stroke-linecap="round"/>
+          <line x1="6" y1="18" x2="58" y2="18" stroke="#d4ac0d" stroke-width="2"/>
+          <circle cx="32" cy="30" r="9" fill="#f5c518" opacity="0.8"/>
+          <rect x="29" y="38" width="6" height="2.5" rx="1" fill="#d4ac0d"/>
+          <rect x="30" y="40" width="4" height="2" rx="1" fill="#d4ac0d"/>
+          <line x1="32" y1="19" x2="32" y2="17" stroke="#f5c518" stroke-width="1.5"/>
+          <line x1="40" y1="22" x2="42" y2="20" stroke="#f5c518" stroke-width="1.5"/>
+          <line x1="24" y1="22" x2="22" y2="20" stroke="#f5c518" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="card-label">Best<br>Practices</div>
+    </a>
+
+  </div>
+
+  <!-- Tagline -->
+  <div class="tagline">Learn &bull; Innovate &bull; Automate</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1025 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CROFT-CON Tone Library — AI for QA Knowledge Hub</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #0d0025; color: #fff; min-height: 100vh; }
+
+/* ── Header ── */
+.page-header { background: linear-gradient(135deg, #1a0050 0%, #0a001a 100%); border-bottom: 2px solid rgba(119,68,170,0.5); padding: 28px 48px; position: relative; overflow: hidden; }
+.page-header::before { content: ''; position: absolute; top: 0; right: 0; width: 60%; height: 100%; background: radial-gradient(ellipse at 80% 50%, rgba(0,188,212,0.12) 0%, transparent 70%); pointer-events: none; }
+.header-inner { max-width: 1280px; margin: 0 auto; position: relative; z-index: 2; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: #7ee8ff; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 1px; opacity: 0.85; transition: opacity 0.2s; margin-bottom: 14px; }
+.back-link:hover { opacity: 1; }
+.page-title { font-size: 40px; font-weight: 900; color: #fff; text-shadow: 0 2px 24px rgba(0,188,212,0.5); letter-spacing: -0.5px; }
+.page-subtitle { font-size: 15px; color: #aaa; margin-top: 6px; font-weight: 400; }
+
+/* ── Layout ── */
+.container { max-width: 1280px; margin: 0 auto; padding: 40px 48px 80px; }
+
+/* ── Tip box ── */
+.tip-box { background: rgba(126,232,255,0.07); border-left: 3px solid #7ee8ff; border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 24px; font-size: 14px; color: #ccc; line-height: 1.6; }
+.tip-box strong { color: #7ee8ff; }
+
+/* ── Page-level heading bar ── */
+.page-heading-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; background: linear-gradient(135deg, rgba(0,188,212,0.1) 0%, rgba(0,150,136,0.06) 100%); border: 1px solid rgba(0,188,212,0.28); border-radius: 12px; padding: 16px 22px; margin-bottom: 32px; }
+.page-heading-left { display: flex; align-items: center; gap: 14px; }
+.page-heading-icon { font-size: 28px; line-height: 1; flex-shrink: 0; }
+.page-heading-title { font-size: 22px; font-weight: 900; color: #fff; letter-spacing: -0.3px; line-height: 1.2; }
+.page-heading-sub { font-size: 12px; color: #888; margin-top: 3px; }
+.page-heading-btns { display: flex; gap: 8px; }
+.expand-btn { background: rgba(0,188,212,0.12); border: 1px solid rgba(0,188,212,0.3); color: #7ee8ff; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 6px; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+.expand-btn:hover { background: rgba(0,188,212,0.22); border-color: rgba(0,188,212,0.55); }
+
+/* ── Section wrapper (accordion) ── */
+.section-wrapper { margin-bottom: 20px; }
+.section-toggle-bar { display: flex; align-items: center; justify-content: space-between; border-radius: 10px; padding: 14px 20px; cursor: pointer; user-select: none; transition: opacity 0.2s; }
+.section-toggle-bar:hover { opacity: 0.88; }
+.section-toggle-left { display: flex; align-items: center; gap: 12px; }
+.section-toggle-icon { font-size: 22px; line-height: 1; }
+.section-toggle-title { font-size: 18px; font-weight: 900; color: #fff; }
+.section-toggle-meta { font-size: 11px; opacity: 0.65; margin-top: 2px; }
+.section-chevron { font-size: 13px; font-weight: 700; transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); flex-shrink: 0; opacity: 0.75; }
+.section-wrapper.open .section-chevron { transform: rotate(180deg); }
+
+/* Accordion body */
+.section-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s cubic-bezier(0.4,0,0.2,1); }
+.section-wrapper.open .section-body { grid-template-rows: 1fr; }
+.section-body-inner { overflow: hidden; padding: 0 2px; }
+.section-body-inner-pad { padding-top: 16px; padding-bottom: 4px; }
+
+/* Section color themes */
+.section-analysis .section-toggle-bar  { background: linear-gradient(135deg, rgba(93,173,226,0.14) 0%, rgba(52,152,219,0.08) 100%); border: 1px solid rgba(93,173,226,0.32); }
+.section-leadership .section-toggle-bar { background: linear-gradient(135deg, rgba(241,196,15,0.12) 0%, rgba(230,126,34,0.07) 100%); border: 1px solid rgba(241,196,15,0.3); }
+.section-people .section-toggle-bar    { background: linear-gradient(135deg, rgba(46,204,113,0.12) 0%, rgba(26,188,156,0.07) 100%); border: 1px solid rgba(46,204,113,0.3); }
+.section-style .section-toggle-bar     { background: linear-gradient(135deg, rgba(160,96,255,0.14) 0%, rgba(119,68,170,0.08) 100%); border: 1px solid rgba(160,96,255,0.32); }
+
+/* ── Tone card grid ── */
+.tones-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 20px; }
+
+/* ── Individual tone card ── */
+.tone-card { background: rgba(0,188,212,0.05); border: 1px solid rgba(0,188,212,0.22); border-radius: 12px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; transition: border-color 0.2s, background 0.2s; }
+.tone-card:hover { background: rgba(0,188,212,0.09); border-color: rgba(0,188,212,0.45); }
+.tone-card-header { display: flex; align-items: flex-start; gap: 14px; }
+.tone-icon { width: 42px; height: 42px; border-radius: 10px; background: rgba(0,188,212,0.13); border: 1px solid rgba(0,188,212,0.3); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.tone-title-block { flex: 1; }
+.tone-title { font-size: 16px; font-weight: 900; color: #fff; line-height: 1.3; }
+.tone-num { font-size: 10px; font-weight: 700; color: #555; letter-spacing: 1px; margin-bottom: 3px; }
+.tone-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+
+/* Group badges */
+.badge-analysis  { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap; background: rgba(93,173,226,0.16); color: #85c1e9; border: 1px solid rgba(93,173,226,0.38); }
+.badge-leadership { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap; background: rgba(241,196,15,0.14); color: #f7dc6f; border: 1px solid rgba(241,196,15,0.38); }
+.badge-people    { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap; background: rgba(46,204,113,0.14); color: #82e0aa; border: 1px solid rgba(46,204,113,0.35); }
+.badge-style     { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap; background: rgba(160,96,255,0.16); color: #c39bd3; border: 1px solid rgba(160,96,255,0.38); }
+.also-in { display: inline-block; font-size: 10px; color: #777; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 99px; padding: 1px 8px; font-style: italic; }
+
+/* Use-when description */
+.tone-desc { font-size: 13px; color: #bbb; line-height: 1.65; }
+
+/* Quick prompts section */
+.section-label { font-size: 11px; font-weight: 700; color: #26c6da; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+.quick-prompt-list { display: flex; flex-direction: column; gap: 6px; }
+.quick-prompt { background: rgba(0,0,0,0.3); border: 1px solid rgba(0,188,212,0.18); border-radius: 7px; padding: 9px 13px; font-family: 'Courier New', monospace; font-size: 11.5px; color: #7ee8ff; line-height: 1.6; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.quick-prompt:hover { border-color: rgba(0,188,212,0.45); background: rgba(0,188,212,0.08); }
+.quick-prompt-hint { font-size: 10px; color: #444; margin-top: 2px; font-style: italic; text-align: right; }
+
+/* CROFT-CON T: phrase */
+.phrase-label { font-size: 11px; font-weight: 700; color: #a060ff; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+.phrase-box { background: rgba(0,0,0,0.4); border: 1px solid rgba(126,232,255,0.2); border-radius: 8px; padding: 12px 16px; font-family: 'Courier New', monospace; font-size: 12px; color: #a8d8ff; line-height: 1.75; white-space: pre-wrap; cursor: pointer; transition: border-color 0.2s; }
+.phrase-box:hover { border-color: rgba(126,232,255,0.45); }
+.phrase-hint { font-size: 10px; color: #444; margin-top: 4px; font-style: italic; text-align: right; }
+
+/* ── Footer ── */
+.page-footer { border-top: 1px solid rgba(119,68,170,0.25); padding: 28px 48px; text-align: center; }
+.page-footer p { color: #555; font-size: 13px; }
+.page-footer a { color: #7ee8ff; text-decoration: none; }
+
+@media (max-width: 900px) {
+  .container { padding: 28px 20px 60px; }
+  .page-header { padding: 20px 20px; }
+  .tones-grid { grid-template-columns: 1fr; }
+  .page-title { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ HEADER ══════════════════ -->
+<header class="page-header">
+  <div class="header-inner">
+    <a href="CROFT-CON-Prompting.html" class="back-link">&#8592; CROFT-CON Prompting</a>
+    <div class="page-title">&#127897;&#65039; T &mdash; Tone Library</div>
+    <div class="page-subtitle">Pre-built tone directives for the <strong>T (Tone)</strong> element of CROFT-CON &mdash; copy the T: phrase directly into your prompt, or use Quick Prompts for instant standalone use. 25 tones across 4 groups covering analysis, leadership, relationships, and communication style.</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- How-to tip -->
+  <div class="tip-box">
+    <strong>Two ways to use this page:</strong>
+    &nbsp;&#9312;&nbsp;<strong>Quick Prompts</strong> &mdash; standalone prompts you can copy and run directly in Copilot or Claude without a full CROFT-CON structure. Click any Quick Prompt to copy it.
+    &nbsp;&#9313;&nbsp;<strong>CROFT-CON T: Phrase</strong> &mdash; the value you paste after <code style="color:#a060ff;">T (Tone):</code> inside a structured CROFT-CON prompt. Click the phrase box to copy it.
+  </div>
+
+  <!-- Page heading bar -->
+  <div class="page-heading-bar">
+    <div class="page-heading-left">
+      <span class="page-heading-icon">&#127897;&#65039;</span>
+      <div>
+        <div class="page-heading-title">Tone Library &mdash; 25 Tones &middot; 4 Groups</div>
+        <div class="page-heading-sub">Analysis &amp; Accuracy &middot; Leadership &amp; Authority &middot; People &amp; Relationships &middot; Communication &amp; Style</div>
+      </div>
+    </div>
+    <div class="page-heading-btns">
+      <button class="expand-btn" onclick="expandAll()">&#9660; Expand All</button>
+      <button class="expand-btn" onclick="collapseAll()">&#9650; Collapse All</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       GROUP 1: ANALYSIS & ACCURACY (5 tones)
+  ══════════════════════════════════════════ -->
+  <div class="section-wrapper section-analysis collapsed" id="section-analysis">
+    <div class="section-toggle-bar" onclick="toggleSection('section-analysis')">
+      <div class="section-toggle-left">
+        <span class="section-toggle-icon">&#128300;</span>
+        <div>
+          <div class="section-toggle-title">Analysis &amp; Accuracy</div>
+          <div class="section-toggle-meta">5 tones &middot; Analytical &middot; Critical &middot; Data-driven &middot; Neutral &middot; Skeptical</div>
+        </div>
+      </div>
+      <span class="section-chevron">&#9660;</span>
+    </div>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <div class="section-body-inner-pad">
+          <div class="tones-grid">
+
+            <!-- TN-01: Analytical -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#128202;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-01</div>
+                  <div class="tone-title">Analytical</div>
+                  <div class="tone-badges"><span class="badge-analysis">Analysis &amp; Accuracy</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when you want structured reasoning, tradeoffs, and crisp analysis. Best for problem breakdowns, root-cause analysis, risk evaluation, and decision memos where logic and evidence must drive the output.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Analyze the root causes of [issue] and rank the top 3 by likelihood and impact."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Compare option A vs B for [decision]. Provide pros/cons and a recommendation."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Evaluate risks for [project] across people/process/tech with mitigations."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Analytical — use structured reasoning throughout. Present evidence-based tradeoffs, rank findings by impact, and deliver crisp conclusions without editorializing.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-10: Critical -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#128269;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-10</div>
+                  <div class="tone-title">Critical</div>
+                  <div class="tone-badges"><span class="badge-analysis">Analysis &amp; Accuracy</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when the goal is to stress-test an idea, find weaknesses, or challenge assumptions. Best for pre-mortems, design reviews, plan evaluations, and preparing a proposal to withstand scrutiny.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Critically evaluate this plan and identify the three most significant risks or flaws: [paste]."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Play devil's advocate on [decision] — what are the strongest arguments against it?"</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Review [proposal] for logical gaps, unstated assumptions, and potential failure points."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Critical — approach this with a constructive but rigorous mindset. Identify assumptions, surface weaknesses, and challenge conclusions that lack sufficient evidence. The goal is to make the work stronger.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-11: Data-driven -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#128200;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-11</div>
+                  <div class="tone-title">Data-driven</div>
+                  <div class="tone-badges"><span class="badge-analysis">Analysis &amp; Accuracy</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when quantification, metrics, and evidence must anchor every claim. Best for performance reviews, business cases, impact reports, and any communication where "because the data says so" is the required standard.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Summarize the key findings from [data/report] with supporting metrics and a clear so-what."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Write a business case for [initiative] built around measurable outcomes and ROI."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Turn these raw numbers into a narrative that explains what the data means and what to do next: [paste]."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Data-driven — ground every claim in evidence. Cite figures, metrics, or observations where available. Avoid assertions that cannot be supported; flag where data is absent or assumptions are required.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-20: Neutral -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#9878;&#65039;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-20</div>
+                  <div class="tone-title">Neutral</div>
+                  <div class="tone-badges"><span class="badge-analysis">Analysis &amp; Accuracy</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when the output must be balanced, unbiased, and free from advocacy. Best for briefing documents, options papers, issue summaries, and any content that will be used to inform a decision without influencing it.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Summarize the arguments for and against [position] without taking a side."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Write a neutral briefing note on [topic] presenting all major perspectives equally."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Rewrite this opinion piece as a balanced, neutral summary of the key points: [paste]."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Neutral — present information without advocacy or bias. Give equal weight to competing views, avoid loaded language, and do not signal a preferred outcome. Let the facts stand on their own.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-23: Skeptical -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#129320;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-23</div>
+                  <div class="tone-title">Skeptical</div>
+                  <div class="tone-badges"><span class="badge-analysis">Analysis &amp; Accuracy</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when healthy doubt and probing questions are more valuable than accepting claims at face value. Best for vendor evaluations, requirements reviews, risk workshops, and any situation where "too good to be true" needs pressure-testing.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Review this vendor proposal with a skeptical eye — what claims need verification and what's missing? [paste]."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Generate the hard questions a skeptical stakeholder would ask about [plan/proposal]."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Identify where this business case overpromises or lacks supporting evidence: [paste]."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Skeptical — approach with constructive doubt. Question claims that lack evidence, identify where assumptions are dressed as facts, and surface what has not been addressed. The goal is rigor, not cynicism.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+          </div><!-- /tones-grid -->
+        </div>
+      </div>
+    </div>
+  </div><!-- /section-analysis -->
+
+  <!-- ══════════════════════════════════════════
+       GROUP 2: LEADERSHIP & AUTHORITY (8 tones)
+  ══════════════════════════════════════════ -->
+  <div class="section-wrapper section-leadership collapsed" id="section-leadership">
+    <div class="section-toggle-bar" onclick="toggleSection('section-leadership')">
+      <div class="section-toggle-left">
+        <span class="section-toggle-icon">&#128081;</span>
+        <div>
+          <div class="section-toggle-title">Leadership &amp; Authority</div>
+          <div class="section-toggle-meta">8 tones &middot; Assertive &middot; Confident &middot; Direct &middot; Encouraging* &middot; Executive &middot; Persuasive &middot; Strategic &middot; Urgent</div>
+        </div>
+      </div>
+      <span class="section-chevron">&#9660;</span>
+    </div>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <div class="section-body-inner-pad">
+          <div class="tones-grid">
+
+            <!-- TN-02: Assertive -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#128227;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-02</div>
+                  <div class="tone-title">Assertive</div>
+                  <div class="tone-badges"><span class="badge-leadership">Leadership &amp; Authority</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use for firm, confident messaging with clear expectations. Best for escalations, stakeholder deadline requests, decision-forcing communications, and any message where ambiguity is not an option.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Write an assertive email requesting action on [item] by [deadline], with consequences."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Create a short escalation message: issue, impact, ask, and deadline."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Generate a firm meeting opener to align on priorities and stop scope creep."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Assertive — write with firm confidence. State expectations clearly, include deadlines where relevant, and do not soften the message to the point of losing urgency or accountability.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-07: Confident -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#128170;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-07</div>
+                  <div class="tone-title">Confident</div>
+                  <div class="tone-badges"><span class="badge-leadership">Leadership &amp; Authority</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when you need to project authority and credibility. Best for proposals, recommendations, board updates, and any communication where hesitant language would undermine trust in the analysis or the person delivering it.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Rewrite this recommendation so it reads with authority and conviction: [paste]."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Draft a confident opening statement for a presentation to senior leadership on [topic]."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Write a proposal for [initiative] that positions the recommendation as the clear right choice."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Confident — write with conviction and authority. Avoid hedges like 'might', 'could potentially', or 'it seems'. Present recommendations as well-reasoned conclusions, not tentative suggestions.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-12: Direct (primary in Leadership; also in Communication & Style) -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#10145;&#65039;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-12</div>
+                  <div class="tone-title">Direct</div>
+                  <div class="tone-badges">
+                    <span class="badge-leadership">Leadership &amp; Authority</span>
+                    <span class="also-in">Also in: Communication &amp; Style</span>
+                  </div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when speed and clarity take priority over diplomatic softening. Best for instructions, action items, meeting summaries, and any message where the reader needs to know exactly what to do and when.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Rewrite this message so it states the ask in the first sentence with no preamble: [paste]."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Give me a direct, no-fluff summary of [topic] in 5 lines."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Write a clear action-item list from [meeting notes/context] with owners and deadlines."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Direct — lead with the most important point. No preamble, no unnecessary softening. State the ask, the expectation, or the conclusion upfront, then provide context only if required.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-14: Encouraging (cross-listed from People & Relationships) -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#127807;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-14</div>
+                  <div class="tone-title">Encouraging</div>
+                  <div class="tone-badges">
+                    <span class="badge-leadership">Leadership &amp; Authority</span>
+                    <span class="also-in">Also in: People &amp; Relationships</span>
+                  </div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when coaching or developing team members — building confidence while guiding improvement. Best for performance conversations, mentoring messages, feedback delivery, and any leader communication where belief in the person is as important as the content.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Write an encouraging coaching message to a team member who is struggling with [challenge] but showing effort."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Draft a motivational project update that recognizes the team's effort and builds momentum for the final push."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Rewrite this feedback so it's constructive and encouraging rather than purely critical: [paste]."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Encouraging — highlight progress, recognize effort, and frame challenges as opportunities. Build confidence in the reader's ability to succeed, even when delivering corrective guidance.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-15: Executive -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#128084;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-15</div>
+                  <div class="tone-title">Executive</div>
+                  <div class="tone-badges"><span class="badge-leadership">Leadership &amp; Authority</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when writing for senior leaders who need the bottom line, implications, and ask &mdash; fast. Best for board updates, executive briefings, status escalations, and any output where time-to-decision is the measure of success.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Write an executive summary of [topic] in 150 words: situation, implication, and recommended action."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Summarize this project status for a C-suite audience in three bullets: where we are, key risks, and what we need."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Rewrite this lengthy report as a 1-page executive brief with the ask in the first line: [paste]."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Executive — write for a busy senior audience. Lead with the conclusion, include only the most decision-relevant context, and make the 'so what' and the ask unmissable. Ruthlessly cut detail that does not serve the decision.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-21: Persuasive -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#127919;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-21</div>
+                  <div class="tone-title">Persuasive</div>
+                  <div class="tone-badges"><span class="badge-leadership">Leadership &amp; Authority</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when you need to move someone to a decision, action, or change of view. Best for proposals, buy-in requests, change management communications, and any message where the goal is not just to inform but to convince.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Write a persuasive case for approving [initiative], addressing the top likely objections."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Draft a compelling pitch for [idea] to an audience of decision-makers who are skeptical."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Rewrite this plain request as a persuasive ask that gives the reader strong reasons to say yes: [paste]."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Persuasive — build a compelling case with evidence, clear benefits, and pre-emptive handling of likely objections. Every paragraph should move the reader closer to yes.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-24: Strategic -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#129517;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-24</div>
+                  <div class="tone-title">Strategic</div>
+                  <div class="tone-badges"><span class="badge-leadership">Leadership &amp; Authority</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when framing the long view &mdash; connecting decisions and actions to broader goals, market context, or organizational direction. Best for roadmaps, planning documents, leadership updates, and communications that need to show the "why behind the what".</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Frame [initiative] in terms of its strategic importance and long-term value for [organization/team]."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Write a strategic narrative for [project] that connects it to [business goal/OKR]."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Help me articulate why [decision] matters strategically, not just operationally."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Strategic — zoom out. Connect the immediate topic to longer-term goals, organizational priorities, or competitive context. Frame decisions as moves in a larger game, not isolated events.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-25: Urgent -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#9889;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-25</div>
+                  <div class="tone-title">Urgent</div>
+                  <div class="tone-badges"><span class="badge-leadership">Leadership &amp; Authority</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when time is genuinely critical and the reader must understand that delay has consequences. Best for incident communications, time-sensitive escalations, emergency change requests, and any message where acting now is the only acceptable response.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Write an urgent escalation for [issue] that conveys the severity and required response time."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Draft a time-sensitive message to [audience] explaining [problem] and the immediate action needed."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Rewrite this update so it conveys the urgency clearly and prompts immediate action: [paste]."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Urgent — communicate the time-sensitive nature immediately. Lead with the deadline or impact window, state the required action clearly, and do not bury urgency in qualifications or context. Every line should reinforce that this requires action now.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+          </div><!-- /tones-grid -->
+        </div>
+      </div>
+    </div>
+  </div><!-- /section-leadership -->
+
+  <!-- ══════════════════════════════════════════
+       GROUP 3: PEOPLE & RELATIONSHIPS (6 tones)
+  ══════════════════════════════════════════ -->
+  <div class="section-wrapper section-people collapsed" id="section-people">
+    <div class="section-toggle-bar" onclick="toggleSection('section-people')">
+      <div class="section-toggle-left">
+        <span class="section-toggle-icon">&#129309;</span>
+        <div>
+          <div class="section-toggle-title">People &amp; Relationships</div>
+          <div class="section-toggle-meta">6 tones &middot; Candid &middot; Collaborative &middot; Compassionate &middot; Empathetic &middot; Encouraging &middot; Friendly</div>
+        </div>
+      </div>
+      <span class="section-chevron">&#9660;</span>
+    </div>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <div class="section-body-inner-pad">
+          <div class="tones-grid">
+
+            <!-- TN-03: Candid -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#128483;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-03</div>
+                  <div class="tone-title">Candid</div>
+                  <div class="tone-badges"><span class="badge-people">People &amp; Relationships</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use for honest, plainspoken communication &mdash; professional, not harsh. Best for status notes, retrospective feedback, expectation resets, and any situation where sugarcoating would reduce trust or clarity.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Rewrite this update candidly but respectfully: [paste]."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Draft a candid status note: what's working, what's not, and what we'll change."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Give candid feedback on this plan's weak points and what to improve."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Candid — be honest and direct without being harsh. Plainspoken and professional; say what needs to be said clearly, even if it's uncomfortable, while keeping the tone respectful.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-04: Collaborative -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#128101;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-04</div>
+                  <div class="tone-title">Collaborative</div>
+                  <div class="tone-badges"><span class="badge-people">People &amp; Relationships</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when building consensus, co-creating solutions, or rallying a team. Best for kick-off messages, working-session agendas, cross-functional asks, and any communication that needs shared ownership rather than top-down direction.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Draft an invitation for a cross-team workshop on [topic] that emphasizes shared goals."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Write a message asking [team] to contribute ideas for solving [challenge]."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Create a working-session agenda that ensures everyone has a voice on [decision]."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Collaborative — frame everything as a shared effort. Use 'we' language, invite input, and position the output as a starting point for collective refinement rather than a final decree.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-05: Compassionate -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#128153;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-05</div>
+                  <div class="tone-title">Compassionate</div>
+                  <div class="tone-badges"><span class="badge-people">People &amp; Relationships</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when the subject is sensitive, a person is struggling, or change is difficult. Best for difficult news, support messages, team announcements of setbacks, and conversations that require emotional acknowledgment before action.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Write a compassionate message to a team member who missed a milestone due to personal challenges."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Draft an announcement for a difficult change that acknowledges the impact on people first."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Help me respond to a frustrated colleague in a way that validates their concern before offering solutions."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Compassionate — lead with empathy and acknowledgment before moving to action. Prioritize the human experience first, then practical next steps, without dismissing emotions with efficiency.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-13: Empathetic -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#129778;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-13</div>
+                  <div class="tone-title">Empathetic</div>
+                  <div class="tone-badges"><span class="badge-people">People &amp; Relationships</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when the reader's emotional state is a factor in how the message will land. Best for change communications, performance conversations, team setbacks, and any message where people need to feel heard before they'll be receptive.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Write an empathetic message to [audience] acknowledging [challenge] and offering a path forward."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Help me frame a difficult change in a way that validates people's concerns while building confidence in the decision."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Draft a response to a frustrated team member that first acknowledges their perspective, then addresses the situation."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Empathetic — acknowledge the reader's perspective and emotional experience before presenting facts or solutions. Show that you understand what they're going through, even when you need to deliver difficult information.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-14: Encouraging (primary; also in Leadership & Authority) -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#127807;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-14</div>
+                  <div class="tone-title">Encouraging</div>
+                  <div class="tone-badges">
+                    <span class="badge-people">People &amp; Relationships</span>
+                    <span class="also-in">Also in: Leadership &amp; Authority</span>
+                  </div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when you want to build confidence, motivate action, or recognize effort. Best for coaching messages, progress updates, team acknowledgments, and communications where belief in the person matters as much as the content.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Write an encouraging message to a team member who is struggling with [challenge] but making progress."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Draft a motivational project update that recognizes the team's effort and builds momentum for the final push."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Rewrite this feedback so it's constructive and encouraging rather than purely critical: [paste]."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Encouraging — highlight progress, recognize effort, and frame challenges as opportunities. Build confidence in the reader's ability to succeed, even when delivering corrective guidance.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-17: Friendly -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#128522;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-17</div>
+                  <div class="tone-title">Friendly</div>
+                  <div class="tone-badges"><span class="badge-people">People &amp; Relationships</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when warmth and approachability should come through in every line. Best for welcome messages, team celebrations, low-stakes internal updates, and any communication where a human connection matters more than formality.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Write a friendly welcome message for a new team member joining [team/project]."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Draft a warm, upbeat message to celebrate [milestone/achievement] with the team."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Rewrite this dry update in a friendly, energetic tone for a team channel: [paste]."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Friendly — write with warmth, positivity, and a light touch. The tone should feel like a message from a supportive colleague, not a corporate memo. Contractions, casual phrases, and genuine enthusiasm are all welcome.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+          </div><!-- /tones-grid -->
+        </div>
+      </div>
+    </div>
+  </div><!-- /section-people -->
+
+  <!-- ══════════════════════════════════════════
+       GROUP 4: COMMUNICATION & STYLE (8 tones)
+  ══════════════════════════════════════════ -->
+  <div class="section-wrapper section-style collapsed" id="section-style">
+    <div class="section-toggle-bar" onclick="toggleSection('section-style')">
+      <div class="section-toggle-left">
+        <span class="section-toggle-icon">&#9999;&#65039;</span>
+        <div>
+          <div class="section-toggle-title">Communication &amp; Style</div>
+          <div class="section-toggle-meta">8 tones &middot; Concise &middot; Conversational &middot; Courteous &middot; Direct* &middot; Formal &middot; Humorous &middot; Instructional &middot; Reflective</div>
+        </div>
+      </div>
+      <span class="section-chevron">&#9660;</span>
+    </div>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <div class="section-body-inner-pad">
+          <div class="tones-grid">
+
+            <!-- TN-06: Concise -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#9986;&#65039;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-06</div>
+                  <div class="tone-title">Concise</div>
+                  <div class="tone-badges"><span class="badge-style">Communication &amp; Style</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when brevity is paramount &mdash; busy audiences, mobile readers, executive inboxes, or any channel where word count equals friction. Every sentence must earn its place.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Summarize [document/topic] in 3 bullet points of 15 words or fewer each."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Rewrite this paragraph at half the word count without losing any meaning: [paste]."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Write a 50-word executive summary of [subject]."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Concise — say more with less. Cut filler, avoid restating the obvious, and aim for the fewest words that still convey the full meaning. No padding, no repetition.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-08: Conversational -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#128172;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-08</div>
+                  <div class="tone-title">Conversational</div>
+                  <div class="tone-badges"><span class="badge-style">Communication &amp; Style</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when you want the output to feel natural, warm, and approachable &mdash; like a knowledgeable colleague talking, not a formal report. Best for team updates, informal briefings, onboarding docs, and internal blog posts.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Explain [technical concept] conversationally for someone who is new to the team."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Rewrite this formal document as an approachable team post: [paste]."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Write a casual but informative update about [project status] for a team Slack channel."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Conversational — write as if talking to a smart colleague, not producing a formal document. Contractions are fine; technical jargon should be explained naturally in context.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-09: Courteous -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#128591;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-09</div>
+                  <div class="tone-title">Courteous</div>
+                  <div class="tone-badges"><span class="badge-style">Communication &amp; Style</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when maintaining goodwill is as important as delivering the message. Best for vendor communications, cross-team requests, client-facing notes, and any situation where preserving the relationship matters as much as the outcome.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Write a polite but clear follow-up to [person/team] about an overdue [deliverable]."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Draft a courteous decline to [request] that leaves the door open for future collaboration."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Rewrite this message so it's warmer and more considerate without losing the core ask: [paste]."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Courteous — maintain a warm, respectful tone throughout. Acknowledge the other party's time and effort, frame asks as requests rather than demands, and close with goodwill.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-12: Direct (cross-listed from Leadership & Authority) -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#10145;&#65039;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-12</div>
+                  <div class="tone-title">Direct</div>
+                  <div class="tone-badges">
+                    <span class="badge-style">Communication &amp; Style</span>
+                    <span class="also-in">Also in: Leadership &amp; Authority</span>
+                  </div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when speed and clarity take priority over diplomatic softening. Best for instructions, action items, meeting summaries, and any message where the reader needs to know exactly what to do and when.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Rewrite this message so it states the ask in the first sentence with no preamble: [paste]."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Give me a direct, no-fluff summary of [topic] in 5 lines."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Write a clear action-item list from [meeting notes/context] with owners and deadlines."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Direct — lead with the most important point. No preamble, no unnecessary softening. State the ask, the expectation, or the conclusion upfront, then provide context only if required.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-16: Formal -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#128203;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-16</div>
+                  <div class="tone-title">Formal</div>
+                  <div class="tone-badges"><span class="badge-style">Communication &amp; Style</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when the context requires professional polish, documented language, or an official record. Best for policies, contracts, compliance communications, audit reports, and any document that may be reviewed, referenced, or held as a formal record.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Write a formal communication to [stakeholder] regarding [issue] suitable for official records."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Draft a policy update memo in formal language that can be stored as a company record."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Convert this informal summary into a formal incident report with structured sections: [paste]."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Formal — use professional, precise language appropriate for official documentation. Avoid contractions, colloquial expressions, and informal phrasing. Write as if this document may be reviewed, audited, or cited as a formal record.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-18: Humorous -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#128516;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-18</div>
+                  <div class="tone-title">Humorous</div>
+                  <div class="tone-badges"><span class="badge-style">Communication &amp; Style</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when levity is appropriate and the audience will appreciate wit. Best for team morale posts, light internal comms, event announcements, and situations where a dash of humor makes the message more memorable without undermining the point.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Write a witty but professional team update about [topic] that will make people smile."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Create a funny-but-on-point meeting invitation for [event] that still conveys the key info."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Add a light, humorous touch to this serious update without losing the core message: [paste]."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Humorous — inject appropriate wit and levity. Keep humor professional and inclusive; it should reinforce the message, not distract from it. Land the point with a smile, not at the expense of clarity.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-19: Instructional -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#128218;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-19</div>
+                  <div class="tone-title">Instructional</div>
+                  <div class="tone-badges"><span class="badge-style">Communication &amp; Style</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when the reader needs to learn how to do something, step by step. Best for SOPs, how-to guides, onboarding docs, training materials, and any output where following the instructions correctly is the measure of success.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Write a step-by-step guide for [process] that a new team member can follow independently."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Create a how-to doc for [task] with numbered steps, tips, and common pitfalls."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Convert these rough notes into a clear, structured instructional guide: [paste]."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Instructional — structure the output as a clear, sequential guide. Use numbered steps, explain the 'why' behind non-obvious actions, and anticipate where a reader might get stuck. Clarity and reproducibility are the goal.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+            <!-- TN-22: Reflective -->
+            <div class="tone-card">
+              <div class="tone-card-header">
+                <div class="tone-icon">&#129710;</div>
+                <div class="tone-title-block">
+                  <div class="tone-num">TN-22</div>
+                  <div class="tone-title">Reflective</div>
+                  <div class="tone-badges"><span class="badge-style">Communication &amp; Style</span></div>
+                </div>
+              </div>
+              <p class="tone-desc">Use when the goal is to look back, extract lessons, and create shared understanding. Best for retrospectives, year-end summaries, project close-outs, and post-incident reviews where learning from experience is the purpose.</p>
+              <div>
+                <div class="section-label">Quick Prompts &mdash; click to copy</div>
+                <div class="quick-prompt-list">
+                  <div class="quick-prompt" onclick="copyText(this)">"Write a retrospective summary for [project/period]: what went well, what didn't, and what we'll do differently."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Summarize the key lessons learned from [incident/project] in a way the team can act on."</div>
+                  <div class="quick-prompt" onclick="copyText(this)">"Help me write a thoughtful end-of-year reflection on [topic/team/goal] for the leadership team."</div>
+                </div>
+                <div class="quick-prompt-hint">Click any prompt to copy &mdash; replace bracketed values before running</div>
+              </div>
+              <div>
+                <div class="phrase-label">CROFT-CON T: Phrase</div>
+                <div class="phrase-box" onclick="copyText(this)">T (Tone): Reflective — look backward to generate forward insight. Acknowledge what happened honestly, identify patterns, and distill lessons clearly. The tone should be thoughtful and constructive, not self-congratulatory or blame-focused.</div>
+                <div class="phrase-hint">Click to copy &mdash; paste after T (Tone): in your CROFT-CON prompt</div>
+              </div>
+            </div>
+
+          </div><!-- /tones-grid -->
+        </div>
+      </div>
+    </div>
+  </div><!-- /section-style -->
+
+</div><!-- /container -->
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer class="page-footer">
+  <p>&#127897;&#65039; CROFT-CON Tone Library &mdash; 25 Tones across 4 Groups &mdash; <a href="CROFT-CON-Prompting.html">&#8592; Back to CROFT-CON Prompting</a></p>
+</footer>
+
+<script>
+/* ── Toggle individual section ── */
+function toggleSection(id) {
+  const w = document.getElementById(id);
+  w.classList.toggle('open');
+  w.classList.toggle('collapsed');
+}
+
+/* ── Expand / Collapse All ── */
+function expandAll() {
+  document.querySelectorAll('.section-wrapper').forEach(w => {
+    w.classList.add('open');
+    w.classList.remove('collapsed');
+  });
+}
+function collapseAll() {
+  document.querySelectorAll('.section-wrapper').forEach(w => {
+    w.classList.remove('open');
+    w.classList.add('collapsed');
+  });
+}
+
+/* ── Copy prompt / phrase ── */
+function copyText(el) {
+  const text = el.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = el.style.borderColor;
+    el.style.borderColor = '#26c6da';
+    setTimeout(() => { el.style.borderColor = orig; }, 900);
+  });
+}
+</script>
+</body>
+</html>

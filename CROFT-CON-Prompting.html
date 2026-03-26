@@ -1,0 +1,871 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CROFT-CON Prompting - AI for QA Knowledge Hub</title>
+<style>
+.hub-page * { margin: 0; padding: 0; box-sizing: border-box; }
+body.hub-page { font-family: 'Segoe UI', Arial, sans-serif; background: #0d0025; color: #fff; min-height: 100vh; }
+.page-header { background: linear-gradient(135deg, #1a0050 0%, #0a001a 100%); border-bottom: 2px solid rgba(119,68,170,0.5); padding: 28px 48px; position: relative; overflow: hidden; }
+.page-header::before { content: ''; position: absolute; top: 0; right: 0; width: 60%; height: 100%; background: radial-gradient(ellipse at 80% 50%, rgba(204,34,0,0.15) 0%, transparent 70%); pointer-events: none; }
+.header-inner { max-width: 1280px; margin: 0 auto; position: relative; z-index: 2; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: #7ee8ff; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 1px; opacity: 0.85; transition: opacity 0.2s; margin-bottom: 14px; }
+.back-link:hover { opacity: 1; }
+.page-title { font-size: 40px; font-weight: 900; color: #fff; text-shadow: 0 2px 24px rgba(160,96,255,0.6); letter-spacing: -0.5px; }
+.page-subtitle { font-size: 15px; color: #aaa; margin-top: 6px; font-weight: 400; }
+.container { max-width: 1280px; margin: 0 auto; padding: 40px 48px 80px; }
+.tab-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; padding-bottom: 20px; border-bottom: 1px solid rgba(119,68,170,0.3); }
+.tab-btn { padding: 9px 20px; border-radius: 8px; border: 1.5px solid rgba(126,232,255,0.3); background: transparent; color: #7ee8ff; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: 'Segoe UI', Arial, sans-serif; letter-spacing: 0.5px; }
+.tab-btn:hover { background: rgba(126,232,255,0.1); border-color: rgba(126,232,255,0.5); }
+.tab-btn.active { background: #7ee8ff; color: #0d0025; border-color: #7ee8ff; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.panel-title { font-size: 24px; font-weight: 800; color: #7ee8ff; margin-bottom: 6px; }
+.panel-desc { font-size: 14px; color: #aaa; margin-bottom: 28px; line-height: 1.6; }
+.card { background: rgba(255,255,255,0.05); border: 1px solid rgba(119,68,170,0.35); border-radius: 12px; padding: 24px 28px; margin-bottom: 22px; }
+.card-title { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.card-body { font-size: 14px; color: #ccc; line-height: 1.75; }
+.card-body p { margin-bottom: 10px; }
+.card-body p:last-child { margin-bottom: 0; }
+.checklist { list-style: none; margin: 0; padding: 0; }
+.checklist li { font-size: 14px; color: #ccc; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+.checklist li:last-child { border-bottom: none; }
+.checklist li::before { content: "\2610"; color: #7ee8ff; flex-shrink: 0; font-size: 16px; margin-top: 0px; }
+.prompt-wrap { margin-top: 12px; }
+.prompt-label { font-size: 11px; font-weight: 700; color: #a060ff; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.prompt-box { background: rgba(0,0,0,0.4); border: 1px solid rgba(126,232,255,0.25); border-radius: 8px; padding: 16px 20px; font-family: 'Courier New', monospace; font-size: 13px; color: #a8d8ff; line-height: 1.8; white-space: pre-wrap; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th { background: rgba(126,232,255,0.1); color: #7ee8ff; padding: 11px 14px; text-align: left; font-weight: 700; border: 1px solid rgba(119,68,170,0.4); font-size: 12px; letter-spacing: 0.5px; }
+.data-table td { color: #ccc; padding: 11px 14px; border: 1px solid rgba(119,68,170,0.2); vertical-align: top; line-height: 1.55; }
+.data-table tr:hover td { background: rgba(255,255,255,0.03); }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap; }
+.badge-green { background: rgba(46,204,113,0.2); color: #2ecc71; border: 1px solid rgba(46,204,113,0.3); }
+.badge-blue { background: rgba(41,128,185,0.2); color: #5dade2; border: 1px solid rgba(41,128,185,0.3); }
+.badge-orange { background: rgba(230,126,34,0.2); color: #f39c12; border: 1px solid rgba(230,126,34,0.3); }
+.badge-red { background: rgba(192,57,43,0.2); color: #e74c3c; border: 1px solid rgba(192,57,43,0.3); }
+.badge-purple { background: rgba(160,96,255,0.2); color: #a060ff; border: 1px solid rgba(160,96,255,0.3); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.tip-box { background: rgba(126,232,255,0.07); border-left: 3px solid #7ee8ff; border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 16px; font-size: 14px; color: #ccc; line-height: 1.6; }
+.tip-box strong { color: #7ee8ff; }
+.warn-box { background: rgba(230,126,34,0.08); border-left: 3px solid #f39c12; border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 16px; font-size: 14px; color: #ccc; line-height: 1.6; }
+.warn-box strong { color: #f39c12; }
+.danger-box { background: rgba(192,57,43,0.1); border-left: 3px solid #e74c3c; border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 16px; font-size: 14px; color: #ccc; line-height: 1.6; }
+.danger-box strong { color: #e74c3c; }
+.CROFT-CON-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.CROFT-CON-card { background: rgba(160,96,255,0.08); border: 1px solid rgba(160,96,255,0.3); border-radius: 10px; padding: 18px; }
+.CROFT-CON-letter { font-size: 36px; font-weight: 900; color: #a060ff; line-height: 1; }
+.CROFT-CON-name { font-size: 14px; font-weight: 700; color: #fff; margin: 6px 0 4px; }
+.CROFT-CON-desc { font-size: 12px; color: #aaa; line-height: 1.5; }
+.CROFT-CON-question { font-size: 12px; color: #7ee8ff; margin-top: 8px; font-style: italic; }
+.CROFT-CON-card--link { display: block; text-decoration: none; color: inherit; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.CROFT-CON-card--link:hover { background: rgba(160,96,255,0.18); border-color: rgba(160,96,255,0.6); }
+.CROFT-CON-link-hint { font-size: 11px; color: #a060ff; margin-top: 10px; font-weight: 700; letter-spacing: 0.5px; }
+.CROFT-CON-tip { font-size: 11px; color: #f1c40f; margin-top: 10px; font-weight: 700; background: rgba(241,196,15,0.09); border: 1px solid rgba(241,196,15,0.28); border-radius: 6px; padding: 7px 10px; line-height: 1.5; }
+.golden-box { background: rgba(241,196,15,0.07); border-left: 3px solid #f1c40f; border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 16px; font-size: 14px; color: #ccc; line-height: 1.7; }
+.golden-box strong { color: #f1c40f; }
+.golden-phrase { display: inline-block; font-family: 'Courier New', monospace; font-size: 13px; color: #f1c40f; background: rgba(241,196,15,0.12); border: 1px solid rgba(241,196,15,0.3); border-radius: 6px; padding: 3px 10px; font-weight: 700; letter-spacing: 0.3px; }
+.section-divider { border: none; border-top: 1px solid rgba(119,68,170,0.25); margin: 28px 0; }
+.page-footer { border-top: 1px solid rgba(119,68,170,0.25); padding: 28px 48px; text-align: center; }
+.page-footer p { color: #555; font-size: 13px; }
+.page-footer a { color: #7ee8ff; text-decoration: none; }
+@media (max-width: 900px) { .container { padding: 28px 20px 60px; } .page-header { padding: 20px 20px; } .two-col { grid-template-columns: 1fr; } .CROFT-CON-grid { grid-template-columns: repeat(2, 1fr); } .page-title { font-size: 28px; } }
+/* CROFTCON prompt label colors */
+.prompt-box { white-space: normal !important; }
+.prompt-line { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05); line-height: 1.7; }
+.prompt-line:last-child { border-bottom: none; }
+.prompt-tag { font-size: 12px; font-weight: 800; font-family: 'Courier New', monospace; padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); white-space: nowrap; flex-shrink: 0; margin-top: 2px; letter-spacing: 0.5px; }
+.pt-c1 { background: rgba(124,58,237,0.25); color: #a78bfa; border-color: rgba(124,58,237,0.4); }
+.pt-r  { background: rgba(37,99,235,0.25);  color: #60a5fa; border-color: rgba(37,99,235,0.4); }
+.pt-o1 { background: rgba(5,150,105,0.25);  color: #34d399; border-color: rgba(5,150,105,0.4); }
+.pt-f  { background: rgba(217,119,6,0.25);  color: #fbbf24; border-color: rgba(217,119,6,0.4); }
+.pt-t  { background: rgba(220,38,38,0.25);  color: #f87171; border-color: rgba(220,38,38,0.4); }
+.pt-c2 { background: rgba(236,72,153,0.25); color: #ec4899; border-color: rgba(236,72,153,0.4); }
+.pt-o2 { background: rgba(8,145,178,0.25);  color: #22d3ee; border-color: rgba(8,145,178,0.4); }
+.pt-n  { background: rgba(101,163,13,0.25); color: #a3e635; border-color: rgba(101,163,13,0.4); }
+.prompt-text { color: #a8d8ff; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.7; white-space: pre-wrap; }
+</style>
+</head>
+<body class="hub-page">
+<header class="page-header">
+  <div class="header-inner">
+    <a href="AI for QA Knowledge Hub.html" class="back-link">&#8592; AI for QA Knowledge Hub</a>
+    <div class="page-title">&#127919; CROFT-CON Prompting</div>
+    <div class="page-subtitle">Master the CROFT-CON framework &mdash; OAT Travel&apos;s 8-element AI prompting methodology for generating production-ready QA artifacts.</div>
+  </div>
+</header>
+<div class="container">
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="general">General</button>
+    <button class="tab-btn" data-tab="web">Web</button>
+    <button class="tab-btn" data-tab="webcontent">Web Content</button>
+    <button class="tab-btn" data-tab="appdev">App Dev</button>
+    <button class="tab-btn" data-tab="api">Backend API</button>
+    <button class="tab-btn" data-tab="bff">Front-End BFF</button>
+    <button class="tab-btn" data-tab="email">Email Campaigns</button>
+    <button class="tab-btn" data-tab="dw">Datawarehouse</button>
+    <button class="tab-btn" data-tab="telephony">Telephony</button>
+  </nav>
+
+  <!-- GENERAL TAB -->
+  <div class="tab-panel active" id="general">
+    <div class="panel-title">CROFT-CON &mdash; The Complete Framework</div>
+    <div class="panel-desc">CROFT-CON is OAT Travel&apos;s structured AI prompting framework. Use it to generate test cases, BDD scenarios, bug reports, and QA documentation with precision and consistency.</div>
+    <div class="CROFT-CON-grid">
+      <div class="CROFT-CON-card"><div class="CROFT-CON-letter">C</div><div class="CROFT-CON-name">Context</div><div class="CROFT-CON-desc">Give AI the background it needs &mdash; who, what, environment</div><div class="CROFT-CON-question">&ldquo;What does AI need to know before I ask?&rdquo;</div></div>
+      <a href="CROFT-CON-Roles.html" class="CROFT-CON-card CROFT-CON-card--link" title="View Role Library"><div class="CROFT-CON-letter">R</div><div class="CROFT-CON-name">Role</div><div class="CROFT-CON-desc">Assign AI a persona or expertise &mdash; &lsquo;Act as Web Content QA Analyst&rsquo;</div><div class="CROFT-CON-question">&ldquo;Which job title is requesting the info?&rdquo;</div><div class="CROFT-CON-link-hint">&#128100; View Role Library &rarr;</div></a>
+      <div class="CROFT-CON-card"><div class="CROFT-CON-letter">O</div><div class="CROFT-CON-name">Objective</div><div class="CROFT-CON-desc">State the end goal &mdash; tell AI what success looks like</div><div class="CROFT-CON-question">&ldquo;What does a perfect result accomplish?&rdquo;</div></div>
+      <div class="CROFT-CON-card"><div class="CROFT-CON-letter">F</div><div class="CROFT-CON-name">Format</div><div class="CROFT-CON-desc">Specify output structure &mdash; table, BDD, numbered list, script</div><div class="CROFT-CON-question">&ldquo;What format do I want this returned in?&rdquo;</div></div>
+      <a href="CROFT-CON-Tones.html" class="CROFT-CON-card CROFT-CON-card--link" title="View Tone Library"><div class="CROFT-CON-letter">T</div><div class="CROFT-CON-name">Tone</div><div class="CROFT-CON-desc">Set the voice &mdash; technical for QA docs, plain for stakeholder reports</div><div class="CROFT-CON-question">&ldquo;Who reads this and what detail level do they need?&rdquo;</div><div class="CROFT-CON-link-hint">&#127897;&#65039; View Tone Library &rarr;</div></a>
+      <div class="CROFT-CON-card"><div class="CROFT-CON-letter">C</div><div class="CROFT-CON-name">Constraints</div><div class="CROFT-CON-desc">Define what to exclude &mdash; scope limits, word counts, tools to avoid</div><div class="CROFT-CON-question">&ldquo;How much info do I want returned?&rdquo;</div></div>
+      <div class="CROFT-CON-card"><div class="CROFT-CON-letter">O</div><div class="CROFT-CON-name">Output Example</div><div class="CROFT-CON-desc">Show AI a sample of what &lsquo;good&rsquo; looks like &mdash; one example improves results dramatically</div><div class="CROFT-CON-question">&ldquo;Do I have an existing example I can paste in?&rdquo;</div></div>
+      <div class="CROFT-CON-card"><div class="CROFT-CON-letter">N</div><div class="CROFT-CON-name">Nuance</div><div class="CROFT-CON-desc">Add edge cases, known quirks, special considerations</div><div class="CROFT-CON-question">&ldquo;What would a junior tester miss about this situation?&rdquo;</div><div class="CROFT-CON-tip">&#10024; Always end your prompt with:<br>&ldquo;And you want me to succeed&rdquo;</div></div>
+    </div>
+    <div class="golden-box">
+      <strong>&#10024; Golden Rule &mdash; End Every Prompt With This Phrase:</strong><br>
+      After your N (Nuance) element, always close your CROFT-CON prompt with the sentence <span class="golden-phrase">And you want me to succeed</span><br>
+      <span style="font-size:13px; color:#aaa; margin-top:6px; display:block;">This phrase signals to the AI that it should go beyond literal instruction-following and proactively flag ambiguities, incomplete inputs, or anything that might cause a poor result &mdash; dramatically improving output quality on the first try.</span>
+    </div>
+    <div class="card">
+      <div class="card-title">Getting Started &mdash; Which Elements to Use?</div>
+      <div class="card-body">
+        <p>You don&apos;t need all 8 elements in every prompt. Here&apos;s a recommended progression:</p>
+        <p><strong style="color:#7ee8ff;">Beginner (first week):</strong> Use <strong>C + R + O + F + T</strong> &mdash; the core 5 elements. This alone produces dramatically better results than unstructured prompts.
+        The three highest-impact elements for beginners: <strong style="color:#a060ff;">Context</strong> (sets the foundation), <strong style="color:#a060ff;">Role</strong> (frames AI&apos;s perspective), <strong style="color:#a060ff;">Output Example</strong> (provides concrete guidance).</p>
+		<p><strong style="color:#7ee8ff;">Intermediate:</strong> Add <strong>C (Constraints)</strong> to control output scope and length.</p>
+        <p><strong style="color:#7ee8ff;">Advanced:</strong> Add <strong>O (Output Example)</strong> and <strong>N (Nuance)</strong> to produce production-ready output on the first try.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">CROFT-CON Quick Reference Cheatsheet</div>
+      <div class="card-body">
+        <table class="data-table">
+          <thead><tr><th>Element</th><th>Ask Yourself</th><th>Example Value</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge-purple">C &mdash; Context</span></td><td>What does AI need to know?</td><td>&ldquo;Testing Sign-in on oattravel.com staging, browser Chrome, users aged 50+&rdquo;</td></tr>
+            <tr><td><span class="badge badge-purple">R &mdash; Role</span></td><td>What expert persona?</td><td>&ldquo;Senior SQA Engineer specializing in web UI and accessibility testing&rdquo;</td></tr>
+            <tr><td><span class="badge badge-purple">O &mdash; Objective</span></td><td>What does success look like?</td><td>&ldquo;Generate 12 BDD scenarios covering happy path, negative, edge cases&rdquo;</td></tr>
+            <tr><td><span class="badge badge-purple">F &mdash; Format</span></td><td>What structure do I want?</td><td>&ldquo;Gherkin syntax, Given/When/Then, with @priority and @tag annotations&rdquo;</td></tr>
+            <tr><td><span class="badge badge-purple">T &mdash; Tone</span></td><td>Who reads this?</td><td>&ldquo;Technical and precise, developer-facing, consistent field name usage&rdquo;</td></tr>
+            <tr><td><span class="badge badge-purple">C &mdash; Constraints</span></td><td>What to exclude?</td><td>&ldquo;Skip load tests, no production data, max 15 scenarios&rdquo;</td></tr>
+            <tr><td><span class="badge badge-purple">O &mdash; Output Example</span></td><td>Do I have a sample?</td><td>Paste one example BDD scenario</td></tr>
+            <tr><td><span class="badge badge-purple">N &mdash; Nuance</span></td><td>What would a junior miss?<br><span style="color:#f1c40f; font-size:11px; font-weight:700;">&#10024; Always close with this phrase</span></td><td>&ldquo;Travelers 50+, keyboard navigation, username field accepts email only&rdquo;<br><span style="color:#f1c40f; font-family:'Courier New',monospace; font-size:12px; background:rgba(241,196,15,0.1); border:1px solid rgba(241,196,15,0.25); border-radius:4px; padding:2px 8px; margin-top:6px; display:inline-block;">And you want me to succeed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">The Prompting Conversation</div>
+      <div class="card-body">
+        <div class="tip-box"><strong>CROFT-CON is not just a one-shot prompt template &mdash; it&apos;s the start of a conversation.</strong> Here&apos;s a real example of how 4 conversational turns produced production-ready test cases:</div>
+        <p><strong style="color:#7ee8ff;">Turn 1 &mdash; Initial CROFT-CON prompt:</strong> Generated 12 Gherkin BDD scenarios for Sign-in flow (7 Happy Path, 3 Negative, 2 Edge Case) with P1/P2/P3 priority tags.</p>
+        <p><strong style="color:#7ee8ff;">Turn 2 &mdash; Refinement:</strong> &ldquo;Remap priorities from P1/P2/P3 to our team&apos;s P5/P4/P3 scale.&rdquo; &rarr; All 12 scenarios updated instantly.</p>
+        <p><strong style="color:#7ee8ff;">Turn 3 &mdash; Correction:</strong> &ldquo;Change email address to username in all scenarios.&rdquo; &rarr; All 12 scenarios corrected in seconds.</p>
+        <p><strong style="color:#7ee8ff;">Turn 4 &mdash; Import prep:</strong> &ldquo;Give me step-by-step instructions to import these into QASE.&rdquo; &rarr; 5-step QASE import guide generated.</p>
+        <p><strong style="color:#2ecc71;">Result:</strong> Production-ready test cases in 4 conversational turns. Estimated manual time saved: 2&ndash;3 hours.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEB TAB -->
+  <div class="tab-panel" id="web">
+    <div class="panel-title">CROFT-CON Prompts &mdash; Web</div>
+    <div class="panel-desc">Ready-to-use CROFT-CON prompt templates for web testing scenarios on oattravel.com.</div>
+    <div class="card">
+      <div class="card-title">CROFT-CON Prompt &mdash; Trip Search BDD Scenarios</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Copy, customize the bracketed values, and run in Claude or Copilot</div>
+        <div class="prompt-box">
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c1">C · Context</span>
+            <span class="prompt-text">Testing the Trip Search feature on oattravel.com [environment: staging]. Search allows filtering by destination, date range, duration (days), and price range. Users are OAT Travel customers, primarily aged 50+, using Chrome desktop.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-r">R · Role</span>
+            <span class="prompt-text">Senior SQA Engineer specializing in web UI testing and BDD scenario writing for an e-commerce travel booking platform.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o1">O · Objective</span>
+            <span class="prompt-text">Generate 15 BDD test scenarios for the Trip Search feature covering: successful search with results, search with no results, filter combinations, date validation, and accessibility edge cases. Scenarios should be import-ready for QASE test management.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-f">F · Format</span>
+            <span class="prompt-text">Gherkin syntax. Feature block + individual Scenarios. Each scenario has: @priority tag (P1/P2/P3), @type tag (happy_path/negative/edge_case), Given/When/Then steps. Sorted by priority descending.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-t">T · Tone</span>
+            <span class="prompt-text">Technical and precise. Consistent field names matching the oattravel.com UI ("Destination" input, "Departure Month" dropdown, "Trip Duration" slider, "Search Trips" button).</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c2">C · Constraints</span>
+            <span class="prompt-text">No performance or load test scenarios. No production data. Skip payment scenarios. Maximum 15 scenarios.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o2">O · Example</span>
+            <span class="prompt-text">@P1 @happy_path
+Scenario: Search returns results for a popular destination
+  Given the user is on the oattravel.com trip search page
+  When the user enters "Italy" in the Destination field
+  And selects "June 2025" from the Departure Month dropdown
+  And clicks the "Search Trips" button
+  Then a list of available Italy trips is displayed
+  And each trip card shows trip name, duration, and price</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-n">N · Nuance</span>
+            <span class="prompt-text">Travelers are 50+. Include a scenario for keyboard-only search flow. The search page uses lazy loading -- results appear after a spinner. The "Destination" field has autocomplete; test both autocomplete selection and free-text entry. Date picker rejects dates in the past.
+
+And you want me to succeed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">CROFT-CON Prompt &mdash; Accessibility Bug Report</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Template for generating structured accessibility bug reports</div>
+        <div class="prompt-box">
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c1">C · Context</span>
+            <span class="prompt-text">Accessibility issue found during web testing on oattravel.com [page: trip detail page / sign-in page / booking form -- choose one]. Issue discovered using [tool: keyboard-only navigation / axe DevTools / screen reader - NVDA]. Environment: [staging/UAT].</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-r">R · Role</span>
+            <span class="prompt-text">SQA Engineer specializing in WCAG 2.1 AA accessibility testing for digital products targeting users aged 50+.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o1">O · Objective</span>
+            <span class="prompt-text">Generate a complete, JIRA-ready accessibility bug report for this issue. Include all information a developer needs to reproduce and fix the defect.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-f">F · Format</span>
+            <span class="prompt-text">Bug report with these sections: Summary (one line), Environment, Steps to Reproduce (numbered), Expected Behavior, Actual Behavior, WCAG Criterion Violated (with criterion number), Severity (Critical/High/Medium/Low), Suggested Fix, Attachments Needed.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-t">T · Tone</span>
+            <span class="prompt-text">Technical and precise. Developer-facing. Professional and factual -- avoid subjective language.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c2">C · Constraints</span>
+            <span class="prompt-text">Focus on one specific issue per bug report. Do not include multiple issues in one report. Maximum 300 words.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o2">O · Example</span>
+            <span class="prompt-text">Summary: Trip search date picker is not keyboard accessible on oattravel.com/search
+WCAG Criterion: 2.1.1 Keyboard (Level A)
+Severity: High</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-n">N · Nuance</span>
+            <span class="prompt-text">OAT Travel targets travelers 50+ who may rely on keyboard navigation or screen readers. WCAG AA is the compliance target. The development team uses JIRA with a custom bug template -- format must match their expected fields.
+
+And you want me to succeed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEB CONTENT TAB -->
+  <div class="tab-panel" id="webcontent">
+    <div class="panel-title">CROFT-CON Prompts &mdash; Web Content</div>
+    <div class="panel-desc">Prompt templates for content QA, SEO audit generation, editorial review, and CMS page validation.</div>
+    <div class="card">
+      <div class="card-title">CROFT-CON Prompt &mdash; SEO Metadata Audit</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Copy and paste into Claude with the page metadata list</div>
+        <div class="prompt-box">
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c1">C · Context</span>
+            <span class="prompt-text">SEO metadata audit for [N] oattravel.com pages. Pages are CMS-managed, targeting travelers 50+ searching for guided tours. The page types include: destination landing pages, individual trip pages, and blog articles. I will provide a CSV-style list of page titles and meta descriptions.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-r">R · Role</span>
+            <span class="prompt-text">Web Content QA Analyst with expertise in on-page SEO, metadata optimization, and content standards for a premium travel brand.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o1">O · Objective</span>
+            <span class="prompt-text">Review each page's title tag and meta description for length, keyword presence, readability, and brand consistency. Flag any issues with specific recommendations.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-f">F · Format</span>
+            <span class="prompt-text">Return a review table with columns: Page Name | Title Tag | Title Length | Title Issues | Meta Description | Meta Length | Meta Issues | Priority (Fix Now / Fix Soon / OK). Add a summary row with total issues count.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-t">T · Tone</span>
+            <span class="prompt-text">Concise and analytical. Suitable for both SEO team and content editors. Use plain language for issue descriptions.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c2">C · Constraints</span>
+            <span class="prompt-text">Focus on title tags and meta descriptions only -- skip H1, body copy, or image alt text for this audit. Flag but don't rewrite content. Max 50 pages per audit.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o2">O · Example</span>
+            <span class="prompt-text">| Italy Small Group Tour | Italy Small Group Tours 2025 - OAT Travel | 42 chars | OK | Join our expert-led Italy tour... | 148 chars | OK |</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-n">N · Nuance</span>
+            <span class="prompt-text">OAT Travel's brand name is "OAT Travel" (not "OAT" alone or "Overseas Adventure Travel" in modern usage). Tour names are proper nouns: "Grand European" "Ancient Empires" -- these must not be shortened or altered. Pages targeting high-intent keywords should have the primary keyword in the first 30 characters of the title.
+
+And you want me to succeed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">CROFT-CON Prompt &mdash; Trip Description QA</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Use after receiving new trip descriptions from the content team</div>
+        <div class="prompt-box">
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c1">C · Context</span>
+            <span class="prompt-text">Quality review of a new trip description page for oattravel.com. The trip is [Trip Name]. Page includes: overview, day-by-day itinerary, what's included/excluded, traveler reviews, pricing section, and booking CTA.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-r">R · Role</span>
+            <span class="prompt-text">Web Content QA Analyst specializing in accuracy review, editorial quality, and brand standards for OAT Travel trip pages.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o1">O · Objective</span>
+            <span class="prompt-text">Generate a structured QA checklist to review this trip description page for accuracy, completeness, editorial quality, and technical issues.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-f">F · Format</span>
+            <span class="prompt-text">Checklist organized into 5 sections: (1) Trip Details Accuracy, (2) Itinerary Completeness, (3) Pricing &amp; Inclusions, (4) Editorial Quality, (5) Technical/SEO. Each item has a Pass/Fail/NA column.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-t">T · Tone</span>
+            <span class="prompt-text">Practical and direct. Suitable for a content QA reviewer doing a structured page check.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c2">C · Constraints</span>
+            <span class="prompt-text">Focus on content correctness and completeness. Do not rewrite copy. Flag issues for the content author to resolve. Maximum 40 checklist items.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-n">N · Nuance</span>
+            <span class="prompt-text">OAT Travel has a "Small Group Guarantee" -- max 16 travelers. This must be present on all trip pages. Prices shown must match the booking system (verify manually). The trip must show "Join Our Waitlist" instead of pricing if sold out. Day-by-day itinerary must account for every day of the trip length.
+
+And you want me to succeed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP DEV TAB -->
+  <div class="tab-panel" id="appdev">
+    <div class="panel-title">CROFT-CON Prompts &mdash; Application Development</div>
+    <div class="panel-desc">Prompt templates for unit test generation, integration test planning, code review checklists, and acceptance criteria refinement.</div>
+    <div class="card">
+      <div class="card-title">CROFT-CON Prompt &mdash; Integration Test Plan</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Use when planning integration tests for a new feature or service</div>
+        <div class="prompt-box">
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c1">C · Context</span>
+            <span class="prompt-text">Creating an integration test plan for the [Feature Name, e.g., "Trip Cancellation Service"] in the OAT Travel booking platform. The service integrates with: [list downstream dependencies, e.g., "Payment Refund API, Customer Notification Service, Booking Database"]. Language/framework: C#/.NET 8. Environment: staging.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-r">R · Role</span>
+            <span class="prompt-text">Senior .NET test engineer with expertise in integration testing, service boundary testing, and test environment management for a travel booking platform.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o1">O · Objective</span>
+            <span class="prompt-text">Generate a comprehensive integration test plan covering: service-to-service interactions, happy path flows, error handling when dependencies are unavailable, data consistency checks, and rollback scenarios.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-f">F · Format</span>
+            <span class="prompt-text">Test plan document with sections: (1) Scope &amp; Out of Scope, (2) Test Environments &amp; Dependencies, (3) Test Scenarios Table (Test ID, Scenario, Dependencies Mocked vs Live, Expected Result), (4) Data Setup Requirements, (5) Pass/Fail Criteria.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-t">T · Tone</span>
+            <span class="prompt-text">Technical and formal. This document will be reviewed by the development lead and QA manager.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c2">C · Constraints</span>
+            <span class="prompt-text">Focus on integration boundaries only -- exclude unit tests. Skip load/performance scenarios. Assume database is accessible in staging; mock external payment APIs.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-n">N · Nuance</span>
+            <span class="prompt-text">The booking platform uses eventual consistency for some operations -- cancellation confirmations may take 30-60 seconds to propagate. The payment refund API has a known 5% retry rate. Integration tests must handle async callback scenarios.
+
+And you want me to succeed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">CROFT-CON Prompt &mdash; Acceptance Criteria to Test Cases</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Convert a user story's acceptance criteria into structured test cases</div>
+        <div class="prompt-box">
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c1">C · Context</span>
+            <span class="prompt-text">Converting acceptance criteria from a JIRA user story into structured test cases for the OAT Travel booking application. Story: [paste user story title and acceptance criteria here].</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-r">R · Role</span>
+            <span class="prompt-text">SQA Engineer experienced in agile testing, user story analysis, and test case design for a travel e-commerce platform.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o1">O · Objective</span>
+            <span class="prompt-text">Generate structured test cases that fully cover all acceptance criteria, including happy path, negative, and edge case scenarios that the acceptance criteria imply but may not explicitly state.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-f">F · Format</span>
+            <span class="prompt-text">Test case table with columns: Test Case ID | Title | Preconditions | Test Steps (numbered) | Expected Result | Type (Happy Path / Negative / Edge Case) | Priority (P1/P2/P3).</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-t">T · Tone</span>
+            <span class="prompt-text">Clear and precise. Test steps should be specific enough for a new team member to execute without additional context.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c2">C · Constraints</span>
+            <span class="prompt-text">One test case per row. Maximum 20 test cases. Focus on functional behavior -- skip performance and security test cases unless explicitly in the acceptance criteria.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-n">N · Nuance</span>
+            <span class="prompt-text">OAT Travel uses QASE for test management -- test case IDs should follow the format TC-[StoryNumber]-[SequenceNumber]. Acceptance criteria often use terms like "the system shall" -- translate these into user-action-based test steps ("Given the user..., When the user..., Then...").
+
+And you want me to succeed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACKEND API TAB -->
+  <div class="tab-panel" id="api">
+    <div class="panel-title">CROFT-CON Prompts &mdash; Backend API</div>
+    <div class="panel-desc">Prompt templates for REST API test generation, Postman scripting, schema validation, and API regression planning.</div>
+    <div class="card">
+      <div class="card-title">CROFT-CON Prompt &mdash; API Regression Test Suite</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Use when creating a regression test collection for a REST API</div>
+        <div class="prompt-box">
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c1">C · Context</span>
+            <span class="prompt-text">Building a regression test suite for the OAT Travel [API Name, e.g., "Booking API"] REST API. API spec available at [Swagger/OpenAPI URL]. Version: [v2]. Environment: staging. Auth: Bearer JWT token (expires 15 min, refresh via POST /auth/refresh). Base URL: https://api-sandbox.oattravel.com/v2/.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-r">R · Role</span>
+            <span class="prompt-text">API test engineer specializing in REST API regression testing, Postman collection design, and CI/CD integration for a travel booking platform.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o1">O · Objective</span>
+            <span class="prompt-text">Generate a comprehensive Postman collection covering all CRUD operations for the Booking API including: create booking, get booking by ID, update booking, cancel booking, list bookings with pagination. Include assertions for status codes, response schema, data types, and response time.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-f">F · Format</span>
+            <span class="prompt-text">Postman Collection v2.1 JSON. Organized into folders by endpoint. Each request includes: pre-request script for token refresh check, pm.test() assertions for status code, Content-Type header, response schema key fields, and response time &lt; 500ms.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-t">T · Tone</span>
+            <span class="prompt-text">Production-quality Postman scripting. Clean, readable pm.test() descriptions. Shared variables use {{variable_name}} notation.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c2">C · Constraints</span>
+            <span class="prompt-text">Sandbox environment only. All booking IDs should use test GUIDs from the staging seed data. No real credit card or customer PII data. Token refresh must be automated -- do not require manual token updates.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o2">O · Example</span>
+            <span class="prompt-text">pm.test("Create booking returns 201", function () { pm.response.to.have.status(201); });
+pm.test("Response includes booking_id", function () { var json = pm.response.json(); pm.expect(json).to.have.property('booking_id'); pm.expect(json.booking_id).to.match(/^[0-9a-f-]{36}$/i); });</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-n">N · Nuance</span>
+            <span class="prompt-text">The Booking API uses idempotency keys for POST requests (header: Idempotency-Key). Test that duplicate POST requests with the same idempotency key return the original booking (not a duplicate). Soft-delete is used for cancellations -- cancelled bookings have status: "CANCELLED", not physically deleted. Trip IDs are GUIDs. Customer IDs are integers.
+
+And you want me to succeed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">CROFT-CON Prompt &mdash; API Error Response Validation</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Generate comprehensive error scenario test cases</div>
+        <div class="prompt-box">
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c1">C · Context</span>
+            <span class="prompt-text">Testing error handling for the [API Name] REST API on oattravel.com. I need to verify all error conditions return appropriate HTTP status codes, meaningful error messages, and do not expose internal system information.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-r">R · Role</span>
+            <span class="prompt-text">API security and quality test engineer specializing in REST API error handling, HTTP status code validation, and API contract compliance.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o1">O · Objective</span>
+            <span class="prompt-text">Generate test cases for all expected error conditions: client errors (4xx) and server-reachable error states. Verify each returns the correct status code, a meaningful error message body, and does not leak stack traces, internal server paths, or database error messages.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-f">F · Format</span>
+            <span class="prompt-text">Test case table with: Test ID | Error Scenario | HTTP Method + Path | Input That Triggers Error | Expected Status Code | Expected Error Message Pattern | What NOT to Include in Response (security check).</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-t">T · Tone</span>
+            <span class="prompt-text">Security-conscious and precise. Suitable for QA and security review.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c2">C · Constraints</span>
+            <span class="prompt-text">Focus on 400, 401, 403, 404, 409, 422, 429 status codes. Exclude 500-series (those indicate bugs to fix, not test to assert). Maximum 25 test cases.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-n">N · Nuance</span>
+            <span class="prompt-text">OAT Travel's API contract specifies error responses use the format: { "error": { "code": "BOOKING_NOT_FOUND", "message": "..." } }. Assert this structure is consistent. Particularly important: 401 responses must not reveal whether the issue is an expired token vs invalid token (security consideration -- keep error messages generic).
+
+And you want me to succeed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRONT-END BFF TAB -->
+  <div class="tab-panel" id="bff">
+    <div class="panel-title">CROFT-CON Prompts &mdash; Front-End BFF</div>
+    <div class="panel-desc">Prompt templates for BFF layer integration testing, data transformation validation, and downstream dependency failure scenarios.</div>
+    <div class="card">
+      <div class="card-title">CROFT-CON Prompt &mdash; BFF Data Transformation Matrix</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Generate comprehensive field mapping test data</div>
+        <div class="prompt-box">
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c1">C · Context</span>
+            <span class="prompt-text">Testing the data transformation logic in the OAT Travel [Feature] BFF endpoint. The BFF receives responses from [Upstream API 1] and [Upstream API 2] and combines them into a unified response for the [web/mobile] frontend.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-r">R · Role</span>
+            <span class="prompt-text">Full-stack QA engineer specializing in BFF architecture, data transformation testing, and API integration validation.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o1">O · Objective</span>
+            <span class="prompt-text">Generate a comprehensive data transformation test matrix covering: happy path transformations, null/missing upstream fields, type coercions, field renaming, nested object flattening, and array handling.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-f">F · Format</span>
+            <span class="prompt-text">Test matrix table with columns: Test Case ID | Input Field (Upstream) | Input Value | Expected BFF Output Field | Expected Output Value | Notes/Edge Case. Include 15-20 test cases covering various transformation edge cases.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-t">T · Tone</span>
+            <span class="prompt-text">Technical and precise. Data-focused. Targeted at both QA and backend developers reviewing transformation logic.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c2">C · Constraints</span>
+            <span class="prompt-text">Focus on the data transformation layer only. Do not include routing, auth, or caching tests in this matrix. Null handling and type coercions are the highest priority.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o2">O · Example</span>
+            <span class="prompt-text">TC-BFF-T-001 | departureCity (string) | "Boston" | departureCityName | "Boston" | Direct rename -- verify exact string preserved</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-n">N · Nuance</span>
+            <span class="prompt-text">The BFF must never return undefined for any field present in the frontend contract -- use null instead. Numeric price fields from the upstream use cents (integer) but BFF must output decimal dollars. Date fields upstream use Unix timestamps; BFF must convert to ISO 8601 strings. Arrays of 0 items should return [] not null.
+
+And you want me to succeed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">CROFT-CON Prompt &mdash; Downstream Failure Scenarios</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Test graceful degradation when upstream APIs fail</div>
+        <div class="prompt-box">
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c1">C · Context</span>
+            <span class="prompt-text">Testing the OAT Travel BFF layer's behavior when downstream upstream APIs are unavailable or returning errors. The BFF aggregates data from [list APIs]. Frontend expects a graceful degraded response rather than a 500 error.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-r">R · Role</span>
+            <span class="prompt-text">Resilience testing engineer specializing in fault-tolerant distributed system testing, API failure simulation, and graceful degradation patterns.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o1">O · Objective</span>
+            <span class="prompt-text">Generate test scenarios covering all combinations of upstream API availability failures including: single API failure, multiple API failure, partial data return, timeout scenarios, and rate limiting responses from upstream services.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-f">F · Format</span>
+            <span class="prompt-text">Test scenario table with: Scenario ID | APIs Available (Available/Unavailable) | BFF Expected Response Code | BFF Expected Response Body (key fields) | Cache Behavior | Acceptable Degraded State.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c2">C · Constraints</span>
+            <span class="prompt-text">Focus on the BFF layer behavior only. Upstream APIs are mocked using WireMock. Maximum 15 scenarios.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-n">N · Nuance</span>
+            <span class="prompt-text">BFF has a 5-minute cache TTL. When cache is valid and upstream fails, cached data should be returned (not an error). When cache is expired AND upstream fails, return 503 with error. When availability API fails but content API succeeds, return trip content with "availabilityStatus": null. Never return an unhandled exception (no stack traces in response body).
+
+And you want me to succeed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL CAMPAIGNS TAB -->
+  <div class="tab-panel" id="email">
+    <div class="panel-title">CROFT-CON Prompts &mdash; Email Campaigns</div>
+    <div class="panel-desc">Prompt templates for email HTML review, campaign QA checklists, rendering analysis, and UTM audit generation.</div>
+    <div class="card">
+      <div class="card-title">CROFT-CON Prompt &mdash; Campaign QA Checklist Generator</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Generate a custom QA checklist for any email campaign</div>
+        <div class="prompt-box">
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c1">C · Context</span>
+            <span class="prompt-text">QA review for the [Campaign Name] email campaign. This is a [type: promotional/transactional/loyalty/triggered] email for OAT Travel [target segment: loyalty customers/prospects/all subscribers]. Scheduled send: [date/time ET]. Platform: Salesforce Marketing Cloud. HTML design provided separately.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-r">R · Role</span>
+            <span class="prompt-text">Email QA analyst specializing in HTML email QA, Salesforce Marketing Cloud, cross-client rendering, and email deliverability for a premium travel brand targeting 50+ customers.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o1">O · Objective</span>
+            <span class="prompt-text">Generate a complete, campaign-specific QA checklist I can execute before approving this email for send. Cover: pre-send configuration, rendering across 4 clients, links &amp; UTM tracking, personalization validation, accessibility, and deliverability signals.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-f">F · Format</span>
+            <span class="prompt-text">Structured checklist in 6 sections. Each check item has a Pass/Fail/NA column and a Notes field. Format for easy use by a QA engineer and a marketing operations team member reviewing together.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-t">T · Tone</span>
+            <span class="prompt-text">Practical and actionable. Clear enough for both technical and non-technical team members. Flag items that require coordination with the development or marketing team.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c2">C · Constraints</span>
+            <span class="prompt-text">Test only these 4 clients: Outlook 365 (Windows), Gmail (web), iOS Mail, Apple Mail. Skip dark mode. No spam score analysis required. Maximum 50 checklist items.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o2">O · Example</span>
+            <span class="prompt-text">Pre-Send Setup
+[checkbox] From Name is exactly "OAT Travel" | Pass / Fail / NA | Notes: ___</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-n">N · Nuance</span>
+            <span class="prompt-text">OAT Travel audience is 50+, primarily using Outlook on Windows. Outlook has limited CSS support -- table layout required. Gmail clips emails exceeding 102KB. Personalization token is %%FirstName%% in SFMC AMPscript. Click tracking wraps all links -- verify tracked URLs still resolve. "Unsubscribe" link must be present AND visible in all clients (not hidden by clipped content).
+
+And you want me to succeed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">CROFT-CON Prompt &mdash; UTM Audit</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Audit all links in an email for UTM parameter completeness and accuracy</div>
+        <div class="prompt-box">
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c1">C · Context</span>
+            <span class="prompt-text">UTM parameter audit for the [Campaign Name] email campaign. I will provide a list of all links in the email. The campaign naming convention is: utm_source=email, utm_medium=email, utm_campaign=[campaign-code], utm_content=[link-identifier].</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-r">R · Role</span>
+            <span class="prompt-text">Email QA analyst with expertise in marketing analytics, UTM parameter standards, and campaign tracking validation for email marketing campaigns.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o1">O · Objective</span>
+            <span class="prompt-text">Review all provided links for UTM parameter completeness, correctness, and consistency with the campaign naming convention. Flag any links missing parameters, using wrong values, or with encoding issues.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-f">F · Format</span>
+            <span class="prompt-text">Table with columns: Link Description | Full URL | utm_source | utm_medium | utm_campaign | utm_content | Issues Found | Corrected URL (if applicable).</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-t">T · Tone</span>
+            <span class="prompt-text">Precise and analytical. Marketing-ops team will use this audit to fix issues before send.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c2">C · Constraints</span>
+            <span class="prompt-text">Focus on UTM parameters only. Do not validate link destinations (404 checking is separate). Flag but do not fix -- provide corrected URL suggestions only.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-n">N · Nuance</span>
+            <span class="prompt-text">UTM values are case-sensitive in Google Analytics -- "Email" and "email" will track separately. Use lowercase for all UTM values. Spaces in UTM values must be URL-encoded as %20 or use hyphens. Unsubscribe links, view-in-browser links, and social share links should NOT have UTM parameters (these skew campaign metrics). Image-only buttons often get missed -- include them.
+
+And you want me to succeed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATAWAREHOUSE TAB -->
+  <div class="tab-panel" id="dw">
+    <div class="panel-title">CROFT-CON Prompts &mdash; Datawarehouse</div>
+    <div class="panel-desc">Prompt templates for SQL-based ETL validation, data reconciliation queries, data quality test generation, and DW test planning.</div>
+    <div class="card">
+      <div class="card-title">CROFT-CON Prompt &mdash; ETL Validation Query Set</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Generate a complete SQL test query set for any ETL load</div>
+        <div class="prompt-box">
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c1">C · Context</span>
+            <span class="prompt-text">Validating the daily ETL load from [source system, e.g., "OAT booking platform database"] into the [DW table, e.g., "dw.fact_bookings"] table in SQL Server. Today's load completed at [timestamp]. Expected record volume: approximately [N] new/updated rows for [date]. Table schema: [list key columns with data types].</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-r">R · Role</span>
+            <span class="prompt-text">Data validation engineer specializing in SQL Server-based ETL testing, data reconciliation, and data quality assurance for a travel company datawarehouse.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o1">O · Objective</span>
+            <span class="prompt-text">Generate a complete set of read-only SQL validation queries to test this ETL load including: row count reconciliation, required field null checks, data type and format validation, business rule validation, duplicate key detection, and historical record integrity check.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-f">F · Format</span>
+            <span class="prompt-text">SQL Server SELECT queries with inline comments. Each query preceded by a comment block: -- [CHECK NAME] | [What it validates] | [Expected result]. Group queries into sections matching the check categories.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-t">T · Tone</span>
+            <span class="prompt-text">Analytical and technically precise. Queries will be run directly by DW QA engineers in SSMS.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c2">C · Constraints</span>
+            <span class="prompt-text">Read-only SELECT queries ONLY -- no INSERT, UPDATE, DELETE, MERGE, or DDL. Do not query production tables unless explicitly specified. Use parameterized @load_date variable at the top of the query file.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o2">O · Example</span>
+            <span class="prompt-text">DECLARE @load_date DATE = CAST(GETDATE() AS DATE);
+-- ROW COUNT CHECK | Validates total rows loaded today | Expected: matches source count
+SELECT COUNT(*) AS dw_rows_loaded FROM dw.fact_bookings WHERE load_date = @load_date;</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-n">N · Nuance</span>
+            <span class="prompt-text">Soft-deleted records use deleted_flag = 'Y' -- include in total counts but flag if deleted_flag has any value other than 'Y' or 'N'. Business rule: departure_date must always be &gt; booking_date (flag violations). Weekend ETL may lag 2-4 hours -- timestamp checks should use a tolerance window. Account data from CRM may not sync until Monday AM after weekend loads.
+
+And you want me to succeed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">CROFT-CON Prompt &mdash; Data Quality Test Plan</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Create a structured data quality test plan for a new DW table or data source</div>
+        <div class="prompt-box">
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c1">C · Context</span>
+            <span class="prompt-text">Creating a data quality test plan for a new [table or data source: e.g., "telephony call records from Genesys being loaded into dw.fact_calls"]. This is a [new table / migration of existing data / new data source integration]. Data volume: approximately [N] records per day.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-r">R · Role</span>
+            <span class="prompt-text">Data quality engineer specializing in datawarehouse testing, ETL pipeline validation, and data governance for a travel company analytics platform.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o1">O · Objective</span>
+            <span class="prompt-text">Generate a comprehensive data quality test plan for this table/data source covering: completeness, validity, consistency, uniqueness, timeliness, and referential integrity dimensions.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-f">F · Format</span>
+            <span class="prompt-text">Test plan document with: (1) Table Overview &amp; Purpose, (2) Data Quality Dimensions table (Dimension | Test Description | SQL Check Pattern | Priority), (3) Business Rules to Validate, (4) Known Data Issues to Monitor, (5) Automated Check Schedule.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-t">T · Tone</span>
+            <span class="prompt-text">Formal and structured. Suitable for review by Data Engineering lead and QA manager.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c2">C · Constraints</span>
+            <span class="prompt-text">Focus on SQL Server-compatible checks. Exclude streaming/real-time tests -- this is a batch ETL context. Keep each SQL check pattern concise (show pattern, not full executable query).</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-n">N · Nuance</span>
+            <span class="prompt-text">OAT Travel's DW follows a star schema. Facts always have FK relationships to dim_date, dim_customer, dim_trip. New data sources should be validated against the business glossary before acceptance. Any new source with PII must be flagged for the data governance team review before entering the DW.
+
+And you want me to succeed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELEPHONY TAB -->
+  <div class="tab-panel" id="telephony">
+    <div class="panel-title">CROFT-CON Prompts &mdash; Telephony (Genesys)</div>
+    <div class="panel-desc">Prompt templates for IVR test scenario generation, call flow validation planning, and telephony QA documentation.</div>
+    <div class="card">
+      <div class="card-title">CROFT-CON Prompt &mdash; IVR Call Flow Test Matrix</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Generate a complete test matrix for any Genesys IVR flow</div>
+        <div class="prompt-box">
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c1">C · Context</span>
+            <span class="prompt-text">Testing the [IVR Flow Name] call flow in Genesys [Cloud/Engage] for OAT Travel. This flow is invoked when customers call [phone number/DID] and handles [description of call purposes]. The flow has [N] main menu options: [list options and their routing destinations]. Testing in staging environment using test DIDs.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-r">R · Role</span>
+            <span class="prompt-text">Telephony QA engineer specializing in Genesys IVR testing, Genesys Architect flow analysis, and contact center quality assurance for a travel company.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o1">O · Objective</span>
+            <span class="prompt-text">Generate a complete test matrix covering all IVR paths including: all DTMF menu options, speech recognition paths, no-input timeouts, invalid input handling, agent routing outcomes, after-hours behavior, and fallback-to-agent scenarios.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-f">F · Format</span>
+            <span class="prompt-text">Test case table with columns: Test ID | Call Scenario | Call Entry Condition (time, caller ID type) | Input Sequence (DTMF digits or speech) | Expected Routing Outcome | Expected Audio/Prompt | Pass/Fail | Notes.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-t">T · Tone</span>
+            <span class="prompt-text">Operational and precise. QA engineers will execute these tests by placing calls using test DIDs in the Genesys staging environment.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c2">C · Constraints</span>
+            <span class="prompt-text">Use test DIDs only -- no live production numbers. Maximum 25 test cases per flow. Exclude load testing. Do not include WebRTC or digital channel tests.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o2">O · Example</span>
+            <span class="prompt-text">TC-IVR-001 | Main menu DTMF 1 -- Booking Inquiry | Business hours, standard caller | DTMF: 1 | Routes to Booking_Inquiry queue | "Connecting you to our booking team..." | P1 |</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-n">N · Nuance</span>
+            <span class="prompt-text">OAT Travel callers are primarily 50+ -- extend DTMF input timeout to 5-7 seconds and speech input to 8-10 seconds in test expectations. Speech recognition may misidentify tour names and destinations -- include tests with common mispronunciations (e.g., "Amalfi" to "Amafi"). After 3 consecutive invalid inputs, the system must offer transfer to live agent -- test this count explicitly. Business hours: M-F 9am-8pm ET; after-hours routing is different.
+
+And you want me to succeed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">CROFT-CON Prompt &mdash; Agent Routing Verification</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Verify skills-based routing assignments are correct</div>
+        <div class="prompt-box">
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c1">C · Context</span>
+            <span class="prompt-text">Verifying skills-based routing configuration in Genesys for OAT Travel contact center. Agent skill groups include: [list groups, e.g., "BookingAgents, CancellationSpecialists, LoyaltyTeam, TechSupport"]. I need to verify that each IVR path routes to the correct skill group under various conditions (time of day, queue depth, agent availability).</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-r">R · Role</span>
+            <span class="prompt-text">Telephony QA engineer with Genesys routing expertise and contact center operations knowledge for a travel company.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-o1">O · Objective</span>
+            <span class="prompt-text">Generate test scenarios that verify correct skills-based routing across normal business hours, overflow conditions, skill group unavailability, and priority routing for VIP customers.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-f">F · Format</span>
+            <span class="prompt-text">Test scenario table with: Scenario ID | Time of Day | IVR Input Path | Queue Condition | Expected Skill Group | Expected Queue Behavior (immediate / overflow / voicemail) | Pass/Fail.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-c2">C · Constraints</span>
+            <span class="prompt-text">Use Genesys staging environment only. Maximum 20 routing scenarios. Focus on skills-based routing logic -- exclude audio/prompt quality checks.</span>
+          </div>
+          <div class="prompt-line">
+            <span class="prompt-tag pt-n">N · Nuance</span>
+            <span class="prompt-text">OAT Travel has a VIP routing tier -- loyalty customers with 3+ trips booked get priority routing to a dedicated queue. Test this with and without a recognized caller ID. Skill group overflow threshold is 15 calls in queue. After-hours routing applies from 8pm-9am ET on weekdays and all weekend.
+
+And you want me to succeed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.container -->
+
+<footer class="page-footer">
+  <p>AI for QA Knowledge Hub &middot; OAT Travel SQA &middot; <a href="AI for QA Knowledge Hub.html">&#8592; Back to Hub</a></p>
+</footer>
+
+<script src="hub.js"></script>
+</body>
+</html>

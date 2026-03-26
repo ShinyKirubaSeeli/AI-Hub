@@ -1,0 +1,507 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tools &amp; Platforms - OAT Travel QA Knowledge Hub</title>
+<style>
+.hub-page * { margin: 0; padding: 0; box-sizing: border-box; }
+body.hub-page { font-family: 'Segoe UI', Arial, sans-serif; background: #0d0025; color: #fff; min-height: 100vh; }
+.page-header { background: linear-gradient(135deg, #1a0050 0%, #0a001a 100%); border-bottom: 2px solid rgba(119,68,170,0.5); padding: 28px 48px; position: relative; overflow: hidden; }
+.page-header::before { content: ''; position: absolute; top: 0; right: 0; width: 60%; height: 100%; background: radial-gradient(ellipse at 80% 50%, rgba(204,34,0,0.15) 0%, transparent 70%); pointer-events: none; }
+.header-inner { max-width: 1280px; margin: 0 auto; position: relative; z-index: 2; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: #7ee8ff; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 1px; opacity: 0.85; transition: opacity 0.2s; margin-bottom: 14px; }
+.back-link:hover { opacity: 1; }
+.page-title { font-size: 40px; font-weight: 900; color: #fff; text-shadow: 0 2px 24px rgba(160,96,255,0.6); letter-spacing: -0.5px; }
+.page-subtitle { font-size: 15px; color: #aaa; margin-top: 6px; font-weight: 400; }
+.container { max-width: 1280px; margin: 0 auto; padding: 40px 48px 80px; }
+.tab-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; padding-bottom: 20px; border-bottom: 1px solid rgba(119,68,170,0.3); }
+.tab-btn { padding: 9px 20px; border-radius: 8px; border: 1.5px solid rgba(126,232,255,0.3); background: transparent; color: #7ee8ff; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: 'Segoe UI', Arial, sans-serif; letter-spacing: 0.5px; }
+.tab-btn:hover { background: rgba(126,232,255,0.1); border-color: rgba(126,232,255,0.5); }
+.tab-btn.active { background: #7ee8ff; color: #0d0025; border-color: #7ee8ff; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.panel-title { font-size: 24px; font-weight: 800; color: #7ee8ff; margin-bottom: 6px; }
+.panel-desc { font-size: 14px; color: #aaa; margin-bottom: 28px; line-height: 1.6; }
+.card { background: rgba(255,255,255,0.05); border: 1px solid rgba(119,68,170,0.35); border-radius: 12px; padding: 24px 28px; margin-bottom: 22px; }
+.card-title { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.card-body { font-size: 14px; color: #ccc; line-height: 1.75; }
+.card-body p { margin-bottom: 10px; }
+.card-body p:last-child { margin-bottom: 0; }
+.checklist { list-style: none; margin: 0; padding: 0; }
+.checklist li { font-size: 14px; color: #ccc; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+.checklist li:last-child { border-bottom: none; }
+.checklist li::before { content: "\2610"; color: #7ee8ff; flex-shrink: 0; font-size: 16px; margin-top: 0px; }
+.prompt-wrap { margin-top: 12px; }
+.prompt-label { font-size: 11px; font-weight: 700; color: #a060ff; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.prompt-box { background: rgba(0,0,0,0.4); border: 1px solid rgba(126,232,255,0.25); border-radius: 8px; padding: 16px 20px; font-family: 'Courier New', monospace; font-size: 13px; color: #a8d8ff; line-height: 1.8; white-space: pre-wrap; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th { background: rgba(126,232,255,0.1); color: #7ee8ff; padding: 11px 14px; text-align: left; font-weight: 700; border: 1px solid rgba(119,68,170,0.4); font-size: 12px; letter-spacing: 0.5px; }
+.data-table td { color: #ccc; padding: 11px 14px; border: 1px solid rgba(119,68,170,0.2); vertical-align: top; line-height: 1.55; }
+.data-table tr:hover td { background: rgba(255,255,255,0.03); }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap; }
+.badge-green { background: rgba(46,204,113,0.2); color: #2ecc71; border: 1px solid rgba(46,204,113,0.3); }
+.badge-blue { background: rgba(41,128,185,0.2); color: #5dade2; border: 1px solid rgba(41,128,185,0.3); }
+.badge-orange { background: rgba(230,126,34,0.2); color: #f39c12; border: 1px solid rgba(230,126,34,0.3); }
+.badge-red { background: rgba(192,57,43,0.2); color: #e74c3c; border: 1px solid rgba(192,57,43,0.3); }
+.badge-purple { background: rgba(160,96,255,0.2); color: #a060ff; border: 1px solid rgba(160,96,255,0.3); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.tip-box { background: rgba(126,232,255,0.07); border-left: 3px solid #7ee8ff; border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 16px; font-size: 14px; color: #ccc; line-height: 1.6; }
+.tip-box strong { color: #7ee8ff; }
+.section-divider { border: none; border-top: 1px solid rgba(119,68,170,0.25); margin: 28px 0; }
+.page-footer { border-top: 1px solid rgba(119,68,170,0.25); padding: 28px 48px; text-align: center; }
+.page-footer p { color: #555; font-size: 13px; }
+.page-footer a { color: #7ee8ff; text-decoration: none; }
+.steps-ol { list-style: none; counter-reset: steps-counter; padding: 0; margin: 0; }
+.steps-ol li { counter-increment: steps-counter; display: flex; align-items: flex-start; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; color: #ccc; line-height: 1.6; }
+.steps-ol li:last-child { border-bottom: none; }
+.steps-ol li::before { content: counter(steps-counter); background: rgba(126,232,255,0.15); color: #7ee8ff; border: 1px solid rgba(126,232,255,0.4); border-radius: 50%; min-width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+@media (max-width: 900px) { .container { padding: 28px 20px 60px; } .page-header { padding: 20px 20px; } .two-col { grid-template-columns: 1fr; } .page-title { font-size: 28px; } }
+/* CROFTCON prompt label colors */
+.prompt-box { white-space: normal !important; }
+.prompt-line { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05); line-height: 1.7; }
+.prompt-line:last-child { border-bottom: none; }
+.prompt-tag { font-size: 12px; font-weight: 800; font-family: 'Courier New', monospace; padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); white-space: nowrap; flex-shrink: 0; margin-top: 2px; letter-spacing: 0.5px; }
+.pt-c1 { background: rgba(124,58,237,0.25); color: #a78bfa; border-color: rgba(124,58,237,0.4); }
+.pt-r  { background: rgba(37,99,235,0.25);  color: #60a5fa; border-color: rgba(37,99,235,0.4); }
+.pt-o1 { background: rgba(5,150,105,0.25);  color: #34d399; border-color: rgba(5,150,105,0.4); }
+.pt-f  { background: rgba(217,119,6,0.25);  color: #fbbf24; border-color: rgba(217,119,6,0.4); }
+.pt-t  { background: rgba(220,38,38,0.25);  color: #f87171; border-color: rgba(220,38,38,0.4); }
+.pt-c2 { background: rgba(236,72,153,0.25); color: #ec4899; border-color: rgba(236,72,153,0.4); }
+.pt-o2 { background: rgba(8,145,178,0.25);  color: #22d3ee; border-color: rgba(8,145,178,0.4); }
+.pt-n  { background: rgba(101,163,13,0.25); color: #a3e635; border-color: rgba(101,163,13,0.4); }
+.prompt-text { color: #a8d8ff; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.7; white-space: pre-wrap; }
+</style>
+</head>
+<body class="hub-page">
+
+<header class="page-header">
+  <div class="header-inner">
+    <a href="AI for QA Knowledge Hub.html" class="back-link">&#8592; Back to Hub</a>
+    <div class="page-title">&#128295; AI Tools &amp; Platforms</div>
+    <div class="page-subtitle">Comparison guides, setup instructions, and integration tips for Claude, Copilot, ChatGPT, and team-specific testing tools.</div>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="general">General</button>
+    <button class="tab-btn" data-tab="web">Web</button>
+    <button class="tab-btn" data-tab="webcontent">Web Content</button>
+    <button class="tab-btn" data-tab="appdev">App Dev</button>
+    <button class="tab-btn" data-tab="api">Backend API</button>
+    <button class="tab-btn" data-tab="bff">Front-End BFF</button>
+    <button class="tab-btn" data-tab="email">Email Campaigns</button>
+    <button class="tab-btn" data-tab="dw">Datawarehouse</button>
+    <button class="tab-btn" data-tab="telephony">Telephony</button>
+  </nav>
+
+  <!-- GENERAL TAB -->
+  <div class="tab-panel active" id="general">
+    <div class="panel-title">AI Tools Overview &#8212; All Teams</div>
+    <div class="panel-desc">Understand which AI tools are approved for use at OAT Travel, how they compare, and how to get started.</div>
+
+    <div class="card">
+      <div class="card-title">&#9989; Approved AI Tools at OAT Travel</div>
+      <div class="card-body">
+        <p>OAT Travel supports three primary AI platforms for SQA engineers. Each has different strengths and access methods. Always use these tools in accordance with the Governance &amp; Safety guidelines &#8212; do not input PII, production data, or confidential system credentials into any AI tool.</p>
+        <table class="data-table" style="margin-top:16px;">
+          <thead>
+            <tr><th>Tool</th><th>Access</th><th>Best For</th><th>Limit</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Claude (Anthropic)</strong></td>
+              <td>claude.ai (browser)</td>
+              <td>Long-form test plans, BDD generation, complex reasoning</td>
+              <td>Context window up to 200K tokens</td>
+              <td><span class="badge badge-green">Approved</span></td>
+            </tr>
+            <tr>
+              <td><strong>GitHub Copilot</strong></td>
+              <td>IDE (VS Code, Visual Studio, JetBrains)</td>
+              <td>Code completion, unit test generation, inline suggestions</td>
+              <td>Per-repository</td>
+              <td><span class="badge badge-green">Approved</span></td>
+            </tr>
+            <tr>
+              <td><strong>Microsoft Copilot (M365)</strong></td>
+              <td>Microsoft 365 apps</td>
+              <td>Teams summaries, Outlook drafts, Word/Excel</td>
+              <td>M365 license required</td>
+              <td><span class="badge badge-green">Approved</span></td>
+            </tr>
+            <tr>
+              <td><strong>ChatGPT</strong></td>
+              <td>chat.openai.com</td>
+              <td>General prompting, quick Q&amp;A</td>
+              <td>Free/Plus tier</td>
+              <td><span class="badge badge-orange">Use with caution</span></td>
+            </tr>
+            <tr>
+              <td><strong>Google Gemini</strong></td>
+              <td>Google Workspace</td>
+              <td>Google Docs, Sheets integration</td>
+              <td>Workspace license</td>
+              <td><span class="badge badge-orange">Use with caution</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">&#128202; Claude vs. Copilot vs. ChatGPT &#8212; QA Comparison</div>
+      <div class="card-body">
+        <table class="data-table">
+          <thead>
+            <tr><th>Feature</th><th>Claude</th><th>GitHub Copilot</th><th>M365 Copilot</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Best for long prompts (CROFTCON)</td><td>&#9989; Excellent (200K context)</td><td>&#10060; Not ideal</td><td>&#9888; Moderate</td></tr>
+            <tr><td>BDD / test case generation</td><td>&#9989; Excellent</td><td>&#9989; Good in IDE</td><td>&#9888; Moderate</td></tr>
+            <tr><td>Unit test code completion</td><td>&#9888; Moderate</td><td>&#9989; Excellent</td><td>&#10060; Not designed for this</td></tr>
+            <tr><td>Postman collection generation</td><td>&#9989; Excellent</td><td>&#9888; Moderate</td><td>&#10060; Not designed</td></tr>
+            <tr><td>Email content review</td><td>&#9989; Good</td><td>&#10060; No</td><td>&#9989; Good (Outlook integration)</td></tr>
+            <tr><td>SQL generation (DW testing)</td><td>&#9989; Excellent</td><td>&#9989; Good</td><td>&#9888; Moderate</td></tr>
+            <tr><td>Handles large file input</td><td>&#9989; Excellent</td><td>&#9989; (in IDE)</td><td>&#9888; Limited</td></tr>
+            <tr><td>Requires VPN</td><td>&#10060; No</td><td>&#10060; No</td><td>&#10060; No</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">&#128640; Getting Started &#8212; 3 Steps</div>
+      <div class="card-body">
+        <ol class="steps-ol">
+          <li><strong style="color:#7ee8ff;">Request Access:</strong> Submit an IT access request for the tool(s) relevant to your team. GitHub Copilot requires a developer license. M365 Copilot requires an E3/E5 upgrade. Claude is accessible via browser with a free or Pro account.</li>
+          <li><strong style="color:#7ee8ff;">Start with CROFTCON:</strong> Use the CROFTCON framework (see CROFTCON Prompting section) for your first prompts. It structures your request for maximum AI output quality. Start with just the first 5 elements (C, R, O, F, T).</li>
+          <li><strong style="color:#7ee8ff;">Review Governance Rules:</strong> Before using any AI tool with work-related content, review the Governance &amp; Safety guidelines for your team. Key rule: never paste production data, PII, or credentials into any AI chat tool.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEB TAB -->
+  <div class="tab-panel" id="web">
+    <div class="panel-title">AI Tools &amp; Platforms &#8212; Web</div>
+    <div class="panel-desc">AI-powered and AI-assisted tools recommended for web UI testing, visual regression, accessibility auditing, and browser automation.</div>
+
+    <div class="card">
+      <div class="card-title">&#128295; Recommended Tools &#8212; Web Testing</div>
+      <div class="card-body">
+        <table class="data-table">
+          <thead>
+            <tr><th>Tool</th><th>Type</th><th>Use Case</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Claude / ChatGPT</strong></td><td>AI LLM</td><td>BDD generation, test case writing, bug report drafting</td><td>Use CROFTCON prompts</td></tr>
+            <tr><td><strong>Playwright</strong></td><td>Browser automation</td><td>Cross-browser E2E test scripting</td><td>AI can generate Playwright scripts</td></tr>
+            <tr><td><strong>BackstopJS</strong></td><td>Visual regression</td><td>Screenshot comparison across builds</td><td>Good for catching CSS regressions</td></tr>
+            <tr><td><strong>Axe DevTools</strong></td><td>Accessibility</td><td>WCAG compliance scanning</td><td>Chrome extension; free tier available</td></tr>
+            <tr><td><strong>Pa11y</strong></td><td>Accessibility CLI</td><td>Automated accessibility CI checks</td><td>Integrates with CI/CD pipelines</td></tr>
+            <tr><td><strong>BrowserStack</strong></td><td>Cross-browser testing</td><td>Test on real browsers/devices</td><td>Key for OAT 50+ mobile testing</td></tr>
+            <tr><td><strong>Lighthouse</strong></td><td>Performance/accessibility</td><td>Automated auditing in Chrome</td><td>Built into Chrome DevTools</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">&#128196; AI-Generated Playwright Test Scripts</div>
+      <div class="tip-box">Claude can generate complete Playwright test scripts from plain English descriptions. Use the following prompt pattern for best results.</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Quick Prompt &#8212; Playwright Script Generation</div>
+        <div class="prompt-box">Generate a Playwright (TypeScript) test script for the following scenario on oattravel.com (staging):
+Scenario: User searches for a trip to Italy, selects the first result, and verifies the trip detail page loads with correct title and pricing information.
+Requirements:
+- Use page object model pattern
+- Include assertions for page title, trip name element, and price display
+- Handle the cookie consent banner if present
+- Add waitForSelector with appropriate timeouts (50+ users on slower connections)
+- Use staging base URL: https://staging.oattravel.com</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEB CONTENT TAB -->
+  <div class="tab-panel" id="webcontent">
+    <div class="panel-title">AI Tools &amp; Platforms &#8212; Web Content</div>
+    <div class="panel-desc">Tools for content validation, SEO auditing, link checking, and CMS-integrated QA workflows.</div>
+
+    <div class="card">
+      <div class="card-title">&#128295; Recommended Tools &#8212; Web Content QA</div>
+      <div class="card-body">
+        <table class="data-table">
+          <thead>
+            <tr><th>Tool</th><th>Type</th><th>Use Case</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Claude</strong></td><td>AI LLM</td><td>Content review checklists, SEO copy analysis, editorial QA</td><td>Best for batch review via copy-paste</td></tr>
+            <tr><td><strong>Screaming Frog</strong></td><td>SEO crawler</td><td>Bulk metadata extraction, broken link detection</td><td>Desktop app; crawl up to 500 URLs free</td></tr>
+            <tr><td><strong>W3C Link Checker</strong></td><td>Link validation</td><td>Validate all outbound links on a page</td><td>Free online tool</td></tr>
+            <tr><td><strong>Google Search Console</strong></td><td>SEO monitoring</td><td>Real-time crawl errors, indexing issues</td><td>Requires site access</td></tr>
+            <tr><td><strong>Siteimprove</strong></td><td>Content quality</td><td>Broken links, readability, accessibility</td><td>Enterprise tool</td></tr>
+            <tr><td><strong>Lighthouse</strong></td><td>Core Web Vitals</td><td>Page performance and SEO audit</td><td>Chrome DevTools built-in</td></tr>
+            <tr><td><strong>Grammarly</strong></td><td>Copy proofreading</td><td>Grammar, tone, brand voice checks</td><td>Browser extension</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">&#128196; Bulk Content Review with AI</div>
+      <div class="tip-box">For reviewing multiple pages at once, export CMS content to a structured format and use Claude&#39;s large context window to analyze multiple pages in a single prompt.</div>
+      <div class="card-body">
+        <p>Workflow: Export page metadata (titles, meta descriptions, H1s) from CMS as CSV &#8594; paste into Claude with a review prompt &#8594; Claude returns a structured analysis table with issues flagged. This approach can review 50+ pages in one prompt.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP DEV TAB -->
+  <div class="tab-panel" id="appdev">
+    <div class="panel-title">AI Tools &amp; Platforms &#8212; Application Development</div>
+    <div class="panel-desc">AI coding assistants, test generation tools, and IDE integrations for .NET and Java development teams.</div>
+
+    <div class="card">
+      <div class="card-title">&#128295; Recommended Tools &#8212; App Dev Testing</div>
+      <div class="card-body">
+        <table class="data-table">
+          <thead>
+            <tr><th>Tool</th><th>Type</th><th>Use Case</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>GitHub Copilot</strong></td><td>AI code assistant</td><td>Unit test generation, test stubs, code completion</td><td>Best in VS Code / Visual Studio</td></tr>
+            <tr><td><strong>Claude</strong></td><td>AI LLM</td><td>Complex test planning, architecture review, BDD for acceptance tests</td><td>Use for long-form generation</td></tr>
+            <tr><td><strong>SonarQube</strong></td><td>Static analysis</td><td>Code quality gates, test coverage reporting</td><td>Integrated in CI/CD pipeline</td></tr>
+            <tr><td><strong>NCrunch</strong></td><td>Live test runner (.NET)</td><td>Real-time unit test execution in Visual Studio</td><td>Speeds up TDD cycle</td></tr>
+            <tr><td><strong>Coverlet</strong></td><td>Code coverage</td><td>.NET code coverage reporting</td><td>Used with NUnit/xUnit</td></tr>
+            <tr><td><strong>SpecFlow</strong></td><td>BDD framework</td><td>Gherkin &#8594; .NET step definitions</td><td>AI can generate feature files and steps</td></tr>
+            <tr><td><strong>WireMock.NET</strong></td><td>API mocking</td><td>Mock HTTP services for integration tests</td><td>Useful for BFF/API boundary testing</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">&#128161; GitHub Copilot Tips for Test Engineers</div>
+      <ul class="checklist">
+        <li>Open the source class file before asking Copilot to generate tests &#8212; it uses context from open files</li>
+        <li>Write a comment like "// Unit tests for the BookingValidator class using NUnit and Moq" to trigger test generation</li>
+        <li>Accept suggestions selectively &#8212; review each generated test for logical correctness</li>
+        <li>Use Copilot Chat (/tests command) to generate full test classes from a selected method</li>
+        <li>Ask Copilot to explain existing test code: select test &#8594; right-click &#8594; Copilot &#8594; "Explain This"</li>
+        <li>Use Copilot to generate test data builders and factory methods for complex domain objects</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- BACKEND API TAB -->
+  <div class="tab-panel" id="api">
+    <div class="panel-title">AI Tools &amp; Platforms &#8212; Backend API</div>
+    <div class="panel-desc">Tools for AI-assisted API test creation, Postman automation, schema validation, and API documentation generation.</div>
+
+    <div class="card">
+      <div class="card-title">&#128295; Recommended Tools &#8212; API Testing</div>
+      <div class="card-body">
+        <table class="data-table">
+          <thead>
+            <tr><th>Tool</th><th>Type</th><th>Use Case</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Postman</strong></td><td>API testing</td><td>Collections, environments, Newman CI runner</td><td>Primary API testing tool</td></tr>
+            <tr><td><strong>Claude</strong></td><td>AI LLM</td><td>Postman collection generation, schema validation scripts</td><td>Best for bulk test generation</td></tr>
+            <tr><td><strong>Newman</strong></td><td>CLI runner</td><td>Run Postman collections in CI/CD pipelines</td><td>npm package; integrates with Azure DevOps</td></tr>
+            <tr><td><strong>Swagger/OpenAPI</strong></td><td>API docs</td><td>View and validate API contracts</td><td>Use for generating test inputs</td></tr>
+            <tr><td><strong>JSON Schema Validator</strong></td><td>Schema testing</td><td>Validate API responses against JSON Schema</td><td>Available as Postman test helper</td></tr>
+            <tr><td><strong>Pact</strong></td><td>Contract testing</td><td>Consumer-driven contract tests between services</td><td>Best for microservice boundaries</td></tr>
+            <tr><td><strong>REST-assured (Java)</strong></td><td>Code-level API testing</td><td>Java-based HTTP API test framework</td><td>For Java-based API tests</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">&#128196; AI-Powered Postman Test Generation</div>
+      <div class="tip-box">Claude can generate complete Postman test scripts from an OpenAPI/Swagger spec. Paste the relevant endpoint spec into Claude with the CROFTCON prompt template from the Testing Guides section.</div>
+      <div class="card-body">
+        <p>Postman also has built-in AI features: Use Postman&#39;s AI "Generate Test" button in the Test tab to create pm.test() assertions from a response example. Combine with manually-written CROFTCON prompts for comprehensive coverage. Export collections as JSON and commit to version control for team sharing.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRONT-END BFF TAB -->
+  <div class="tab-panel" id="bff">
+    <div class="panel-title">AI Tools &amp; Platforms &#8212; Front-End BFF</div>
+    <div class="panel-desc">Tools for BFF layer testing including mock servers, contract testing, and data transformation validation.</div>
+
+    <div class="card">
+      <div class="card-title">&#128295; Recommended Tools &#8212; BFF Testing</div>
+      <div class="card-body">
+        <table class="data-table">
+          <thead>
+            <tr><th>Tool</th><th>Type</th><th>Use Case</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>WireMock</strong></td><td>HTTP mock server</td><td>Mock upstream APIs for isolated BFF testing</td><td>Available as standalone and .NET/Java library</td></tr>
+            <tr><td><strong>Postman</strong></td><td>API testing</td><td>BFF endpoint testing with mocked dependencies</td><td>Use Postman mock servers feature</td></tr>
+            <tr><td><strong>Pact</strong></td><td>Contract testing</td><td>Verify BFF meets frontend consumer contracts</td><td>Provider-side verification</td></tr>
+            <tr><td><strong>Claude</strong></td><td>AI LLM</td><td>Generate BFF test scenario tables, transformation test data</td><td>Use CROFTCON prompts</td></tr>
+            <tr><td><strong>Fiddler / Charles</strong></td><td>HTTP proxy</td><td>Inspect actual BFF request/response traffic</td><td>Useful for debugging transformation issues</td></tr>
+            <tr><td><strong>JSON Diff tools</strong></td><td>Data comparison</td><td>Compare upstream vs BFF response shapes</td><td>jsoncompare.com or CLI jq</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">&#128196; Testing Data Transformations with AI</div>
+      <div class="tip-box">AI is particularly good at generating transformation test tables &#8212; give it the upstream API response and the expected BFF output schema and it will generate a comprehensive mapping test matrix.</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Quick Prompt &#8212; BFF Transformation Test Data</div>
+        <div class="prompt-box">Given this upstream Trip API response:
+{ "tripId": "abc-123", "departureCity": "Boston", "pricingInfo": { "perPersonCost": 4500 } }
+
+And this expected BFF output schema:
+{ "id": "abc-123", "departureCityName": "Boston", "pricePerPerson": 4500 }
+
+Generate a test data table with 10 variations testing edge cases in the transformation, including: null upstream fields, missing nested objects, unexpected data types, and maximum/minimum numeric values.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL CAMPAIGNS TAB -->
+  <div class="tab-panel" id="email">
+    <div class="panel-title">AI Tools &amp; Platforms &#8212; Email Campaigns</div>
+    <div class="panel-desc">Tools for cross-client rendering testing, HTML validation, UTM tracking audits, and campaign QA automation.</div>
+
+    <div class="card">
+      <div class="card-title">&#128295; Recommended Tools &#8212; Email Campaign QA</div>
+      <div class="card-body">
+        <table class="data-table">
+          <thead>
+            <tr><th>Tool</th><th>Type</th><th>Use Case</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Litmus</strong></td><td>Email testing</td><td>Cross-client rendering previews (90+ clients)</td><td>Enterprise; most comprehensive</td></tr>
+            <tr><td><strong>Email on Acid</strong></td><td>Email testing</td><td>Cross-client testing + spam analysis</td><td>Alternative to Litmus; lower cost</td></tr>
+            <tr><td><strong>Salesforce Marketing Cloud</strong></td><td>Campaign platform</td><td>Send test emails, proof, seed list testing</td><td>Primary send platform</td></tr>
+            <tr><td><strong>Claude</strong></td><td>AI LLM</td><td>Generate QA checklists, review HTML structure, UTM audit</td><td>Paste HTML for analysis</td></tr>
+            <tr><td><strong>Mail Tester</strong></td><td>Spam analysis</td><td>Spam score, authentication check (SPF/DKIM/DMARC)</td><td>Free; mailtester.com</td></tr>
+            <tr><td><strong>HTML Email Validator</strong></td><td>Code validation</td><td>W3C HTML validation adapted for email</td><td>emailvalidator.net</td></tr>
+            <tr><td><strong>UTM.io / Campaign URL Builder</strong></td><td>UTM management</td><td>Build and validate UTM parameters</td><td>Google&#39;s free Campaign URL Builder</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">&#128196; Using AI for HTML Email Validation</div>
+      <div class="tip-box">Claude can analyze email HTML for common rendering issues. Paste the raw HTML of your email into Claude with this prompt:</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Quick Prompt &#8212; Email HTML Review</div>
+        <div class="prompt-box">Review this HTML email code for common rendering issues in Outlook 365, Gmail, and iOS Mail. Check for:
+1. CSS properties not supported by Outlook (floats, flexbox, grid, CSS animations)
+2. Images without width/height attributes (causes layout shifts in Outlook)
+3. Missing alt text on images
+4. Font sizes below 14px (accessibility issue for 50+ readers)
+5. Links without href attributes
+6. Personalization tokens that appear unclosed (%%token%%)
+7. HTML file size approaching 102KB Gmail clipping limit
+
+Return findings as a table: Issue | Location in HTML | Severity (High/Med/Low) | Fix Recommendation
+
+[PASTE EMAIL HTML HERE]</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATAWAREHOUSE TAB -->
+  <div class="tab-panel" id="dw">
+    <div class="panel-title">AI Tools &amp; Platforms &#8212; Datawarehouse</div>
+    <div class="panel-desc">AI-assisted SQL generation tools, data quality frameworks, and ETL validation platforms for the OAT Travel datawarehouse.</div>
+
+    <div class="card">
+      <div class="card-title">&#128295; Recommended Tools &#8212; DW Testing</div>
+      <div class="card-body">
+        <table class="data-table">
+          <thead>
+            <tr><th>Tool</th><th>Type</th><th>Use Case</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Claude</strong></td><td>AI LLM</td><td>SQL query generation for ETL validation, data reconciliation</td><td>Excellent for complex SQL</td></tr>
+            <tr><td><strong>dbt (data build tool)</strong></td><td>Data transformation</td><td>Built-in test framework for DW models</td><td>dbt test command runs assertions</td></tr>
+            <tr><td><strong>Great Expectations</strong></td><td>Data quality</td><td>Python-based data quality expectations</td><td>Automated data profiling</td></tr>
+            <tr><td><strong>SQL Server Management Studio</strong></td><td>SQL IDE</td><td>Run validation queries against DW</td><td>Primary SQL tool for OAT DW</td></tr>
+            <tr><td><strong>Azure Data Factory Monitor</strong></td><td>ETL monitoring</td><td>Track pipeline run status and errors</td><td>Native ADF monitoring dashboard</td></tr>
+            <tr><td><strong>Power BI / SSRS</strong></td><td>Reporting</td><td>Validate data visible to business users</td><td>Use to cross-check DW output</td></tr>
+            <tr><td><strong>GitHub Copilot</strong></td><td>AI code assistant</td><td>SQL completion in VS Code with SQL Server extension</td><td>Good for inline SQL generation</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">&#128196; AI-Generated SQL for Data Quality</div>
+      <div class="tip-box">Claude is particularly effective at generating complex SQL validation queries. Give it your table schema and business rules, and it will generate comprehensive test queries.</div>
+      <div class="prompt-wrap">
+        <div class="prompt-label">Quick Prompt &#8212; DW SQL Generation</div>
+        <div class="prompt-box">I need SQL validation queries for the dw.fact_bookings table in SQL Server. Table has columns: booking_id (uniqueidentifier), trip_id (uniqueidentifier), customer_id (int), booking_date (date), departure_date (date), total_amount (decimal(10,2)), deleted_flag (char(1)), load_date (datetime).
+
+Generate the following read-only SELECT queries:
+1. Row count for today&#39;s load
+2. Null check for all required columns
+3. Duplicate booking_id detection
+4. Business rule: departure_date must be &gt; booking_date
+5. Invalid deleted_flag values (should only be 'Y' or 'N')
+6. Records where total_amount is unexpectedly negative (not refunds)
+
+Add inline SQL comments explaining each query.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELEPHONY TAB -->
+  <div class="tab-panel" id="telephony">
+    <div class="panel-title">AI Tools &amp; Platforms &#8212; Telephony (Genesys)</div>
+    <div class="panel-desc">Tools for Genesys IVR testing, call flow simulation, quality monitoring, and interaction analytics.</div>
+
+    <div class="card">
+      <div class="card-title">&#128295; Recommended Tools &#8212; Telephony Testing</div>
+      <div class="card-body">
+        <table class="data-table">
+          <thead>
+            <tr><th>Tool</th><th>Type</th><th>Use Case</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Genesys Cloud (Staging)</strong></td><td>Platform</td><td>IVR flow testing, call routing validation</td><td>Use test DIDs only; never production</td></tr>
+            <tr><td><strong>Genesys Architect</strong></td><td>IVR design tool</td><td>View and trace call flow logic</td><td>Read-only access for QA</td></tr>
+            <tr><td><strong>Claude</strong></td><td>AI LLM</td><td>IVR test scenario generation, call script writing</td><td>Use for planning test coverage</td></tr>
+            <tr><td><strong>Cyara</strong></td><td>Automated IVR testing</td><td>Scripted automated call flow testing</td><td>Enterprise platform; simulates DTMF/speech</td></tr>
+            <tr><td><strong>Hammer (Empirix)</strong></td><td>Load/functional testing</td><td>Call volume simulation and IVR regression</td><td>Used for load and regression testing</td></tr>
+            <tr><td><strong>Call recording portal</strong></td><td>Quality monitoring</td><td>Review recordings to verify routing and audio</td><td>Access via Genesys portal</td></tr>
+            <tr><td><strong>Excel / Sheets</strong></td><td>Test case management</td><td>IVR flow test case tracking</td><td>Simple matrix for routing paths</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">&#128196; Using AI for IVR Test Planning</div>
+      <div class="tip-box">Before beginning Genesys IVR testing, use AI to generate a complete test scenario matrix from the Architect flow diagram. This ensures full path coverage.</div>
+      <div class="card-body">
+        <p>Workflow: Export the IVR flow diagram as PDF or screenshot &#8594; describe the flow structure to Claude &#8594; ask Claude to generate a complete test matrix covering all DTMF paths, speech paths, timeout paths, and error paths. This typically produces 80&#8211;90% of needed test cases in minutes.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="page-footer">
+  <p>AI for QA Knowledge Hub &middot; OAT Travel SQA &middot; <a href="AI for QA Knowledge Hub.html">&#8592; Back to Hub</a></p>
+</footer>
+
+<script src="hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demos &amp; Use Cases - AI for QA Knowledge Hub</title><style>
+.hub-page * { margin: 0; padding: 0; box-sizing: border-box; }
+body.hub-page { font-family: 'Segoe UI', Arial, sans-serif; background: #0d0025; color: #fff; min-height: 100vh; }
+.page-header { background: linear-gradient(135deg, #1a0050 0%, #0a001a 100%); border-bottom: 2px solid rgba(119,68,170,0.5); padding: 28px 48px; position: relative; overflow: hidden; }
+.page-header::before { content: ''; position: absolute; top: 0; right: 0; width: 60%; height: 100%; background: radial-gradient(ellipse at 80% 50%, rgba(204,34,0,0.15) 0%, transparent 70%); pointer-events: none; }
+.header-inner { max-width: 1280px; margin: 0 auto; position: relative; z-index: 2; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: #7ee8ff; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 1px; opacity: 0.85; transition: opacity 0.2s; margin-bottom: 14px; }
+.back-link:hover { opacity: 1; }
+.page-title { font-size: 40px; font-weight: 900; color: #fff; text-shadow: 0 2px 24px rgba(160,96,255,0.6); letter-spacing: -0.5px; }
+.page-subtitle { font-size: 15px; color: #aaa; margin-top: 6px; font-weight: 400; }
+.container { max-width: 1280px; margin: 0 auto; padding: 40px 48px 80px; }
+.tab-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; padding-bottom: 20px; border-bottom: 1px solid rgba(119,68,170,0.3); }
+.tab-btn { padding: 9px 20px; border-radius: 8px; border: 1.5px solid rgba(126,232,255,0.3); background: transparent; color: #7ee8ff; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: 'Segoe UI', Arial, sans-serif; letter-spacing: 0.5px; }
+.tab-btn:hover { background: rgba(126,232,255,0.1); border-color: rgba(126,232,255,0.5); }
+.tab-btn.active { background: #7ee8ff; color: #0d0025; border-color: #7ee8ff; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.panel-title { font-size: 24px; font-weight: 800; color: #7ee8ff; margin-bottom: 6px; }
+.panel-desc { font-size: 14px; color: #aaa; margin-bottom: 28px; line-height: 1.6; }
+.card { background: rgba(255,255,255,0.05); border: 1px solid rgba(119,68,170,0.35); border-radius: 12px; padding: 24px 28px; margin-bottom: 22px; }
+.card-title { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.card-body { font-size: 14px; color: #ccc; line-height: 1.75; }
+.card-body p { margin-bottom: 10px; }
+.card-body p:last-child { margin-bottom: 0; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th { background: rgba(126,232,255,0.1); color: #7ee8ff; padding: 11px 14px; text-align: left; font-weight: 700; border: 1px solid rgba(119,68,170,0.4); font-size: 12px; letter-spacing: 0.5px; }
+.data-table td { color: #ccc; padding: 11px 14px; border: 1px solid rgba(119,68,170,0.2); vertical-align: top; line-height: 1.55; }
+.data-table tr:hover td { background: rgba(255,255,255,0.03); }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap; }
+.badge-green { background: rgba(46,204,113,0.2); color: #2ecc71; border: 1px solid rgba(46,204,113,0.3); }
+.badge-blue { background: rgba(41,128,185,0.2); color: #5dade2; border: 1px solid rgba(41,128,185,0.3); }
+.badge-orange { background: rgba(230,126,34,0.2); color: #f39c12; border: 1px solid rgba(230,126,34,0.3); }
+.badge-red { background: rgba(192,57,43,0.2); color: #e74c3c; border: 1px solid rgba(192,57,43,0.3); }
+.badge-purple { background: rgba(160,96,255,0.2); color: #a060ff; border: 1px solid rgba(160,96,255,0.3); }
+.use-case-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(119,68,170,0.3); border-radius: 12px; padding: 22px 26px; margin-bottom: 20px; }
+.use-case-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; gap: 16px; flex-wrap: wrap; }
+.use-case-title { font-size: 16px; font-weight: 700; color: #fff; }
+.use-case-meta { font-size: 12px; color: #888; margin-top: 3px; }
+.before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.before-box { background: rgba(192,57,43,0.1); border: 1px solid rgba(192,57,43,0.25); border-radius: 8px; padding: 14px; }
+.after-box { background: rgba(46,204,113,0.08); border: 1px solid rgba(46,204,113,0.25); border-radius: 8px; padding: 14px; }
+.ba-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+.before-box .ba-label { color: #e74c3c; }
+.after-box .ba-label { color: #2ecc71; }
+.ba-content { font-size: 13px; color: #ccc; line-height: 1.6; }
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0; }
+.stat-box { background: rgba(160,96,255,0.08); border: 1px solid rgba(160,96,255,0.25); border-radius: 10px; padding: 18px; text-align: center; }
+.stat-number { font-size: 32px; font-weight: 900; color: #7ee8ff; line-height: 1; }
+.stat-label { font-size: 12px; color: #aaa; margin-top: 6px; line-height: 1.4; }
+/* ── Collapsible general sections ── */
+.gen-section { margin-bottom: 8px; }
+.gen-section-bar { display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; padding: 13px 18px; border-radius: 10px; background: rgba(126,232,255,0.06); border: 1px solid rgba(126,232,255,0.18); margin-bottom: 0; transition: background 0.2s, border-color 0.2s; }
+.gen-section-bar:hover { background: rgba(126,232,255,0.11); border-color: rgba(126,232,255,0.32); }
+.gen-section-title { font-size: 22px; font-weight: 800; color: #7ee8ff; line-height: 1.2; }
+.gen-section-chevron { font-size: 13px; font-weight: 700; color: #7ee8ff; transition: transform 0.32s cubic-bezier(0.4,0,0.2,1); opacity: 0.7; flex-shrink: 0; margin-left: 12px; }
+.gen-section.collapsed .gen-section-chevron { transform: rotate(-90deg); }
+.gen-section-body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.35s cubic-bezier(0.4,0,0.2,1); }
+.gen-section.collapsed .gen-section-body { grid-template-rows: 0fr; }
+.gen-section-inner { overflow: hidden; }
+.gen-section-inner-pad { padding-top: 20px; padding-bottom: 6px; }
+/* ── Demo section ── */
+.demos-heading { font-size: 20px; font-weight: 800; color: #fff; margin: 36px 0 16px; display: flex; align-items: center; gap: 10px; }
+.demos-heading::after { content: ''; flex: 1; height: 1px; background: rgba(160,96,255,0.3); }
+.demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+.demo-card { background: rgba(160,96,255,0.07); border: 1px solid rgba(160,96,255,0.3); border-radius: 12px; padding: 24px 26px; display: flex; flex-direction: column; gap: 14px; transition: border-color 0.2s, background 0.2s; }
+.demo-card:hover { background: rgba(160,96,255,0.12); border-color: rgba(160,96,255,0.55); }
+.demo-card-top { display: flex; align-items: flex-start; gap: 14px; }
+.demo-icon-box { width: 48px; height: 48px; border-radius: 12px; background: rgba(160,96,255,0.18); border: 1px solid rgba(160,96,255,0.4); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.demo-meta { flex: 1; }
+.demo-title { font-size: 15px; font-weight: 800; color: #fff; line-height: 1.35; }
+.demo-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.demo-desc { font-size: 13px; color: #bbb; line-height: 1.65; }
+.demo-link { display: inline-flex; align-items: center; gap: 8px; background: rgba(160,96,255,0.18); border: 1px solid rgba(160,96,255,0.45); border-radius: 8px; padding: 10px 18px; color: #c39bd3; font-size: 13px; font-weight: 700; text-decoration: none; transition: background 0.2s, border-color 0.2s, color 0.2s; align-self: flex-start; }
+.demo-link:hover { background: rgba(160,96,255,0.32); border-color: rgba(160,96,255,0.7); color: #fff; }
+.demo-duration { font-size: 11px; color: #888; margin-left: auto; padding-left: 10px; white-space: nowrap; }
+.page-footer { border-top: 1px solid rgba(119,68,170,0.25); padding: 28px 48px; text-align: center; }
+.page-footer p { color: #555; font-size: 13px; }
+.page-footer a { color: #7ee8ff; text-decoration: none; }
+@media (max-width: 900px) {
+  .container { padding: 28px 20px 60px; }
+  .page-header { padding: 20px 20px; }
+  .before-after, .stat-row { grid-template-columns: 1fr; }
+  .page-title { font-size: 28px; }
+}
+</style>
+</head>
+<body class="hub-page">
+<header class="page-header">
+  <div class="header-inner">
+    <a href="AI for QA Knowledge Hub.html" class="back-link">&#8592; Back to Hub</a>
+    <div class="page-title">&#127916; Demos, Tutorials &amp; Use Cases</div>
+    <div class="page-subtitle">Interactive demos and real-world examples of AI-assisted QA in action &#8212; start with a demo, then explore what&#39;s possible across every team.</div>
+  </div>
+</header>
+<div class="container">
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="general">General</button>
+    <button class="tab-btn" data-tab="web">Web</button>
+    <button class="tab-btn" data-tab="webcontent">Web Content</button>
+    <button class="tab-btn" data-tab="appdev">App Dev</button>
+    <button class="tab-btn" data-tab="api">Backend API</button>
+    <button class="tab-btn" data-tab="bff">Front-End BFF</button>
+    <button class="tab-btn" data-tab="email">Email Campaigns</button>
+    <button class="tab-btn" data-tab="dw">Datawarehouse</button>
+    <button class="tab-btn" data-tab="telephony">Telephony</button>
+  </nav>
+  <!-- TAB: GENERAL -->
+  <div class="tab-panel active" id="general">
+
+    <!-- ── Section 1: Demos & Tutorials (open by default) ── -->
+    <div class="gen-section" id="sec-demos">
+      <div class="gen-section-bar">
+        <span class="gen-section-title">&#127916; Demos &amp; Tutorials</span>
+        <span class="gen-section-chevron">&#9660;</span>
+      </div>
+      <div class="gen-section-body">
+        <div class="gen-section-inner">
+          <div class="gen-section-inner-pad">
+            <p class="panel-desc">Start here &mdash; interactive presentations and walkthroughs built by the OAT Travel SQA team. Open a demo to see CROFT-CON and AI-assisted QA in practice before exploring the use case library below.</p>
+            <div class="demo-grid">
+
+              <div class="demo-card">
+                <div class="demo-card-top">
+                  <div class="demo-icon-box">&#127775;</div>
+                  <div class="demo-meta">
+                    <div class="demo-title">CROFT-CON AI Prompting &mdash; (SQA Meeting) (John Wilder, March 12, 2026)</div>
+                    <div class="demo-tags">
+                      <span class="badge badge-blue">LLM's</span>
+                      <span class="badge badge-purple">CROFT-CON Framework</span>
+                      <span class="badge badge-green">Building BDDs with Claude AI</span>
+                    </div>
+                  </div>
+                  <span class="demo-duration">&#128337; 15 min</span>
+                </div>
+                <p class="demo-desc">A self-paced interactive slide deck walking through the full CROFT-CON prompting framework &mdash; what each element means, how to build structured prompts, and live examples across QA use cases. The fastest way to get up to speed on AI-assisted prompting at OAT Travel.</p>
+                <a class="demo-link" href="file:///C:/Users/jwilder/OneDrive%20-%20oattravel.com/Documents/AI/Claude/Croftcon_AI_Prompting_15min_Slidedeck.html" target="_blank">
+                  &#9654;&#65039; Open Presentation
+                </a>
+              </div>
+
+              <div class="demo-card">
+                <div class="demo-card-top">
+                  <div class="demo-icon-box">&#127381;</div>
+                  <div class="demo-meta">
+                    <div class="demo-title">M365 Copilot: Complete Tutorial &mdash; Lisa Crosbie</div>
+                    <div class="demo-tags">
+                      <span class="badge badge-blue">Microsoft 365</span>
+                      <span class="badge badge-purple">Copilot</span>
+					  <span class="badge badge-green">Notebooks & Agents</span>
+                      <span class="badge badge-orange">YouTube</span>
+                    </div>
+                  </div>
+                  <span class="demo-duration">&#128337; External</span>
+                </div>
+                <p class="demo-desc">A comprehensive walkthrough of Microsoft 365 Copilot by Lisa Crosbie &mdash; covering how to use Copilot across Word, Excel, Teams, Outlook, and more. Great for understanding how AI assistance works inside the M365 tools your team already uses every day.</p>
+                <a class="demo-link" href="https://www.youtube.com/watch?v=0_mqsU7yh5Q" target="_blank">
+                  &#9654;&#65039; Watch on YouTube
+                </a>
+              </div>
+
+              <div class="demo-card">
+                <div class="demo-card-top">
+                  <div class="demo-icon-box">&#128202;</div>
+                  <div class="demo-meta">
+                    <div class="demo-title">M365 Copilot: Copilot in Excel &mdash; Lisa Crosbie</div>
+                    <div class="demo-tags">
+                      <span class="badge badge-blue">Microsoft 365</span>
+                      <span class="badge badge-purple">Copilot</span>
+					  <span class="badge badge-green">Excel</span>
+                      <span class="badge badge-orange">YouTube</span>
+                    </div>
+                  </div>
+                  <span class="demo-duration">&#128337; External</span>
+                </div>
+                <p class="demo-desc">A focused tutorial by Lisa Crosbie on using Microsoft Copilot inside Excel &mdash; generating formulas, analysing data, creating charts, and summarising spreadsheets with natural-language prompts. Ideal for anyone looking to speed up data-heavy QA tasks and reporting.</p>
+                <a class="demo-link" href="https://www.youtube.com/watch?v=z8L2w5utx-M" target="_blank">
+                  &#9654;&#65039; Watch on YouTube
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Section 2: AI Use Cases (open by default) ── -->
+    <div class="gen-section" id="sec-usecases" style="margin-top:12px;">
+      <div class="gen-section-bar">
+        <span class="gen-section-title">&#128161; AI Use Cases &mdash; Getting Started</span>
+        <span class="gen-section-chevron">&#9660;</span>
+      </div>
+      <div class="gen-section-body">
+        <div class="gen-section-inner">
+          <div class="gen-section-inner-pad">
+            <p class="panel-desc">These real-world examples show how SQA engineers across OAT Travel teams are using AI to work faster, with greater coverage, and with more consistent quality.</p>
+            <div class="stat-row">
+              <div class="stat-box"><div class="stat-number">75%</div><div class="stat-label">Reduction in test case writing time for teams using CROFTCON</div></div>
+              <div class="stat-box"><div class="stat-number">3&#xD7;</div><div class="stat-label">More edge cases identified when AI generates scenarios vs manual writing</div></div>
+              <div class="stat-box"><div class="stat-number">4 turns</div><div class="stat-label">Average conversational turns to produce production-ready test artifacts</div></div>
+            </div>
+            <div class="card">
+              <div class="card-title">How to Use These Examples</div>
+              <div class="card-body">
+                <p>Each use case below shows a real testing scenario, the manual approach before AI, and the AI-assisted approach after adopting CROFTCON prompting. Use these as inspiration and starting templates for your own work. The CROFTCON prompts shown are based on actual templates used by OAT Travel SQA teams &#8212; customize the bracketed values for your specific task.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">Building Your Own Use Case</div>
+              <div class="card-body">
+                <p>When you find an AI-assisted workflow that saves you significant time, document it and share it with the team. Use this structure:</p>
+                <p><strong style="color:#7ee8ff;">Situation:</strong> What testing task were you doing?</p>
+                <p><strong style="color:#7ee8ff;">Manual approach:</strong> How were you doing it before AI?</p>
+                <p><strong style="color:#7ee8ff;">AI approach:</strong> What prompt/tool did you use?</p>
+                <p><strong style="color:#7ee8ff;">Result:</strong> What did AI produce? How long did it take? What was the quality?</p>
+                <p><strong style="color:#7ee8ff;">Time saved:</strong> Estimated hours per week or per sprint</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">Top AI Use Cases Across All Teams</div>
+              <div style="overflow-x:auto;">
+                <table class="data-table">
+                  <thead><tr><th>Team</th><th>Use Case</th><th>Tool Used</th><th>Estimated Time Saved</th><th>Difficulty</th></tr></thead>
+                  <tbody>
+                    <tr><td>Web</td><td>BDD scenario generation from user stories</td><td>Claude + CROFTCON</td><td>2&#8211;3 hrs per story</td><td><span class="badge badge-green">Easy</span></td></tr>
+                    <tr><td>Web</td><td>Accessibility bug report writing</td><td>Claude + CROFTCON</td><td>30&#8211;45 min per bug</td><td><span class="badge badge-green">Easy</span></td></tr>
+                    <tr><td>Web Content</td><td>Batch SEO metadata audit (50+ pages)</td><td>Claude</td><td>4&#8211;6 hrs per audit</td><td><span class="badge badge-green">Easy</span></td></tr>
+                    <tr><td>App Dev</td><td>Unit test class generation</td><td>GitHub Copilot</td><td>1&#8211;2 hrs per class</td><td><span class="badge badge-green">Easy</span></td></tr>
+                    <tr><td>Backend API</td><td>Postman collection generation</td><td>Claude + CROFTCON</td><td>3&#8211;4 hrs per API</td><td><span class="badge badge-blue">Moderate</span></td></tr>
+                    <tr><td>Front-End BFF</td><td>Transformation test data matrix</td><td>Claude + CROFTCON</td><td>2&#8211;3 hrs per endpoint</td><td><span class="badge badge-blue">Moderate</span></td></tr>
+                    <tr><td>Email Campaigns</td><td>Cross-client QA checklist</td><td>Claude + CROFTCON</td><td>1 hr per campaign</td><td><span class="badge badge-green">Easy</span></td></tr>
+                    <tr><td>Datawarehouse</td><td>ETL SQL validation query set</td><td>Claude + CROFTCON</td><td>2&#8211;4 hrs per table</td><td><span class="badge badge-blue">Moderate</span></td></tr>
+                    <tr><td>Telephony</td><td>IVR test scenario matrix</td><td>Claude + CROFTCON</td><td>3&#8211;4 hrs per flow</td><td><span class="badge badge-blue">Moderate</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- TAB: WEB -->
+  <div class="tab-panel" id="web">
+    <div class="panel-title">Use Cases &amp; Demos &#8212; Web</div>
+    <div class="panel-desc">Real examples of AI-assisted web testing for oattravel.com.</div>
+    <div class="use-case-card">
+      <div class="use-case-header"><div>
+        <div class="use-case-title">BDD Scenario Generation &#8212; Sign-In Flow</div>
+        <div class="use-case-meta">Team: Web &nbsp;&#183;&nbsp; Tool: Claude &nbsp;&#183;&nbsp; Time saved: ~2.5 hours &nbsp;&#183;&nbsp; Difficulty: <span class="badge badge-green">Easy</span></div>
+      </div></div>
+      <div class="card-body"><p>The Web QA team needed 12 BDD scenarios for a redesigned Sign-In flow before a sprint release. Manually writing these takes 2&#8211;3 hours to cover happy path, negative, and edge cases comprehensively.</p></div>
+      <div class="before-after">
+        <div class="before-box"><div class="ba-label">Before AI</div><div class="ba-content">Manually wrote 6 scenarios in 2 hours. Missed keyboard-only navigation edge case. Required 2 review cycles to add missing scenarios for session timeout and concurrent login behavior.</div></div>
+        <div class="after-box"><div class="ba-label">After AI</div><div class="ba-content">Used CROFTCON prompt in Claude. Generated 14 scenarios in under 5 minutes (7 happy path, 3 negative, 2 edge case, 2 accessibility). Needed only minor terminology correction (1 follow-up turn). All scenarios imported to QASE in 20 minutes.</div></div>
+      </div>
+    </div>
+    <div class="use-case-card">
+      <div class="use-case-header"><div>
+        <div class="use-case-title">Playwright Automation Script Generation</div>
+        <div class="use-case-meta">Team: Web &nbsp;&#183;&nbsp; Tool: Claude + GitHub Copilot &nbsp;&#183;&nbsp; Time saved: ~4 hours &nbsp;&#183;&nbsp; Difficulty: <span class="badge badge-blue">Moderate</span></div>
+      </div></div>
+      <div class="card-body"><p>The automation team used AI to generate initial Playwright TypeScript test scripts for the Trip Search feature. Previously, writing page object models and test scripts from scratch for a new feature took a full day.</p></div>
+      <div class="before-after">
+        <div class="before-box"><div class="ba-label">Before AI</div><div class="ba-content">6&#8211;8 hours to write page objects + test scripts manually. Inconsistent patterns across different engineers. Test scripts often need refactoring after first review.</div></div>
+        <div class="after-box"><div class="ba-label">After AI</div><div class="ba-content">Claude generated complete page object model + 3 test scripts in ~15 minutes. Engineer spent 45 minutes reviewing, fixing selectors, and verifying assertions against staging. Net time: ~1 hour vs 6&#8211;8 hours. Pattern consistency improved significantly.</div></div>
+      </div>
+    </div>
+    <div class="use-case-card">
+      <div class="use-case-header"><div>
+        <div class="use-case-title">Regression Checklist Generation After Deployment</div>
+        <div class="use-case-meta">Team: Web &nbsp;&#183;&nbsp; Tool: Claude &nbsp;&#183;&nbsp; Time saved: ~1 hour &nbsp;&#183;&nbsp; Difficulty: <span class="badge badge-green">Easy</span></div>
+      </div></div>
+      <div class="card-body"><p>After each deployment, the web team runs a smoke and regression checklist. Previously this was a static document that got outdated. Now the team generates a fresh, deployment-specific checklist from the change log.</p></div>
+      <div class="before-after">
+        <div class="before-box"><div class="ba-label">Before AI</div><div class="ba-content">45&#8211;60 minutes to update static checklist document for each release. Items often not matched to actual changes. Outdated items not removed.</div></div>
+        <div class="after-box"><div class="ba-label">After AI</div><div class="ba-content">Paste deployment change log into Claude &#8594; ask for "smoke test checklist for these specific changes" &#8594; receive targeted checklist in 2 minutes &#8594; review and execute. Static document replaced by dynamic, change-specific checklists.</div></div>
+      </div>
+    </div>
+  </div>
+  <!-- TAB: WEB CONTENT -->
+  <div class="tab-panel" id="webcontent">
+    <div class="panel-title">Use Cases &amp; Demos &#8212; Web Content</div>
+    <div class="panel-desc">Examples of AI-assisted content QA, SEO auditing, and editorial validation workflows.</div>
+    <div class="use-case-card">
+      <div class="use-case-header"><div>
+        <div class="use-case-title">Batch SEO Metadata Audit &#8212; 80 Pages</div>
+        <div class="use-case-meta">Team: Web Content &nbsp;&#183;&nbsp; Tool: Claude &nbsp;&#183;&nbsp; Time saved: ~5 hours &nbsp;&#183;&nbsp; Difficulty: <span class="badge badge-green">Easy</span></div>
+      </div></div>
+      <div class="card-body"><p>The content team needed to audit SEO metadata (title tags and meta descriptions) across 80 oattravel.com pages after a site restructure. Previously this required opening each page in a browser and manually checking each metadata field.</p></div>
+      <div class="before-after">
+        <div class="before-box"><div class="ba-label">Before AI</div><div class="ba-content">1 hour to manually check 10&#8211;15 pages. At that rate, 80 pages = 5&#8211;8 hours. Inconsistent checking &#8212; some fields overlooked. Spreadsheet tracking done manually.</div></div>
+        <div class="after-box"><div class="ba-label">After AI</div><div class="ba-content">Exported metadata from Screaming Frog as CSV (5 min) &#8594; pasted into Claude with audit prompt &#8594; received a review table for all 80 pages with issues flagged in under 3 minutes. Total time: ~30 minutes including review and action planning. Found 23 title tag issues and 14 meta description issues in one pass.</div></div>
+      </div>
+    </div>
+    <div class="use-case-card">
+      <div class="use-case-header"><div>
+        <div class="use-case-title">New Trip Page QA Checklist</div>
+        <div class="use-case-meta">Team: Web Content &nbsp;&#183;&nbsp; Tool: Claude &nbsp;&#183;&nbsp; Time saved: ~45 minutes per page &nbsp;&#183;&nbsp; Difficulty: <span class="badge badge-green">Easy</span></div>
+      </div></div>
+      <div class="card-body"><p>When new trip pages are published, the content QA reviewer needs to check 30+ criteria across SEO, copy accuracy, media, and legal. Creating a custom checklist for each trip type was time-consuming.</p></div>
+      <div class="before-after">
+        <div class="before-box"><div class="ba-label">Before AI</div><div class="ba-content">Generic checklist of 20 items &#8212; misses trip-type-specific requirements. 60&#8211;90 minutes per page for full review. Items sometimes duplicated across checklist versions.</div></div>
+        <div class="after-box"><div class="ba-label">After AI</div><div class="ba-content">Use CROFTCON prompt with trip type and specific inclusions &#8594; Claude generates a 35-item checklist tailored to that trip page type (adventure, cultural, river cruise, etc.) in 30 seconds &#8594; QA engineer reviews in 30 minutes instead of 90.</div></div>
+      </div>
+    </div>
+  </div>
+  <!-- TAB: APP DEV -->
+  <div class="tab-panel" id="appdev">
+    <div class="panel-title">Use Cases &amp; Demos &#8212; Application Development</div>
+    <div class="panel-desc">Examples of AI-accelerated unit test generation, test coverage improvement, and acceptance criteria conversion.</div>
+    <div class="use-case-card">
+      <div class="use-case-header"><div>
+        <div class="use-case-title">Unit Test Class Generation &#8212; BookingValidator</div>
+        <div class="use-case-meta">Team: App Dev &nbsp;&#183;&nbsp; Tool: GitHub Copilot &nbsp;&#183;&nbsp; Time saved: ~2 hours &nbsp;&#183;&nbsp; Difficulty: <span class="badge badge-green">Easy</span></div>
+      </div></div>
+      <div class="card-body"><p>A developer needed to write unit tests for a new BookingValidator class with 5 public methods. Using GitHub Copilot in Visual Studio, the full test class was generated as a starting point and refined.</p></div>
+      <div class="before-after">
+        <div class="before-box"><div class="ba-label">Before AI</div><div class="ba-content">3&#8211;4 hours to write 20+ unit tests manually using NUnit and Moq. Boundary value tests often missed or deprioritized due to time pressure. Test coverage around 60% after first pass.</div></div>
+        <div class="after-box"><div class="ba-label">After AI</div><div class="ba-content">Copilot generated test class with 28 tests in ~10 minutes. Developer spent 45 minutes reviewing, adding 4 custom test cases, and fixing 2 incorrect assertions. Final coverage: 91%. Total time: ~1 hour vs 3&#8211;4 hours.</div></div>
+      </div>
+    </div>
+    <div class="use-case-card">
+      <div class="use-case-header"><div>
+        <div class="use-case-title">User Story &#8594; QASE Test Cases</div>
+        <div class="use-case-meta">Team: App Dev &nbsp;&#183;&nbsp; Tool: Claude + CROFTCON &nbsp;&#183;&nbsp; Time saved: ~1.5 hours per story &nbsp;&#183;&nbsp; Difficulty: <span class="badge badge-green">Easy</span></div>
+      </div></div>
+      <div class="card-body"><p>The QA engineer needed to convert acceptance criteria from 5 JIRA stories into structured QASE test cases before sprint testing began. Claude converted each story&#39;s criteria into a properly structured test case table.</p></div>
+      <div class="before-after">
+        <div class="before-box"><div class="ba-label">Before AI</div><div class="ba-content">30&#8211;45 minutes per story to manually write test cases from acceptance criteria. Edge cases often missed. QASE formatting required manual cleanup.</div></div>
+        <div class="after-box"><div class="ba-label">After AI</div><div class="ba-content">Paste story + acceptance criteria into Claude with CROFTCON prompt &#8594; receive test case table with Test ID, steps, expected results, priority, and type in QASE-compatible format &#8594; minor terminology review &#8594; import. ~10&#8211;15 minutes per story including review.</div></div>
+      </div>
+    </div>
+  </div>
+  <!-- TAB: BACKEND API -->
+  <div class="tab-panel" id="api">
+    <div class="panel-title">Use Cases &amp; Demos &#8212; Backend API</div>
+    <div class="panel-desc">Examples of AI-generated Postman collections, API test suites, and schema validation scripts.</div>
+    <div class="use-case-card">
+      <div class="use-case-header"><div>
+        <div class="use-case-title">Trip Search API &#8212; Full Postman Collection</div>
+        <div class="use-case-meta">Team: Backend API &nbsp;&#183;&nbsp; Tool: Claude + CROFTCON &nbsp;&#183;&nbsp; Time saved: ~4 hours &nbsp;&#183;&nbsp; Difficulty: <span class="badge badge-blue">Moderate</span></div>
+      </div></div>
+      <div class="card-body"><p>The API QA team needed a comprehensive Postman collection for a newly documented Trip Search API with 6 endpoints. Claude generated the full collection structure from the OpenAPI spec.</p></div>
+      <div class="before-after">
+        <div class="before-box"><div class="ba-label">Before AI</div><div class="ba-content">4&#8211;6 hours to manually create Postman requests, write pm.test() assertions, set up environments, configure auth token refresh scripts. Collection often incomplete &#8212; some assertion types forgotten.</div></div>
+        <div class="after-box"><div class="ba-label">After AI</div><div class="ba-content">Pasted OpenAPI spec into Claude with CROFTCON Postman prompt &#8594; received complete Postman Collection v2.1 JSON with organized folders, pre-request token refresh script, and pm.test() assertions for all 6 endpoints in under 10 minutes &#8594; imported to Postman, updated environment variables, ran collection &#8594; 47 of 52 tests passed on first run (5 needed assertion fixes for optional fields).</div></div>
+      </div>
+    </div>
+    <div class="use-case-card">
+      <div class="use-case-header"><div>
+        <div class="use-case-title">API Error Scenario Test Coverage</div>
+        <div class="use-case-meta">Team: Backend API &nbsp;&#183;&nbsp; Tool: Claude &nbsp;&#183;&nbsp; Time saved: ~1.5 hours &nbsp;&#183;&nbsp; Difficulty: <span class="badge badge-green">Easy</span></div>
+      </div></div>
+      <div class="card-body"><p>During API regression testing, the team often undercovers 4xx error scenarios. Claude generated a complete error scenario test matrix that the team had been missing.</p></div>
+      <div class="before-after">
+        <div class="before-box"><div class="ba-label">Before AI</div><div class="ba-content">Testing only 200 and 404 error cases regularly. 401/403 boundary cases, 409 conflicts, 422 validation errors, and 429 rate limiting rarely tested. Gap found during a security audit.</div></div>
+        <div class="after-box"><div class="ba-label">After AI</div><div class="ba-content">Used CROFTCON error scenario prompt &#8594; Claude produced a 24-row test matrix covering 7 error code scenarios with specific triggers, expected bodies, and security checks (no stack trace leakage). Team closed the coverage gap in one sprint.</div></div>
+      </div>
+    </div>
+  </div>
+  <!-- TAB: FRONT-END BFF -->
+  <div class="tab-panel" id="bff">
+    <div class="panel-title">Use Cases &amp; Demos &#8212; Front-End BFF</div>
+    <div class="panel-desc">Examples of BFF transformation testing, resilience testing, and downstream failure scenario coverage.</div>
+    <div class="use-case-card">
+      <div class="use-case-header"><div>
+        <div class="use-case-title">Trip Detail BFF &#8212; Transformation Test Matrix</div>
+        <div class="use-case-meta">Team: Front-End BFF &nbsp;&#183;&nbsp; Tool: Claude + CROFTCON &nbsp;&#183;&nbsp; Time saved: ~2.5 hours &nbsp;&#183;&nbsp; Difficulty: <span class="badge badge-blue">Moderate</span></div>
+      </div></div>
+      <div class="card-body"><p>The BFF team needed to validate field mapping between the upstream Trip Content API and the BFF&#39;s response schema for the web frontend. 22 fields required mapping, type conversion, and null handling.</p></div>
+      <div class="before-after">
+        <div class="before-box"><div class="ba-label">Before AI</div><div class="ba-content">Manual mapping table created in Excel &#8212; took 3 hours and had gaps. Null handling for nested objects not tested. Type conversions (cents&#8594;dollars, Unix&#8594;ISO dates) not explicitly validated.</div></div>
+        <div class="after-box"><div class="ba-label">After AI</div><div class="ba-content">Shared upstream schema + BFF output schema with Claude &#8594; received 20-row transformation test matrix in 5 minutes covering all field renames, type conversions, null handling, and edge cases. Discovered 3 untested transformation edge cases (nested null objects, zero-value prices, empty arrays vs null arrays).</div></div>
+      </div>
+    </div>
+    <div class="use-case-card">
+      <div class="use-case-header"><div>
+        <div class="use-case-title">Downstream Failure Resilience Testing</div>
+        <div class="use-case-meta">Team: Front-End BFF &nbsp;&#183;&nbsp; Tool: Claude &nbsp;&#183;&nbsp; Time saved: ~2 hours &nbsp;&#183;&nbsp; Difficulty: <span class="badge badge-blue">Moderate</span></div>
+      </div></div>
+      <div class="card-body"><p>The team needed to verify the BFF degraded gracefully when individual upstream APIs failed. Without AI, designing the full failure matrix took significant whiteboard time.</p></div>
+      <div class="before-after">
+        <div class="before-box"><div class="ba-label">Before AI</div><div class="ba-content">Team tested 2&#8211;3 obvious failure scenarios (both APIs down). Complex partial-failure states (one API slow, one returning stale data, cache expiry timing) not systematically tested. Found a production issue related to stale cache serving incorrect data 4 months later.</div></div>
+        <div class="after-box"><div class="ba-label">After AI</div><div class="ba-content">Claude generated 14-scenario failure matrix covering all upstream availability combinations, cache states, and timeout conditions. WireMock stubs configured from AI-generated config. All 14 scenarios tested in one sprint, including the cache + partial failure combination that had previously been missed.</div></div>
+      </div>
+    </div>
+  </div>
+  <!-- TAB: EMAIL CAMPAIGNS -->
+  <div class="tab-panel" id="email">
+    <div class="panel-title">Use Cases &amp; Demos &#8212; Email Campaigns</div>
+    <div class="panel-desc">Examples of AI-assisted campaign QA, HTML email validation, and UTM audit workflows.</div>
+    <div class="use-case-card">
+      <div class="use-case-header"><div>
+        <div class="use-case-title">Campaign QA Checklist &#8212; Italy Launch Email</div>
+        <div class="use-case-meta">Team: Email Campaigns &nbsp;&#183;&nbsp; Tool: Claude + CROFTCON &nbsp;&#183;&nbsp; Time saved: ~45 minutes &nbsp;&#183;&nbsp; Difficulty: <span class="badge badge-green">Easy</span></div>
+      </div></div>
+      <div class="card-body"><p>The email QA team generates a custom QA checklist for each campaign. Using CROFTCON, Claude produces a campaign-specific checklist in under 30 seconds that takes a QA engineer 30&#8211;45 minutes to manually create.</p></div>
+      <div class="before-after">
+        <div class="before-box"><div class="ba-label">Before AI</div><div class="ba-content">Re-used a generic 20-item checklist for all campaigns. Missed campaign-specific checks (dynamic content blocks for different loyalty tiers, Outlook-specific table rendering). 60 minutes to customize the checklist per campaign.</div></div>
+        <div class="after-box"><div class="ba-label">After AI</div><div class="ba-content">CROFTCON prompt with campaign name, type, segment, and platform &#8594; 48-item custom checklist in 30 seconds covering pre-send setup, 4-client rendering, links, UTM, personalization, and accessibility. Campaign-specific dynamic content blocks automatically included.</div></div>
+      </div>
+    </div>
+    <div class="use-case-card">
+      <div class="use-case-header"><div>
+        <div class="use-case-title">HTML Email Outlook Rendering Audit</div>
+        <div class="use-case-meta">Team: Email Campaigns &nbsp;&#183;&nbsp; Tool: Claude &nbsp;&#183;&nbsp; Time saved: ~30 minutes per email &nbsp;&#183;&nbsp; Difficulty: <span class="badge badge-green">Easy</span></div>
+      </div></div>
+      <div class="card-body"><p>Before sending to Litmus for full rendering preview, the team uses Claude to do a first-pass HTML analysis for Outlook-incompatible CSS and structural issues.</p></div>
+      <div class="before-after">
+        <div class="before-box"><div class="ba-label">Before AI</div><div class="ba-content">Discovered Outlook rendering issues during Litmus review late in the QA cycle &#8212; costly to fix at that stage. Required developer involvement for every CSS-related fix. CSS float layouts used unknowingly.</div></div>
+        <div class="after-box"><div class="ba-label">After AI</div><div class="ba-content">Paste HTML into Claude with Outlook audit prompt &#8594; within 60 seconds receive a table of issues (CSS floats found, missing image dimensions, font sizes below 14px for 50+ accessibility) &#8594; fix before Litmus review. Reduces Litmus test/fix cycles by 50%.</div></div>
+      </div>
+    </div>
+  </div>
+  <!-- TAB: DATAWAREHOUSE -->
+  <div class="tab-panel" id="dw">
+    <div class="panel-title">Use Cases &amp; Demos &#8212; Datawarehouse</div>
+    <div class="panel-desc">Examples of AI-generated ETL validation queries, data quality testing, and reconciliation automation.</div>
+    <div class="use-case-card">
+      <div class="use-case-header"><div>
+        <div class="use-case-title">ETL Validation Query Set &#8212; fact_bookings</div>
+        <div class="use-case-meta">Team: Datawarehouse &nbsp;&#183;&nbsp; Tool: Claude + CROFTCON &nbsp;&#183;&nbsp; Time saved: ~3 hours &nbsp;&#183;&nbsp; Difficulty: <span class="badge badge-blue">Moderate</span></div>
+      </div></div>
+      <div class="card-body"><p>The DW QA team needed a comprehensive SQL validation query set for the daily fact_bookings ETL load. Manually writing 8 different validation queries (row count, nulls, duplicates, business rules, etc.) takes several hours.</p></div>
+      <div class="before-after">
+        <div class="before-box"><div class="ba-label">Before AI</div><div class="ba-content">2&#8211;4 hours to write SQL validation queries from scratch. Often reused old queries without updating for new columns. Soft-delete and business rule checks frequently forgotten. Queries inconsistently documented.</div></div>
+        <div class="after-box"><div class="ba-label">After AI</div><div class="ba-content">Provided table schema and business rules to Claude &#8594; received 9 fully-commented SQL validation queries in under 2 minutes covering all dimensions. Each query has a comment block explaining what it checks and the expected result. Saved as a reusable template, parameterized with @load_date.</div></div>
+      </div>
+    </div>
+    <div class="use-case-card">
+      <div class="use-case-header"><div>
+        <div class="use-case-title">New Data Source Onboarding &#8212; Genesys Call Records</div>
+        <div class="use-case-meta">Team: Datawarehouse &nbsp;&#183;&nbsp; Tool: Claude &nbsp;&#183;&nbsp; Time saved: ~4 hours &nbsp;&#183;&nbsp; Difficulty: <span class="badge badge-blue">Moderate</span></div>
+      </div></div>
+      <div class="card-body"><p>When the Telephony team integrated Genesys call data into the DW, the DW QA team needed a complete test plan for the new dw.fact_calls table. Claude generated the full test plan from a table description.</p></div>
+      <div class="before-after">
+        <div class="before-box"><div class="ba-label">Before AI</div><div class="ba-content">Writing a DW test plan for a new table takes 4&#8211;6 hours: researching data quality dimensions, writing test cases, creating SQL check patterns. Often resulted in gaps in referential integrity and timeliness checks.</div></div>
+        <div class="after-box"><div class="ba-label">After AI</div><div class="ba-content">Provided table schema, expected volumes, and source system description to Claude &#8594; received a structured test plan covering 6 data quality dimensions with SQL check patterns, business rule validation, and automated check schedule in under 5 minutes. Peer review and finalization took 1 hour.</div></div>
+      </div>
+    </div>
+  </div>
+  <!-- TAB: TELEPHONY -->
+  <div class="tab-panel" id="telephony">
+    <div class="panel-title">Use Cases &amp; Demos &#8212; Telephony (Genesys)</div>
+    <div class="panel-desc">Examples of AI-generated IVR test matrices, routing verification scenarios, and call flow documentation.</div>
+    <div class="use-case-card">
+      <div class="use-case-header"><div>
+        <div class="use-case-title">IVR Test Matrix &#8212; Main Booking Inquiry Flow</div>
+        <div class="use-case-meta">Team: Telephony &nbsp;&#183;&nbsp; Tool: Claude + CROFTCON &nbsp;&#183;&nbsp; Time saved: ~3 hours &nbsp;&#183;&nbsp; Difficulty: <span class="badge badge-blue">Moderate</span></div>
+      </div></div>
+      <div class="card-body"><p>The Telephony QA team needed a complete test matrix for the Main Booking Inquiry IVR flow &#8212; 5 menu options, 3 routing groups, after-hours behavior, and fallback-to-agent logic. Manually creating this matrix takes significant time.</p></div>
+      <div class="before-after">
+        <div class="before-box"><div class="ba-label">Before AI</div><div class="ba-content">3&#8211;4 hours to manually map all DTMF paths and write test cases. After-hours routing and 3-attempt fallback scenarios often not covered until a production incident revealed them.</div></div>
+        <div class="after-box"><div class="ba-label">After AI</div><div class="ba-content">Described the IVR flow structure to Claude with CROFTCON prompt &#8594; received 22-row test matrix covering all DTMF paths, no-input timeouts, invalid input cycles, after-hours routing, overflow queue, and 3-attempt fallback-to-agent in 10 minutes. All edge cases captured before testing began.</div></div>
+      </div>
+    </div>
+    <div class="use-case-card">
+      <div class="use-case-header"><div>
+        <div class="use-case-title">Agent Routing Verification &#8212; Post-Configuration Change</div>
+        <div class="use-case-meta">Team: Telephony &nbsp;&#183;&nbsp; Tool: Claude &nbsp;&#183;&nbsp; Time saved: ~1.5 hours &nbsp;&#183;&nbsp; Difficulty: <span class="badge badge-green">Easy</span></div>
+      </div></div>
+      <div class="card-body"><p>After a skills-based routing configuration change in Genesys, the team needed to verify all routing rules were still correct. AI generated a routing verification test matrix from the new routing table description.</p></div>
+      <div class="before-after">
+        <div class="before-box"><div class="ba-label">Before AI</div><div class="ba-content">Ad-hoc routing tests &#8212; tested the changed paths but not the unchanged paths that could be affected. Took 2&#8211;3 hours of call testing and resulted in a missed routing regression that went to production.</div></div>
+        <div class="after-box"><div class="ba-label">After AI</div><div class="ba-content">Described routing config (4 skill groups, VIP routing tier, overflow threshold, after-hours) to Claude &#8594; received 18-scenario routing verification matrix covering all paths including unchanged-but-dependent routes. Full regression tested in 2 hours. No routing regressions reached production.</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end .container -->
+<footer class="page-footer">
+  <p>AI for QA Knowledge Hub &middot; OAT Travel SQA &middot; <a href="AI for QA Knowledge Hub.html">&#8592; Back to Hub</a></p>
+</footer>
+<script src="hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Practices - AI for QA Knowledge Hub</title><style>
+.hub-page * { margin: 0; padding: 0; box-sizing: border-box; }
+body.hub-page { font-family: 'Segoe UI', Arial, sans-serif; background: #0d0025; color: #fff; min-height: 100vh; }
+.page-header { background: linear-gradient(135deg, #1a0050 0%, #0a001a 100%); border-bottom: 2px solid rgba(119,68,170,0.5); padding: 28px 48px; position: relative; overflow: hidden; }
+.page-header::before { content: ''; position: absolute; top: 0; right: 0; width: 60%; height: 100%; background: radial-gradient(ellipse at 80% 50%, rgba(204,34,0,0.15) 0%, transparent 70%); pointer-events: none; }
+.header-inner { max-width: 1280px; margin: 0 auto; position: relative; z-index: 2; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: #7ee8ff; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 1px; opacity: 0.85; transition: opacity 0.2s; margin-bottom: 14px; }
+.back-link:hover { opacity: 1; }
+.page-title { font-size: 40px; font-weight: 900; color: #fff; text-shadow: 0 2px 24px rgba(160,96,255,0.6); letter-spacing: -0.5px; }
+.page-subtitle { font-size: 15px; color: #aaa; margin-top: 6px; font-weight: 400; }
+.container { max-width: 1280px; margin: 0 auto; padding: 40px 48px 80px; }
+.tab-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; padding-bottom: 20px; border-bottom: 1px solid rgba(119,68,170,0.3); }
+.tab-btn { padding: 9px 20px; border-radius: 8px; border: 1.5px solid rgba(126,232,255,0.3); background: transparent; color: #7ee8ff; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: 'Segoe UI', Arial, sans-serif; letter-spacing: 0.5px; }
+.tab-btn:hover { background: rgba(126,232,255,0.1); border-color: rgba(126,232,255,0.5); }
+.tab-btn.active { background: #7ee8ff; color: #0d0025; border-color: #7ee8ff; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.panel-title { font-size: 24px; font-weight: 800; color: #7ee8ff; margin-bottom: 6px; }
+.panel-desc { font-size: 14px; color: #aaa; margin-bottom: 28px; line-height: 1.6; }
+.card { background: rgba(255,255,255,0.05); border: 1px solid rgba(119,68,170,0.35); border-radius: 12px; padding: 24px 28px; margin-bottom: 22px; }
+.card-title { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.card-body { font-size: 14px; color: #ccc; line-height: 1.75; }
+.card-body p { margin-bottom: 10px; }
+.card-body p:last-child { margin-bottom: 0; }
+.checklist { list-style: none; margin: 0; padding: 0; }
+.checklist li { font-size: 14px; color: #ccc; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+.checklist li:last-child { border-bottom: none; }
+.checklist li::before { content: '☐'; color: #7ee8ff; flex-shrink: 0; font-size: 16px; }
+.tip-box { background: rgba(126,232,255,0.07); border-left: 3px solid #7ee8ff; border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 16px; font-size: 14px; color: #ccc; line-height: 1.6; }
+.tip-box strong { color: #7ee8ff; }
+.warn-box { background: rgba(230,126,34,0.08); border-left: 3px solid #f39c12; border-radius: 0 8px 8px 0; padding: 14px 18px; margin-bottom: 16px; font-size: 14px; color: #ccc; line-height: 1.6; }
+.warn-box strong { color: #f39c12; }
+.best-practice-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(119,68,170,0.2); align-items: flex-start; }
+.best-practice-item:last-child { border-bottom: none; }
+.bp-number { font-size: 28px; font-weight: 900; color: rgba(126,232,255,0.3); flex-shrink: 0; line-height: 1; min-width: 40px; text-align: right; }
+.bp-content { flex: 1; }
+.bp-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 5px; }
+.bp-desc { font-size: 13px; color: #aaa; line-height: 1.6; }
+.pitfall-item { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(119,68,170,0.15); align-items: flex-start; }
+.pitfall-item:last-child { border-bottom: none; }
+.pitfall-icon { font-size: 20px; flex-shrink: 0; }
+.pitfall-content { flex: 1; }
+.pitfall-title { font-size: 14px; font-weight: 700; color: #f39c12; margin-bottom: 4px; }
+.pitfall-desc { font-size: 13px; color: #aaa; line-height: 1.6; }
+.section-divider { border: none; border-top: 1px solid rgba(119,68,170,0.25); margin: 28px 0; }
+.page-footer { border-top: 1px solid rgba(119,68,170,0.25); padding: 28px 48px; text-align: center; }
+.page-footer p { color: #555; font-size: 13px; }
+.page-footer a { color: #7ee8ff; text-decoration: none; }
+@media (max-width: 900px) {
+  .container { padding: 28px 20px 60px; }
+  .page-header { padding: 20px 20px; }
+  .page-title { font-size: 28px; }
+}
+</style>
+</head>
+<body class="hub-page">
+<header class="page-header">
+  <div class="header-inner">
+    <a href="AI for QA Knowledge Hub.html" class="back-link">&#8592; Back to Hub</a>
+    <div class="page-title">&#11088; Best Practices</div>
+    <div class="page-subtitle">Proven guidance for getting the most out of AI-assisted testing &#8212; what to do, what to avoid, and team-specific recommendations.</div>
+  </div>
+</header>
+<div class="container">
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="general">General</button>
+    <button class="tab-btn" data-tab="web">Web</button>
+    <button class="tab-btn" data-tab="webcontent">Web Content</button>
+    <button class="tab-btn" data-tab="appdev">App Dev</button>
+    <button class="tab-btn" data-tab="api">Backend API</button>
+    <button class="tab-btn" data-tab="bff">Front-End BFF</button>
+    <button class="tab-btn" data-tab="email">Email Campaigns</button>
+    <button class="tab-btn" data-tab="dw">Datawarehouse</button>
+    <button class="tab-btn" data-tab="telephony">Telephony</button>
+  </nav>
+  <!-- TAB: GENERAL -->
+  <div class="tab-panel active" id="general">
+    <div class="panel-title">Best Practices &#8212; All Teams</div>
+    <div class="panel-desc">Universal principles for effective AI-assisted testing that apply across all teams at OAT Travel.</div>
+    <div class="card">
+      <div class="card-title">Top 10 Best Practices for AI-Assisted Testing</div>
+      <div class="best-practice-item"><div class="bp-number">1</div><div class="bp-content"><div class="bp-title">Always Use CROFTCON</div><div class="bp-desc">Even a partial CROFTCON prompt (just C + R + O + F + T) dramatically outperforms an unstructured question. Make it a habit for any AI interaction in a QA context.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">2</div><div class="bp-content"><div class="bp-title">Start with What You Know</div><div class="bp-desc">Use an existing test case, bug report, or checklist as your Output Example (the O in CROFTCON). Pasting a concrete example tells AI exactly what format and quality you expect.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">3</div><div class="bp-content"><div class="bp-title">Review Before You Commit</div><div class="bp-desc">AI output is a high-quality draft, not a finished product. Always review for accuracy, correct terminology, and completeness before adding to QASE, JIRA, or documentation.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">4</div><div class="bp-content"><div class="bp-title">Iterate Conversationally</div><div class="bp-desc">Don&#39;t try to write the perfect prompt upfront. Run your initial prompt, review the output, then refine with one focused follow-up. 3&#8211;4 conversational turns produce production-ready artifacts.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">5</div><div class="bp-content"><div class="bp-title">Name Your Fields Correctly</div><div class="bp-desc">Include the exact UI field names, API parameter names, or column names used in your system. AI will mirror them back in generated test cases &#8212; this saves cleanup time.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">6</div><div class="bp-content"><div class="bp-title">Specify Your Test Management Tool</div><div class="bp-desc">Tell AI you&#39;re using QASE (or your tool) and want import-ready format. This produces output that needs minimal reformatting for import.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">7</div><div class="bp-content"><div class="bp-title">Use Constraints to Control Length</div><div class="bp-desc">Set a maximum number of test cases, scenarios, or checklist items. AI without constraints tends to over-generate. Quality over quantity is better for initial prompts.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">8</div><div class="bp-content"><div class="bp-title">Add Nuance for Edge Cases</div><div class="bp-desc">The Nuance element of CROFTCON is where the real value is for experienced testers. Add your domain knowledge: known bugs, quirks, timing issues, audience characteristics.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">9</div><div class="bp-content"><div class="bp-title">Don&#39;t Skip Human Review for Critical Paths</div><div class="bp-desc">For payment flows, security-related tests, and regulatory compliance items, do not rely solely on AI-generated content. These require expert human review.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">10</div><div class="bp-content"><div class="bp-title">Share What Works</div><div class="bp-desc">When you find a CROFTCON prompt that produces excellent results, share it with your team via the CROFTCON Prompting section of this hub. Good prompts are reusable assets.</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Common Pitfalls to Avoid</div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Vague Prompts</div><div class="pitfall-desc">Asking for generic test cases produces unusable output. Always provide Context and Role at minimum. Vague prompts waste time instead of saving it.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Accepting Output Without Review</div><div class="pitfall-desc">AI can generate plausible-sounding but factually incorrect test cases (wrong field names, impossible scenarios). Never commit AI output to your test suite unreviewed.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Pasting Sensitive Data</div><div class="pitfall-desc">Sharing production data, real customer records, or API credentials with AI tools violates governance policy and creates security risk. Always use synthetic test data.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Using AI for Security Testing</div><div class="pitfall-desc">AI is not suited to generate security penetration test cases or vulnerability assessments. Security testing requires specialist human expertise.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Treating AI Output as Final</div><div class="pitfall-desc">You are accountable for the quality of test artifacts you commit, regardless of how they were generated. Always apply professional judgment.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Asking One Giant Prompt</div><div class="pitfall-desc">Trying to generate 50 test cases, a test plan, and a bug report in one prompt produces mediocre output across all. Break complex tasks into focused, targeted prompts.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Ignoring Team-Specific Nuance</div><div class="pitfall-desc">Generic prompts miss team-specific quirks (OAT&#39;s 50+ audience, soft-delete patterns, SFMC token syntax, Genesys timeout behaviors). Always add your domain knowledge.</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">AI Quality Review Checklist</div>
+      <ul class="checklist">
+        <li>AI-generated test cases use correct field names matching the actual UI/API/schema</li>
+        <li>Test scenarios cover happy path, negative, AND edge cases (not just happy path)</li>
+        <li>Priority tags are assigned and accurate (P1 for critical flows, P3 for edge cases)</li>
+        <li>BDD scenarios are specific enough to execute without additional context</li>
+        <li>No duplicate or near-duplicate test cases in the generated set</li>
+        <li>Test steps do not reference impossible or contradictory conditions</li>
+        <li>Output format is compatible with your test management tool (QASE) import</li>
+        <li>Generated content does not include any PII, production data, or credentials</li>
+        <li>A human reviewer has verified the output before committing to test suite</li>
+        <li>Domain-specific terminology is correct (tour names, field names, system names)</li>
+      </ul>
+    </div>
+  </div>
+  <!-- TAB: WEB -->
+  <div class="tab-panel" id="web">
+    <div class="panel-title">Best Practices &#8212; Web</div>
+    <div class="panel-desc">Team-specific best practices for AI-assisted web testing on oattravel.com.</div>
+    <div class="card">
+      <div class="card-title">Web Team &#8212; Top 8 Best Practices</div>
+      <div class="best-practice-item"><div class="bp-number">1</div><div class="bp-content"><div class="bp-title">Always Specify the 50+ Audience</div><div class="bp-desc">Include "OAT Travel customers aged 50+" in your Context. This triggers AI to include accessibility scenarios (keyboard navigation, screen reader, large text, high contrast) that would otherwise be missed.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">2</div><div class="bp-content"><div class="bp-title">Include Browser and Environment</div><div class="bp-desc">Specify Chrome/Edge/Safari and staging/UAT in Context. AI will tailor test steps to the correct environment and note browser-specific considerations.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">3</div><div class="bp-content"><div class="bp-title">Provide the Feature&#39;s UI Field Names</div><div class="bp-desc">Before prompting, note the exact labels from the UI ("Destination" not "Search box", "Sign In" button not "Login button"). AI will use them exactly.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">4</div><div class="bp-content"><div class="bp-title">Use BDD by Default for Web Scenarios</div><div class="bp-desc">Gherkin BDD format is the best output format for web UI tests. It&#39;s readable, executable, and import-ready for QASE. Always specify Gherkin in your Format element.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">5</div><div class="bp-content"><div class="bp-title">Request Accessibility Scenarios Explicitly</div><div class="bp-desc">Add "Include at least 2 accessibility test scenarios for keyboard navigation and screen reader" in your Nuance or Constraints. AI won&#39;t generate these unless asked.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">6</div><div class="bp-content"><div class="bp-title">Use AI for Regression Coverage Analysis</div><div class="bp-desc">Paste a list of existing test case titles into Claude and ask "What scenarios are missing from this regression suite?" AI identifies coverage gaps.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">7</div><div class="bp-content"><div class="bp-title">Generate Smoke Test Checklists from Change Logs</div><div class="bp-desc">After each deployment, paste the change log into Claude with "Generate a targeted smoke test checklist for these specific changes." Takes 2 minutes, saves 45 minutes.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">8</div><div class="bp-content"><div class="bp-title">Validate AI Playwright Scripts Against Your Selectors</div><div class="bp-desc">AI generates plausible but sometimes incorrect CSS selectors. Always verify generated selectors against the actual DOM before running automation scripts.</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Web Team &#8212; Pitfalls to Avoid</div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Use Generic Page Names</div><div class="pitfall-desc">Saying "the search page" is too vague. Say "the Trip Search page on oattravel.com/search with Destination, Date, and Duration filters" to get precise test steps.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Accept BDD Steps That Reference Unknown Elements</div><div class="pitfall-desc">If a generated step says "clicks the Filter button" but your UI has "Apply Filters", the test is wrong. Review all element references against the actual UI.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Skip Mobile Scenarios</div><div class="pitfall-desc">AI will focus on desktop unless you specify. Add "include mobile (375px) viewport scenarios" in your Nuance to ensure responsive coverage.</div></div></div>
+    </div>
+  </div>
+  <!-- TAB: WEB CONTENT -->
+  <div class="tab-panel" id="webcontent">
+    <div class="panel-title">Best Practices &#8212; Web Content</div>
+    <div class="panel-desc">Best practices for AI-assisted content QA, metadata auditing, and editorial review.</div>
+    <div class="card">
+      <div class="card-title">Web Content Team &#8212; Top 6 Best Practices</div>
+      <div class="best-practice-item"><div class="bp-number">1</div><div class="bp-content"><div class="bp-title">Export Before You Audit</div><div class="bp-desc">Use Screaming Frog or CMS export to pull metadata in bulk before prompting AI. Pasting 50+ page titles and descriptions into Claude for batch review is far more efficient than reviewing one page at a time.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">2</div><div class="bp-content"><div class="bp-title">Specify OAT Travel Brand Rules in Context</div><div class="bp-desc">Include brand-specific rules in your Nuance: "Tour names are proper nouns &#8212; do not shorten or alter. Brand name is OAT Travel, not OAT alone." This prevents AI from suggesting changes that violate brand standards.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">3</div><div class="bp-content"><div class="bp-title">Use AI to Identify, Not Rewrite</div><div class="bp-desc">AI should generate a list of issues, not rewrite copy. Include in Constraints: "Flag issues only &#8212; do not suggest rewrites." This keeps content ownership with the content team.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">4</div><div class="bp-content"><div class="bp-title">Flag Prices for Manual Verification</div><div class="bp-desc">Include in Nuance: "Flag any price mentions for manual verification &#8212; do not validate prices against any source." AI cannot check pricing accuracy &#8212; mark these for human review.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">5</div><div class="bp-content"><div class="bp-title">Generate Type-Specific Checklists</div><div class="bp-desc">Different content types (trip pages, blog articles, destination guides) need different QA criteria. Create separate CROFTCON prompts for each content type and save them as reusable templates.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">6</div><div class="bp-content"><div class="bp-title">Cross-Reference Tour Names with Reservation System</div><div class="bp-desc">AI will not catch misspelled tour names. Maintain a reference list of exact tour names and use Ctrl+F to verify any AI-flagged tour name issues against it.</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Web Content Team &#8212; Pitfalls</div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Rely on AI for Price Accuracy</div><div class="pitfall-desc">AI cannot verify current pricing. Never approve a content page as QA-passed on pricing without manually checking against the booking system.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Use AI to Judge Copy Quality</div><div class="pitfall-desc">AI will assess copy quality based on generic standards, not OAT Travel&#39;s specific voice. Use AI for structural and technical checks; use brand standards guides for voice/tone review.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Audit Unreleased Campaign Copy in External Tools</div><div class="pitfall-desc">Pre-launch promotional content is commercially sensitive. Use only approved internal AI tools (Claude with company account) for draft content review.</div></div></div>
+    </div>
+  </div>
+  <!-- TAB: APP DEV -->
+  <div class="tab-panel" id="appdev">
+    <div class="panel-title">Best Practices &#8212; Application Development</div>
+    <div class="panel-desc">Best practices for AI-assisted unit test generation, coverage improvement, and code review support.</div>
+    <div class="card">
+      <div class="card-title">App Dev Team &#8212; Top 8 Best Practices</div>
+      <div class="best-practice-item"><div class="bp-number">1</div><div class="bp-content"><div class="bp-title">Share Method Signature + Docstring Only</div><div class="bp-desc">Don&#39;t paste entire class files. Share the method signature, its parameters, return type, and a 1&#8211;2 sentence description. This gives AI what it needs without exposing full proprietary logic.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">2</div><div class="bp-content"><div class="bp-title">Always Specify the Testing Framework</div><div class="bp-desc">Explicitly say "NUnit + Moq" or "xUnit + Moq". Without this, AI may generate MSTest or Shouldly code that doesn&#39;t match your project setup.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">3</div><div class="bp-content"><div class="bp-title">Use Arrange/Act/Assert Pattern</div><div class="bp-desc">Request this pattern explicitly. It produces consistent, readable tests that your team can easily maintain and review.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">4</div><div class="bp-content"><div class="bp-title">Generate Boundary Value Tests Explicitly</div><div class="bp-desc">Ask for "boundary value tests at minimum, maximum, and just outside allowed range" in your Objective. This is the test category most often missed in manual writing.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">5</div><div class="bp-content"><div class="bp-title">Review Mock Setup for Accuracy</div><div class="bp-desc">AI-generated Moq setups may mock the wrong interface or method. Verify that Mock&lt;IInterface&gt;().Setup(x =&gt; x.Method(...)) references the correct interface and method signature in your codebase.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">6</div><div class="bp-content"><div class="bp-title">Use Copilot In-IDE for Iteration</div><div class="bp-desc">GitHub Copilot in Visual Studio/VS Code is better than Claude for in-the-moment test completion because it has context from your open files. Use Claude for planning and bulk generation, Copilot for in-IDE iteration.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">7</div><div class="bp-content"><div class="bp-title">Run Generated Tests Before Reviewing</div><div class="bp-desc">Run the AI-generated test class immediately after generating it. Compilation errors and failing tests reveal issues faster than manual code review. Fix those first.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">8</div><div class="bp-content"><div class="bp-title">Don&#39;t Skip Exception Tests</div><div class="bp-desc">AI often generates happy path tests thoroughly but may undercover exception scenarios. Explicitly add "include tests for all expected exception types thrown by this method" in your Objective.</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">App Dev Team &#8212; Pitfalls</div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Auto-Accept GitHub Copilot Suggestions</div><div class="pitfall-desc">Copilot suggestions can be logically correct but test the wrong thing (e.g., asserting input value instead of method result). Review every assertion.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Paste Complete Service Files</div><div class="pitfall-desc">Sharing complete service implementations exposes proprietary business logic. Share only targeted method signatures with neutral descriptions.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Skip Coverage Measurement</div><div class="pitfall-desc">AI-generated tests can produce the illusion of coverage. Run Coverlet or your coverage tool to verify actual branch coverage, not just line coverage.</div></div></div>
+    </div>
+  </div>
+  <!-- TAB: BACKEND API -->
+  <div class="tab-panel" id="api">
+    <div class="panel-title">Best Practices &#8212; Backend API</div>
+    <div class="panel-desc">Best practices for AI-assisted API test creation, Postman management, and contract testing.</div>
+    <div class="card">
+      <div class="card-title">Backend API Team &#8212; Top 8 Best Practices</div>
+      <div class="best-practice-item"><div class="bp-number">1</div><div class="bp-content"><div class="bp-title">Always Use Placeholder Credentials in Prompts</div><div class="bp-desc">Use {{API_KEY}}, {{BEARER_TOKEN}}, {{BASE_URL}} in all prompts and Postman exports shared with AI. Never paste real tokens.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">2</div><div class="bp-content"><div class="bp-title">Provide the OpenAPI Spec Excerpt</div><div class="bp-desc">Pasting the relevant section of the Swagger/OpenAPI spec (just the endpoint you&#39;re testing) dramatically improves the quality of generated Postman tests. AI can parse JSON schema directly.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">3</div><div class="bp-content"><div class="bp-title">Specify the Assertion Types You Need</div><div class="bp-desc">Explicitly request: status code assertions, Content-Type header assertion, key field presence assertions, data type assertions, and response time assertion. AI will include all of these if asked.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">4</div><div class="bp-content"><div class="bp-title">Build Token Refresh Into Collections</div><div class="bp-desc">Always include in your Constraints: "Include pre-request script to check token expiry and refresh automatically." This prevents test runs from failing mid-collection due to expired tokens.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">5</div><div class="bp-content"><div class="bp-title">Test Error Scenarios as Rigorously as Happy Paths</div><div class="bp-desc">Use the error scenario CROFTCON template to generate a complete 4xx coverage matrix. Error paths are the most common gap in API test suites.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">6</div><div class="bp-content"><div class="bp-title">Organize Collections by Feature, Not by HTTP Method</div><div class="bp-desc">Request in your Format: "Organize by feature/domain (e.g., Trip Search, Booking, Customer Profile), not by HTTP method." This produces more maintainable collections.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">7</div><div class="bp-content"><div class="bp-title">Validate Response Schema, Not Just Status Code</div><div class="bp-desc">Always assert key field presence and data types, not just the status code. Status 200 with a malformed body is still a bug.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">8</div><div class="bp-content"><div class="bp-title">Run Collections in Newman CI Before Every Release</div><div class="bp-desc">Use the Newman CLI in your CI/CD pipeline to run API regression collections on every build. AI-generated collections should be treated as living test suites, not one-time scripts.</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Backend API Team &#8212; Pitfalls</div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Share Real Tokens in Prompts</div><div class="pitfall-desc">Even expired tokens can expose security information about your auth implementation. Always use placeholder variables.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Test Only the Happy Path</div><div class="pitfall-desc">API test suites dominated by 200-success tests miss the most common bugs (auth failures, validation edge cases, race conditions). Allocate 40% of test cases to error scenarios.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Hardcode Environment URLs in Collections</div><div class="pitfall-desc">AI may generate hardcoded base URLs. Replace all with {{BASE_URL}} environment variables before committing collections to version control.</div></div></div>
+    </div>
+  </div>
+  <!-- TAB: FRONT-END BFF -->
+  <div class="tab-panel" id="bff">
+    <div class="panel-title">Best Practices &#8212; Front-End BFF</div>
+    <div class="panel-desc">Best practices for BFF testing including transformation validation, resilience testing, and contract adherence.</div>
+    <div class="card">
+      <div class="card-title">Front-End BFF Team &#8212; Top 6 Best Practices</div>
+      <div class="best-practice-item"><div class="bp-number">1</div><div class="bp-content"><div class="bp-title">Share Both Upstream and Downstream Schemas</div><div class="bp-desc">For transformation testing, give AI both the upstream API response schema AND the expected BFF output schema. Without both, AI generates generic tests that miss actual mapping issues.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">2</div><div class="bp-content"><div class="bp-title">Test Every Field Mapping Explicitly</div><div class="bp-desc">Don&#39;t assume a field rename works because it worked for a similar field. Test each mapping individually with a specific transformation test case.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">3</div><div class="bp-content"><div class="bp-title">Use WireMock for Upstream Mocking</div><div class="bp-desc">Configure WireMock stubs for all upstream APIs during BFF tests. AI can generate WireMock stub JSON from endpoint descriptions &#8212; this accelerates test environment setup.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">4</div><div class="bp-content"><div class="bp-title">Test Cache and Non-Cache Paths Separately</div><div class="bp-desc">Include explicit test cases for both the cached path (upstream not called) and the live path (upstream called and cache updated). Cache behavior is a common source of hard-to-reproduce bugs.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">5</div><div class="bp-content"><div class="bp-title">Never Return Undefined from BFF</div><div class="bp-desc">Add to Nuance in any BFF prompt: "BFF must return null for missing optional fields, never undefined. Array fields should return [] not null when empty." This enforces the frontend contract.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">6</div><div class="bp-content"><div class="bp-title">Verify Downstream Error Code Translation</div><div class="bp-desc">AI can generate a complete mapping table of upstream error codes to BFF error codes. Test each translation to ensure the frontend receives meaningful errors.</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Front-End BFF Team &#8212; Pitfalls</div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Test BFF and Frontend Together for Transformation Bugs</div><div class="pitfall-desc">Integration tests miss the layer where transformation bugs occur. Test the BFF in isolation with mocked upstreams to catch transformation issues early.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Forget Cache Expiry Timing</div><div class="pitfall-desc">Test what happens when cache expires while a request is in flight. This is a race condition that produces intermittent bugs and is easy to miss.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Assume Type Coercions Are Automatic</div><div class="pitfall-desc">Cents-to-dollars conversions, Unix-to-ISO date conversions, and string-to-boolean coercions must each be explicitly tested. AI will generate these tests if asked, but only if asked.</div></div></div>
+    </div>
+  </div>
+  <!-- TAB: EMAIL CAMPAIGNS -->
+  <div class="tab-panel" id="email">
+    <div class="panel-title">Best Practices &#8212; Email Campaigns</div>
+    <div class="panel-desc">Best practices for AI-assisted email campaign QA, rendering testing, and deliverability validation.</div>
+    <div class="card">
+      <div class="card-title">Email Campaigns Team &#8212; Top 6 Best Practices</div>
+      <div class="best-practice-item"><div class="bp-number">1</div><div class="bp-content"><div class="bp-title">Do AI HTML Review Before Litmus</div><div class="bp-desc">Use Claude to do a first-pass HTML analysis (Outlook CSS issues, missing image dimensions, accessibility problems) before running Litmus. This reduces expensive Litmus preview cycles.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">2</div><div class="bp-content"><div class="bp-title">Specify the 50+ Audience in Prompts</div><div class="bp-desc">Include "OAT Travel audience is 50+" in Context or Nuance. AI will flag font sizes below 14px, low contrast issues, and small tap targets that are accessibility risks for this demographic.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">3</div><div class="bp-content"><div class="bp-title">Include the SFMC Token Format</div><div class="bp-desc">Add "personalization token format is %%FirstName%%" in Nuance. AI will use the correct AMPscript format rather than generic {{FirstName}} or [First Name] formats.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">4</div><div class="bp-content"><div class="bp-title">Generate UTM Audits for Every Campaign</div><div class="bp-desc">Use the UTM audit CROFTCON template for every campaign before send. UTM errors are invisible until post-campaign analytics reveal missing or incorrect attribution data.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">5</div><div class="bp-content"><div class="bp-title">Test Personalization With Seed Addresses</div><div class="bp-desc">Always send a proof to seed addresses with various data states: empty first name, long first name (20+ chars), non-ASCII characters in name. AI-generated checklists include these &#8212; execute them.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">6</div><div class="bp-content"><div class="bp-title">Re-Use Checklists by Campaign Type</div><div class="bp-desc">Save Claude-generated QA checklists by campaign type (promotional, transactional, loyalty). Refine them over time based on issues found. These become your team&#39;s reusable testing templates.</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Email Campaigns Team &#8212; Pitfalls</div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Assume Litmus Covers Accessibility</div><div class="pitfall-desc">Litmus shows rendering but doesn&#39;t flag 14px font sizes, missing alt text, or low color contrast. Use AI and manual checks for accessibility &#8212; the OAT audience is 50+.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Forget Unsubscribe Link Testing</div><div class="pitfall-desc">This is the most commonly missed check. The unsubscribe link must be present, visible, and functional in all clients including clipped Gmail emails. Always test it explicitly.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Use AI to Validate Pricing in Email Copy</div><div class="pitfall-desc">AI cannot verify that the price in the email matches current booking system pricing. This must always be manually verified against the source of truth.</div></div></div>
+    </div>
+  </div>
+  <!-- TAB: DATAWAREHOUSE -->
+  <div class="tab-panel" id="dw">
+    <div class="panel-title">Best Practices &#8212; Datawarehouse</div>
+    <div class="panel-desc">Best practices for AI-assisted data quality testing, ETL validation, and SQL query generation.</div>
+    <div class="card">
+      <div class="card-title">Datawarehouse Team &#8212; Top 6 Best Practices</div>
+      <div class="best-practice-item"><div class="bp-number">1</div><div class="bp-content"><div class="bp-title">Always Include the Full Table Schema</div><div class="bp-desc">Provide column names, data types, and key constraints in your Context. AI generates far more precise validation queries when it knows the schema than when it has to guess.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">2</div><div class="bp-content"><div class="bp-title">Use Read-Only Constraints Every Time</div><div class="bp-desc">Include in Constraints: "Read-only SELECT queries only &#8212; no INSERT, UPDATE, DELETE, or DDL." Reinforce this even though AI usually generates read-only queries. Data safety is non-negotiable.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">3</div><div class="bp-content"><div class="bp-title">Parameterize Queries with @load_date</div><div class="bp-desc">Ask AI to include a DECLARE @load_date variable at the top of every query file. This makes queries reusable across days without editing hardcoded dates.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">4</div><div class="bp-content"><div class="bp-title">Test Soft-Delete Logic Explicitly</div><div class="bp-desc">Always include "test that soft-deleted records have deleted_flag = Y and are not physically removed" in Nuance. This is consistently missed in generic DW test generation.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">5</div><div class="bp-content"><div class="bp-title">Validate Business Rules, Not Just Structure</div><div class="bp-desc">Structure checks (nulls, data types) are necessary but not sufficient. Always request business rule validation: "departure_date > booking_date", "total_amount >= 0 for non-refund records", etc.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">6</div><div class="bp-content"><div class="bp-title">Account for Weekend ETL Lag in Timestamps</div><div class="bp-desc">Include in Nuance: "Weekend ETL jobs lag 2&#8211;4 hours; account for this tolerance window in timestamp validation." AI will build appropriate tolerance into time-based checks.</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Datawarehouse Team &#8212; Pitfalls</div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Paste Actual Query Results Into AI</div><div class="pitfall-desc">Query results from staging or production may contain real customer data. Share only schemas and anonymized example rows.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Accept AI-Generated Queries Without DW Engineer Review</div><div class="pitfall-desc">AI SQL is usually correct but may use incorrect table aliases, miss database-specific syntax, or make assumptions about schema. A DW engineer must review before execution.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Skip Historical Record Integrity Checks</div><div class="pitfall-desc">AI-generated test suites often focus on new records. Always verify that existing records from prior loads are unchanged (load_date, amounts, key fields) &#8212; this catches ETL update logic errors.</div></div></div>
+    </div>
+  </div>
+  <!-- TAB: TELEPHONY -->
+  <div class="tab-panel" id="telephony">
+    <div class="panel-title">Best Practices &#8212; Telephony (Genesys)</div>
+    <div class="panel-desc">Best practices for AI-assisted IVR testing, call routing validation, and Genesys QA planning.</div>
+    <div class="card">
+      <div class="card-title">Telephony Team &#8212; Top 6 Best Practices</div>
+      <div class="best-practice-item"><div class="bp-number">1</div><div class="bp-content"><div class="bp-title">Describe the IVR Flow Fully Before Prompting</div><div class="bp-desc">Before using AI, write out the IVR flow in plain English: menu options, routing destinations, timeout behaviors, after-hours paths. The richer the description, the more complete the test matrix.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">2</div><div class="bp-content"><div class="bp-title">Always Include the 50+ Caller Profile</div><div class="bp-desc">Add in Nuance: "Callers are primarily 50+. Use generous timeout tolerances (5&#8211;7 seconds DTMF, 8&#8211;10 seconds speech) in test expectations." This ensures testing reflects the actual caller demographic.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">3</div><div class="bp-content"><div class="bp-title">Test the 3-Attempt Fallback Explicitly</div><div class="bp-desc">Every IVR has a fallback-to-agent after 3 failed inputs. This is often not tested systematically. Always include "Test that 3 consecutive invalid inputs trigger agent transfer" as a required test case.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">4</div><div class="bp-content"><div class="bp-title">Test After-Hours Routing at Boundary Times</div><div class="bp-desc">Test calls placed exactly at business hours boundaries (9:00am ET, 8:00pm ET, and 1 minute before/after). AI will generate these boundary time test cases if you include it in Objective.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">5</div><div class="bp-content"><div class="bp-title">Include Speech Recognition Failure Tests</div><div class="bp-desc">Add in Nuance: "Include tests where speech input fails (misrecognized or no speech). Verify fallback to DTMF prompt or agent transfer." Speech failures are a common gap in telephony test coverage.</div></div></div>
+      <div class="best-practice-item"><div class="bp-number">6</div><div class="bp-content"><div class="bp-title">Verify Genesys Configuration in Staging First</div><div class="bp-desc">Always test new or changed IVR flows in the Genesys staging environment before UAT or production. AI-generated test matrices are for staging validation &#8212; update the matrix if staging reveals configuration changes.</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Telephony Team &#8212; Pitfalls</div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Test IVR Flows With Live Production Numbers</div><div class="pitfall-desc">Always use test DIDs in staging. Accidental production calls create customer-facing incidents.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Forget CRM Screen Pop Testing</div><div class="pitfall-desc">Screen pop testing (verifying the correct customer record appears when an agent answers) is frequently missed in telephony QA. Include it in every post-configuration-change test cycle.</div></div></div>
+      <div class="pitfall-item"><div class="pitfall-icon">&#9888;</div><div class="pitfall-content"><div class="pitfall-title">Don&#39;t Assume Speech Recognition Works for All Tour Names</div><div class="pitfall-desc">Genesys speech recognition may misidentify OAT Travel tour names and exotic destination names. Test these specifically with realistic caller speech patterns.</div></div></div>
+    </div>
+  </div>
+
+</div><!-- end .container -->
+<footer class="page-footer">
+  <p>AI for QA Knowledge Hub &middot; OAT Travel SQA &middot; <a href="AI for QA Knowledge Hub.html">&#8592; Back to Hub</a></p>
+</footer>
+<script src="hub.js"></script>
+</body>
+</html>
